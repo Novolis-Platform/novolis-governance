@@ -1,11 +1,14 @@
 #Requires -Version 7.0
 param(
     [Parameter(Mandatory = $true)][string]$RepoPath,
-    [int]$ExpectedYear = 2026,
-    [int]$ExpectedMajor = 1,
-    [int]$ExpectedMinor = 1
+    [int]$ExpectedYear = 2027,
+    [int]$ExpectedMajor = 0,
+    [int]$ExpectedMinor = 0,
+    [switch]$RequireProps
 )
 $ErrorActionPreference = 'Stop'
 $cs = Join-Path $PSScriptRoot 'verify-platform-version.cs'
-& dotnet run --file $cs -- --repo $RepoPath --year $ExpectedYear --major $ExpectedMajor --minor $ExpectedMinor
+$forward = @('--repo', $RepoPath, '--year', $ExpectedYear, '--major', $ExpectedMajor, '--minor', $ExpectedMinor)
+if ($RequireProps) { $forward += '--require-props' }
+& dotnet run --file $cs -- @forward
 exit $LASTEXITCODE

@@ -1,0 +1,228 @@
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$script:ReleaseLine = '2027.0.1'
+$script:ManifestPath = Join-Path $PSScriptRoot 'generated/waves.json'
+$script:Governance = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+
+function Resolve-Workspace([string]$Root) {
+    if (-not $Root) { $Root = Split-Path $script:Governance -Parent }
+    (Resolve-Path -LiteralPath $Root).Path
+}
+
+function Invoke-Git([string]$Repo, [string[]]$Arguments) {
+    $result = & git -C $Repo @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "Git failed in $Repo ($($Arguments[0]), exit $LASTEXITCODE)." }
+    $result
+}
+
+function Assert-RolloutRepo([string]$Repo, [string]$Name) {
+    $origin = Invoke-Git $Repo @('remote', 'get-url', 'origin')
+    if ($origin -notmatch ('^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)Novolis-Platform/' +
+            [regex]::Escape($Name) + '(\.git)?$')) { throw "$Name does not point to its Novolis-Platform origin." }
+    if ((Invoke-Git $Repo @('branch', '--show-current')) -ne 'main') { throw "$Name is not on main." }
+}
+
+function Get-RolloutPlan([string]$ExpectedHash) {
+    $actual = Get-ManifestHash
+    if ($ExpectedHash -and $ExpectedHash -ne $actual) { throw 'Generated step does not match waves.json; regenerate the plan.' }
+    $plan = Get-Content -LiteralPath $script:ManifestPath -Raw | ConvertFrom-Json
+    if ($plan.line -ne $script:ReleaseLine) { throw 'Manifest version line mismatch.' }
+    $plan
+}
+
+function Get-ManifestHash {
+    $text = [IO.File]::ReadAllText($script:ManifestPath).Replace("`r`n", "`n")
+    [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text)))
+}
+
+function Assert-NoBlockers($Plan) {
+    if ($Plan.blockers.Count -ne 0) {
+        throw "Rollout is blocked:`n$($Plan.blockers -join "`n")"
+    }
+}
+
+function Get-StatePath([string]$Root, [string]$Name) {
+    $repo = Join-Path $Root 'novolis-governance'
+    $gitDir = Invoke-Git $repo @('rev-parse', '--absolute-git-dir')
+    $manifestHash = Get-ManifestHash
+    Join-Path $gitDir "novolis-rollout/$manifestHash/$Name.json"
+}
+
+function Write-State([string]$Path, $Value) {
+    [void][IO.Directory]::CreateDirectory((Split-Path $Path -Parent))
+    $temp = "$Path.$([Guid]::NewGuid().ToString('N')).tmp"
+    try {
+        [IO.File]::WriteAllText($temp, ($Value | ConvertTo-Json -Depth 10))
+        [IO.File]::Move($temp, $Path, $true)
+    } finally {
+        if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
+    }
+}
+
+function Read-State([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path)) { throw "Missing rollout receipt: $Path" }
+    Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+}
+
+function Assert-ReleaseVersion([string]$Repo) {
+    & dotnet run --file (Join-Path $script:Governance 'scripts/verify-platform-version.cs') -- --repo $Repo --minor 1 --require-props
+    if ($LASTEXITCODE -ne 0) { throw "Version verification failed in $Repo." }
+}
+
+function Get-ChangedFiles([string]$Repo) {
+    @(Invoke-Git $Repo @('status', '--porcelain=v1', '-uall') | ForEach-Object {
+        if ($_.Length -lt 4 -or $_.Contains(' -> ')) { throw "Unexpected Git status in ${Repo}: $_" }
+        $_.Substring(3)
+    } | Sort-Object -Unique)
+}
+
+function Get-PrepareContent($Entry, [string]$Repo) {
+    $intent = Join-Path $Repo 'build/version.json'
+    $doc = Get-Content -LiteralPath $intent -Raw | ConvertFrom-Json -AsHashtable
+    if ($doc.year -ne 2027 -or $doc.major -ne 0 -or $doc.minor -notin @(0, 1)) {
+        throw "Invalid starting platform version: $intent"
+    }
+    $doc.minor = 1
+    $updates = [ordered]@{'build/version.json' = (($doc | ConvertTo-Json -Depth 20) + "`n")}
+    if ($Entry.kind -in 'merge', 'release') {
+        $relative = '.github/workflows/merge.yml'
+        $workflow = [IO.File]::ReadAllText((Join-Path $Repo $relative))
+        $updated = if ($Entry.kind -eq 'merge') {
+            [regex]::Replace($workflow, "(?m)^      - 'build/version\.json'\r?\n", '')
+        } else {
+            # Keep version-only pushes quiet; only a published GitHub Release packs these repos.
+            $releaseOnly = [regex]::Replace($workflow,
+                '(?m)(^  workflow_dispatch:\r?\n)    inputs:\r?\n      skip_publish:\r?\n        type: boolean\r?\n        default: false\r?\n', '$1')
+            [regex]::Replace($releaseOnly, '(?m)^      skip_publish: \$\{\{ inputs\.skip_publish == true \}\}', '      skip_publish: true')
+        }
+        if ($updated -cne $workflow) { $updates[$relative] = $updated }
+    }
+    $updates
+}
+
+function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase) {
+    $name = $Entry.name
+    $repo = Join-Path $Root $name
+    Assert-RolloutRepo $repo $name
+    $receipt = Get-StatePath $Root "prepared-$name"
+    if (Test-Path -LiteralPath $receipt) {
+        $record = Read-State $receipt
+        if ((Invoke-Git $repo @('rev-parse', 'HEAD')) -eq $record.base) {
+            Complete-Prepare $repo $record
+        } else {
+            Write-Host "$name has advanced past its prepare receipt; use the push step to resume."
+        }
+        return
+    }
+    if (@(Get-ChangedFiles $repo).Count -ne 0) { throw "$name has local changes; leave them intact and use a clean checkout." }
+    $head = Invoke-Git $repo @('rev-parse', 'HEAD')
+    if ($ExpectedBase -and $head -ne $ExpectedBase) {
+        throw "$name changed since preflight; re-evaluate the release graph before proceeding."
+    }
+    if ($head -ne (Invoke-Git $repo @('rev-parse', 'refs/remotes/origin/main'))) {
+        throw "$name has local commits or is behind origin/main."
+    }
+    $updates = Get-PrepareContent $Entry $repo
+    $temp = [IO.Directory]::CreateTempSubdirectory('novolis-version-').FullName
+    try {
+        [void][IO.Directory]::CreateDirectory((Join-Path $temp 'build'))
+        [IO.File]::WriteAllText((Join-Path $temp 'build/version.json'), $updates['build/version.json'])
+        & dotnet run --file (Join-Path $script:Governance 'scripts/sync-version-props.cs') -- --repo $temp
+        if ($LASTEXITCODE -ne 0) { throw "Could not generate version.props for $name." }
+        Assert-ReleaseVersion $temp
+        $updates['build/version.props'] = [IO.File]::ReadAllText((Join-Path $temp 'build/version.props'))
+        $files = @($updates.Keys | Where-Object {
+            $path = Join-Path $repo $_
+            -not (Test-Path -LiteralPath $path) -or [IO.File]::ReadAllText($path) -cne $updates[$_]
+        })
+        if ($files.Count -eq 0) { throw "$name is already on this line without a rollout receipt; inspect before publishing." }
+        # Journal the expected content before editing so an interrupted prepare can be recovered.
+        $items = [ordered]@{}
+        foreach ($file in $files) {
+            $path = Join-Path $repo $file
+            $original = if (Test-Path -LiteralPath $path) { (Get-FileHash -LiteralPath $path).Hash } else { '' }
+            $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($updates[$file])))
+            $items[$file] = @{ original = $original; hash = $hash; content = $updates[$file] }
+        }
+        Write-State $receipt @{ base = $head; files = $items }
+        Complete-Prepare $repo (Read-State $receipt)
+    } finally {
+        Remove-Item -LiteralPath $temp -Recurse -Force
+    }
+}
+
+function Complete-Prepare([string]$Repo, $Record) {
+    $files = @($Record.files.PSObject.Properties.Name)
+    if (@(Get-ChangedFiles $Repo | Where-Object { $_ -notin $files }).Count -ne 0) {
+        throw "Unrelated local changes in $Repo."
+    }
+    foreach ($file in $files) {
+        $path = Join-Path $Repo $file
+        $current = if (Test-Path -LiteralPath $path) { (Get-FileHash -LiteralPath $path).Hash } else { '' }
+        $expected = $Record.files.$file
+        if ($current -notin @($expected.original, $expected.hash)) { throw "$path changed since prepare started." }
+    }
+    foreach ($file in $files) {
+        [IO.File]::WriteAllText((Join-Path $Repo $file), $Record.files.$file.content)
+    }
+    Assert-ReleaseVersion $Repo
+}
+
+function Push-RolloutRepo($Entry, [string]$Root) {
+    $name = $Entry.name
+    $repo = Join-Path $Root $name
+    Assert-RolloutRepo $repo $name
+    $prepared = Read-State (Get-StatePath $Root "prepared-$name")
+    $files = @($prepared.files.PSObject.Properties.Name | Sort-Object)
+    $head = Invoke-Git $repo @('rev-parse', 'HEAD')
+    if ($head -eq $prepared.base) {
+        if (((Get-ChangedFiles $repo) -join "`n") -cne ($files -join "`n")) {
+            throw "$name working changes do not match its prepare receipt."
+        }
+        foreach ($file in $files) {
+            if ((Get-FileHash -LiteralPath (Join-Path $repo $file)).Hash -ne $prepared.files.$file.hash) {
+                throw "$name/$file changed since prepare."
+            }
+        }
+        Assert-ReleaseVersion $repo
+        Invoke-Git $repo (@('add', '--') + $files)
+        Invoke-Git $repo (@('commit', '--only', '-m', "Release platform line $script:ReleaseLine", '--') + $files)
+        $head = Invoke-Git $repo @('rev-parse', 'HEAD')
+    } else {
+        if (@(Get-ChangedFiles $repo).Count -ne 0 -or
+            (Invoke-Git $repo @('rev-parse', 'HEAD^')) -ne $prepared.base -or
+            (Invoke-Git $repo @('show', '-s', '--format=%s', 'HEAD')) -ne "Release platform line $script:ReleaseLine" -or
+            ((Invoke-Git $repo @('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD') | Sort-Object) -join "`n") -cne ($files -join "`n")) {
+            throw "$name has moved away from its prepare receipt."
+        }
+        foreach ($file in $files) {
+            if ((Get-FileHash -LiteralPath (Join-Path $repo $file)).Hash -ne $prepared.files.$file.hash) {
+                throw "$name/$file does not match the prepare receipt."
+            }
+        }
+    }
+    $upstream = Invoke-Git $repo @('rev-parse', 'refs/remotes/origin/main')
+    if ($upstream -ne $head) {
+        if ($upstream -ne $prepared.base) { throw "$name origin/main moved; no push attempted." }
+        Invoke-Git $repo @('push', 'origin', 'main')
+    }
+    $receipt = Get-StatePath $Root "pushed-$name"
+    if (Test-Path -LiteralPath $receipt) {
+        if ((Read-State $receipt).commit -ne $head) { throw "Conflicting push receipt for $name." }
+        return
+    }
+    if ($Entry.kind -eq 'release') {
+        $tag = "v$script:ReleaseLine"
+        $tagRef = "refs/tags/$tag"
+        $tagged = @(Invoke-Git $repo @('ls-remote', '--tags', 'origin', $tagRef, "$tagRef^{}"))
+        if ($tagged.Count -eq 0) {
+            & gh release create $tag --repo "Novolis-Platform/$name" --target $head --title $tag --notes "Publish the $script:ReleaseLine platform package line."
+            if ($LASTEXITCODE -ne 0) { throw "Release creation failed for $name. Check the printed error before retrying." }
+        } else {
+            if (($tagged[-1] -split "`t")[0] -ne $head) { throw "$name already has $tag at another commit." }
+            $existing = & gh release view $tag --repo "Novolis-Platform/$name" --json isDraft --jq '.isDraft'
+            if ($LASTEXITCODE -ne 0 -or $existing -ne 'false') { throw "$name/$tag exists but no published release was confirmed." }
+        }
+    }
+    Write-State $receipt @{ commit = $head }
+}

@@ -29,8 +29,8 @@ Cross-repo references: floating **`2027.0.*`** (`YEAR.MAJOR.*`) in `Directory.Pa
 
 | Registry | Who | Trigger | Version |
 |----------|-----|---------|---------|
-| GitHub Packages and nuget.org | Libraries | Push to `main` (`merge.yml`) | `2027.0.0.{run}` |
-| GitHub Packages and nuget.org | `novolis-tools`, `novolis-analyzers` | GitHub Release published (`release.yml`) | `2027.0.0.{run}` |
+| GitHub Packages and nuget.org | Libraries | Push to `main` (`merge.yml`) | `YEAR.MAJOR.RELEASE.{run}` |
+| GitHub Packages and nuget.org | `novolis-tools`, `novolis-analyzers` | GitHub Release published (`release.yml`) | `YEAR.MAJOR.RELEASE.{run}` |
 
 Library `merge.yml` pushes the same pack to GitHub Packages and nuget.org. Library `release.yml` does not push nuget.org. `novolis-tools` and `novolis-analyzers` push both feeds from `release.yml`. nuget.org trust is one policy per repository, owned by the NuGet organization **Novolis**, named for the repository, matching GitHub owner `Novolis-Platform` and package glob `Novolis.*`. `NuGet/login` (user `Novolis`) runs in that repository's own workflow. A reusable workflow's `job_workflow_ref` names `novolis-workflows`, which does not match the policy.
 
@@ -64,11 +64,18 @@ Reusable `dotnet-merge-publish.yml` classifies the push:
 
 | Change set | CI | GPR publish |
 |------------|----|-------------|
-| `src/**`, `*.csproj`, `Directory.Packages.props`, … | yes | yes |
-| `tests/**`, `benchmarks/**`, `tools/**`, `Directory.Build.props` (policy/warnings), `scripts/**` | yes | **no** |
+| `src/**`, `*.csproj`, `Directory.Build.*`, `Directory.Packages.props`, … (outside non-shipping trees) | yes | yes |
+| `build/version.json` (release-line intent) | yes | yes |
+| `tests/**`, `benchmarks/**`, `tools/**`, `scripts/**` (without a package-impacting change) | yes | **no** |
 | docs / `**.md` / version bump props (paths-ignore) | skipped | skipped |
 
 Direct pushes to `main` remain supported. Cross-repo “herds” still run in parallel; same-repo re-pushes cancel in-progress merge runs.
+Library callers must not ignore `build/version.json` in their push filters.
+The generated `build/version.props` alone does not publish. Release-only
+repositories must pass `skip_publish: true` to the reusable Merge workflow.
+Version-intent pushes limited to `build/version.json`, its generated props and
+the Merge caller do not request an org-wide landing refresh. The scheduled
+refresh can pick up these package publishes together.
 
 ### Apps product releases (`novolis-apps`)
 

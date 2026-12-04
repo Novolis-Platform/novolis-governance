@@ -11,6 +11,7 @@
 #:include lib/workspace.cs
 
 using System.Text.Json;
+using System.Xml.Linq;
 
 var repo = NovolisWorkspace.Arg(args, "--repo", "-RepoPath") ?? args.ElementAtOrDefault(0);
 if (string.IsNullOrWhiteSpace(repo))
@@ -23,6 +24,7 @@ repo = Path.GetFullPath(repo);
 var expectedYear = int.Parse(NovolisWorkspace.Arg(args, "--year", "-ExpectedYear") ?? "2027");
 var expectedMajor = int.Parse(NovolisWorkspace.Arg(args, "--major", "-ExpectedMajor") ?? "0");
 var expectedMinor = int.Parse(NovolisWorkspace.Arg(args, "--minor", "-ExpectedMinor") ?? "0");
+var requireProps = NovolisWorkspace.Flag(args, "--require-props");
 var jsonPath = Path.Combine(repo, "build", "version.json");
 if (!File.Exists(jsonPath))
 {
@@ -57,14 +59,21 @@ if (minor != expectedMinor)
 var propsPath = Path.Combine(repo, "build", "version.props");
 if (File.Exists(propsPath))
 {
-    var propsText = File.ReadAllText(propsPath);
+    var props = XElement.Load(propsPath);
+    bool HasValue(string name, string expected) =>
+        props.Descendants(name).Select(e => e.Value).SequenceEqual([expected]);
     var expectedPlatform = $"{expectedYear}.{expectedMajor}.{expectedMinor}";
-    if (!propsText.Contains($"<NovolisPlatformVersion>{expectedPlatform}</NovolisPlatformVersion>", StringComparison.Ordinal))
+    if (!HasValue("NovolisPlatformVersion", expectedPlatform))
         failures.Add($"build/version.props NovolisPlatformVersion does not match {expectedPlatform}");
     var expectedFloat = $"{expectedYear}.{expectedMajor}.*";
-    if (!propsText.Contains($"<NovolisPackageFloatVersion>{expectedFloat}</NovolisPackageFloatVersion>", StringComparison.Ordinal))
+    if (!HasValue("NovolisPackageFloatVersion", expectedFloat))
         failures.Add($"build/version.props NovolisPackageFloatVersion does not match {expectedFloat}");
+    if (requireProps && (!HasValue("NovolisYear", $"{expectedYear}") || !HasValue("NovolisMajor", $"{expectedMajor}")
+        || !HasValue("NovolisMinor", $"{expectedMinor}")))
+        failures.Add($"build/version.props component properties do not match {expectedPlatform}");
 }
+else if (requireProps)
+    failures.Add("build/version.props is missing");
 
 if (failures.Count > 0)
 {

@@ -11,9 +11,11 @@
 #:include lib/workspace.cs
 
 using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
 
 var root = NovolisWorkspace.Arg(args, "--root", "-Root") ?? NovolisWorkspace.Root();
-var buildLineFloat = new Regex(@"Version\s*=\s*""(?<ver>2026\.1\.\d+\.\*)""");
+var buildLineFloat = new Regex(@"^\d+\.\d+\.\d+\.\*(?:-|$)", RegexOptions.CultureInvariant);
 var hits = new List<(string File, int Line, string Package, string Version)>();
 
 foreach (var repo in NovolisWorkspace.NovolisRepos(root))
@@ -22,17 +24,15 @@ foreach (var repo in NovolisWorkspace.NovolisRepos(root))
     if (!File.Exists(props))
         continue;
     var rel = NovolisWorkspace.Rel(root, props);
-    var lines = File.ReadAllLines(props);
-    for (var i = 0; i < lines.Length; i++)
+    var xml = XDocument.Load(props, LoadOptions.SetLineInfo);
+    foreach (var item in xml.Descendants().Where(e => e.Name.LocalName == "PackageVersion"))
     {
-        var line = lines[i];
-        if (!line.Contains("PackageVersion", StringComparison.Ordinal) || !line.Contains("Novolis.", StringComparison.Ordinal))
+        var id = (string?)item.Attribute("Include") ?? (string?)item.Attribute("Update") ?? "";
+        if (!id.StartsWith("Novolis.", StringComparison.OrdinalIgnoreCase))
             continue;
-        var pkg = Regex.Match(line, @"Include=""(?<id>[^""]+)""");
-        var id = pkg.Success ? pkg.Groups["id"].Value : "(unknown)";
-        var m = buildLineFloat.Match(line);
-        if (m.Success)
-            hits.Add((rel, i + 1, id, m.Groups["ver"].Value));
+        var version = ((string?)item.Attribute("Version") ?? item.Element(item.Name.Namespace + "Version")?.Value ?? "").Trim();
+        if (buildLineFloat.IsMatch(version))
+            hits.Add((rel, ((IXmlLineInfo)item).LineNumber, id, version));
     }
 }
 

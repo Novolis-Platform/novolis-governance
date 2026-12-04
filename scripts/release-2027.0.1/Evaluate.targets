@@ -1,0 +1,20 @@
+<Project>
+  <!-- Evaluation only: do not run restore, resolve assemblies, build, or pack. -->
+  <Target Name="_RolloutEvaluate" Returns="@(_RolloutResult)">
+    <ItemGroup Condition="'$(IsCrossTargetingBuild)' != 'true'">
+      <_RolloutResult Include="$(PackageId)" Kind="Project" Packable="$(IsPackable)" Tool="$(PackAsTool)" />
+      <_RolloutResult Include="@(PackageReference)" Kind="Package" />
+      <_RolloutResult Include="@(PackageVersion)" Kind="CentralVersion" />
+      <_RolloutResult Include="@(LibraryReference)" Kind="Library" />
+      <_RolloutResult Include="@(ProjectReference->'%(FullPath)')" Kind="Reference" />
+      <_RolloutResult Update="@(_RolloutResult)" SourceProject="$(MSBuildProjectFullPath)" Framework="$(TargetFramework)" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(IsCrossTargetingBuild)' == 'true'">
+      <_RolloutFramework Include="$(TargetFrameworks)" />
+      <_RolloutInner Include="@(_RolloutFramework->'$(MSBuildProjectFullPath)')" AdditionalProperties="TargetFramework=%(_RolloutFramework.Identity)" />
+    </ItemGroup>
+    <MSBuild Projects="@(_RolloutInner)" Targets="_RolloutEvaluate" BuildInParallel="true" Condition="'$(IsCrossTargetingBuild)' == 'true'">
+      <Output TaskParameter="TargetOutputs" ItemName="_RolloutResult" />
+    </MSBuild>
+  </Target>
+</Project>
