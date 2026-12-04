@@ -73,9 +73,10 @@ function Test-PublishedPackages($Entries, [hashtable]$Commits, [string]$Temporar
   <ItemGroup><PackageReference Include="$id" Version="2027.0.*" /></ItemGroup>
 </Project>
 "@
-            [IO.File]::WriteAllText((Join-Path $directory 'Probe.csproj'), $project)
+            $projectFile = "$($package.id).Probe.csproj"
+            [IO.File]::WriteAllText((Join-Path $directory $projectFile), $project)
             $node = [System.Xml.Linq.XElement]::new([System.Xml.Linq.XName]'Project')
-            $node.SetAttributeValue([System.Xml.Linq.XName]'Path', "$($package.id)/Probe.csproj")
+            $node.SetAttributeValue([System.Xml.Linq.XName]'Path', "$($package.id)/$projectFile")
             $solution.Add($node)
             $probes.Add(@{ Id = $package.id; Frameworks = $package.frameworks; Directory = $directory; Commit = $Commits[$entry.name] })
         }

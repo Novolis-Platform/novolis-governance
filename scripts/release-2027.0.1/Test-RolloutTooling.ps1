@@ -89,6 +89,28 @@ try {
         }
     }
 
+    & {
+        function Invoke-NuGetRestore([string]$Path, [string]$Config) {
+            # Parse the generated solution without contacting either feed.
+            $projects = @(dotnet sln $Path list | Where-Object { $_ -like '*.csproj' })
+            if ($LASTEXITCODE -ne 0 -or $projects.Count -ne 2) { throw 'The two-package probe solution did not load.' }
+            throw [OperationCanceledException]::new('Fixture stops after parsing the solution.')
+        }
+        $entry = @{
+            name = 'fixture'
+            packages = @(
+                @{ id = 'Novolis.Fixture.One'; frameworks = @('net11.0'); tool = $false }
+                @{ id = 'Novolis.Fixture.Two'; frameworks = @('net11.0'); tool = $false }
+            )
+        }
+        try {
+            Test-PublishedPackages @($entry) @{} $temp ''
+            throw 'The package probe fixture did not reach restore.'
+        } catch [OperationCanceledException] {
+            if ($_.Exception.Message -ne 'Fixture stops after parsing the solution.') { throw }
+        }
+    }
+
     # Local-only Git integration test; this fixture's origin is a temporary bare repository.
     $repository = Join-Path $temp 'fixture'
     $remote = Join-Path $temp 'remote.git'
@@ -134,7 +156,7 @@ try {
         Push-RolloutRepo $entry $temp
         if ((Invoke-Git $repository @('rev-list', '--count', 'HEAD')) -ne '2') { throw 'Retry made an extra commit.' }
     }
-    Write-Host 'PowerShell syntax, dry runs, blocked execution, Merge gate cases, isolated NuGet configuration, and local prepare/push retries passed.'
+    Write-Host 'PowerShell syntax, dry runs, blocked execution, Merge gate cases, isolated NuGet configuration, probe solution parsing, and local prepare/push retries passed.'
 } finally {
     foreach ($name in $envVars) { [Environment]::SetEnvironmentVariable($name, $priorEnvironment[$name], 'Process') }
     Remove-Item -LiteralPath $temp -Recurse -Force
