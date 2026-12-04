@@ -79,7 +79,14 @@
     "novolis-xsd": "9d589da",
     "treffly-app": "494c5ca"
   },
-  "observations": [],
+  "observations": [
+    {
+      "at": "2026-12-04T13:18:16.7088579+00:00",
+      "kind": "note",
+      "text": "Opening next item; clearing active pointer from 0003.",
+      "repo": null
+    }
+  ],
   "receipts": [
     {
       "at": "2026-12-04T13:17:55.1593443+00:00",
