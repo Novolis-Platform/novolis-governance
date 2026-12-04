@@ -25,7 +25,6 @@ The full rollout is blocked. The waves below form the acyclic prefix. A wave can
 ## Blockers
 
 - Mapped package Novolis.Audio.Voice.Platform.Maui (novolis-audio/src/Novolis.Audio.Voice.Platform.Maui/Novolis.Audio.Voice.Platform.Maui.csproj) is not packable in its CI solution under the evaluated configuration.
-- Mapped package Novolis.Cad.Dxf (novolis-cad/src/Novolis.Cad.Dxf/Novolis.Cad.Dxf.csproj) is not packable in its CI solution under the evaluated configuration.
 - Mapped package Novolis.Security.OAuth.Client (novolis-security/src/Novolis.Security.OAuth.Client/Novolis.Security.OAuth.Client.csproj) is not packable in its CI solution under the evaluated configuration.
 - Repository cycle: novolis-io, novolis-messaging, novolis-security, novolis-storage, novolis-testing, novolis-workspaces
 

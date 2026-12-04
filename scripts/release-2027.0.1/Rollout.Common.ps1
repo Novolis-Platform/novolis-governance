@@ -123,6 +123,17 @@ function Get-ChangedFiles([string]$Repo) {
     } | Sort-Object -Unique)
 }
 
+function Get-ApprovedRolloutChangeHash([string]$Repo, $Entry, [string]$Path) {
+    $packageProjects = @($Entry.packages | ForEach-Object { $_.project })
+    if ($Path -notmatch '^[A-Za-z0-9._-]+\.slnx$' -and
+        ($Path -notmatch '^src/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)+[A-Za-z0-9._-]+\.csproj$' -or
+            "$($Entry.name)/$Path" -cnotin $packageProjects)) {
+        throw "Only tracked root solution and manifest package project fixes can accompany a wave: $Path"
+    }
+    [void](Invoke-Git $Repo @('ls-files', '--error-unmatch', '--', $Path))
+    (Get-FileHash -LiteralPath (Join-Path $Repo $Path)).Hash
+}
+
 function Get-PrepareContent($Entry, [string]$Repo) {
     $intent = Join-Path $Repo 'build/version.json'
     $doc = Get-Content -LiteralPath $intent -Raw | ConvertFrom-Json -AsHashtable
@@ -163,7 +174,7 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
     }
     $existingFiles = @(Get-ChangedFiles $repo)
     if ($ApprovedChanges -and $ApprovedChanges.Count -ne $existingFiles.Count) {
-        throw "$name no longer has the exact solution changes approved during preflight."
+        throw "$name no longer has the exact packaging changes approved during preflight."
     }
     if (@($existingFiles | Where-Object { -not $ApprovedChanges -or -not $ApprovedChanges.Contains($_) }).Count -ne 0) {
         throw "$name has unapproved local changes; leave them intact and use a clean checkout."

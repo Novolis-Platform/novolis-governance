@@ -130,6 +130,10 @@ try {
     [IO.File]::WriteAllText($fixtureMerge, "    paths-ignore:`n      - 'build/version.json'`n      - 'build/version.props'`n")
     $solution = Join-Path $repository 'Fixture.slnx'
     [IO.File]::WriteAllText($solution, '<Solution />')
+    $projectRelative = 'src/Fixture/Fixture.csproj'
+    $project = Join-Path $repository $projectRelative
+    [void][IO.Directory]::CreateDirectory((Split-Path $project -Parent))
+    [IO.File]::WriteAllText($project, '<Project />')
     Invoke-Git $repository @('add', '.')
     Invoke-Git $repository @('commit', '-m', 'Fixture baseline')
     Invoke-Git $repository @('push', '-u', 'origin', 'main')
@@ -139,9 +143,28 @@ try {
             if ($Repo -ne $repository -or $Name -ne 'fixture' -or
                 (Invoke-Git $Repo @('remote', 'get-url', 'origin')) -ne $remote) { throw 'Invalid fixture remote.' }
         }
-        $entry = @{ name = 'fixture'; kind = 'merge' }
-        [IO.File]::WriteAllText($solution, '<Solution><Project Path="Fixture.csproj" /></Solution>')
-        $approved = @{ 'Fixture.slnx' = (Get-FileHash -LiteralPath $solution).Hash }
+        $entry = @{ name = 'fixture'; kind = 'merge'; packages = @(@{ project = "fixture/$projectRelative" }) }
+        [IO.File]::WriteAllText($solution, "<Solution><Project Path=`"$projectRelative`" /></Solution>")
+        $projectContent = '<Project><ItemGroup><ProjectReference Include="../Other/Other.csproj" /></ItemGroup></Project>'
+        [IO.File]::WriteAllText($project, $projectContent)
+        $approved = @{
+            'Fixture.slnx' = Get-ApprovedRolloutChangeHash $repository $entry 'Fixture.slnx'
+            $projectRelative = Get-ApprovedRolloutChangeHash $repository $entry $projectRelative
+        }
+        $rejected = $false
+        try { Get-ApprovedRolloutChangeHash $repository @{ name = 'fixture'; packages = @() } $projectRelative } catch {
+            if ($_.Exception.Message -notlike '*manifest package project fixes*') { throw }
+            $rejected = $true
+        }
+        if (-not $rejected) { throw 'Preflight approved a project absent from the manifest.' }
+        [IO.File]::AppendAllText($project, '<!-- edit after preflight -->')
+        $rejected = $false
+        try { Prepare-RolloutRepo $entry $temp '' '' $approved } catch {
+            if ($_.Exception.Message -notlike '*has changed since preflight*') { throw }
+            $rejected = $true
+        }
+        if (-not $rejected) { throw 'Prepare accepted a changed project after preflight.' }
+        [IO.File]::WriteAllText($project, $projectContent)
         Prepare-RolloutRepo $entry $temp '' '' $approved
         if ((Get-Content -LiteralPath $fixtureMerge -Raw).Contains('build/version.json') -or
             -not (Get-Content -LiteralPath $fixtureMerge -Raw).Contains('build/version.props')) { throw 'Version intent is still ignored.' }
@@ -160,6 +183,9 @@ try {
         if ((Invoke-Git $repository @('rev-list', '--count', 'HEAD')) -ne '2') { throw 'Retry made an extra commit.' }
         if ((Invoke-Git $repository @('show', 'HEAD:Fixture.slnx')) -notlike '*Fixture.csproj*') {
             throw 'The approved solution change was not included in the release commit.'
+        }
+        if ((Invoke-Git $repository @('show', "HEAD:$projectRelative")) -cne $projectContent) {
+            throw 'The approved package project change was not included in the release commit.'
         }
     }
     Write-Host 'PowerShell syntax, dry runs, blocked execution, Merge gate cases, isolated NuGet configuration, probe solution parsing, and local prepare/push retries passed.'

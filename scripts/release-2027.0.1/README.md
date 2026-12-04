@@ -64,8 +64,9 @@ wave or final closure. After regenerating the manifest, pass
 if their membership, packages, and dependency edges are unchanged.
 The preflight preserves unrelated lock-file edits by using a clean local clone
 when needed. `-IncludeChange` can explicitly include a tracked root solution
-fix in the same version push; the preflight records the file hash and rejects
-any other local changes to that repository.
+or a tracked `src/` package project listed for that repository in the wave
+manifest. Preflight records the file hashes and rejects any other local
+changes to that repository.
 
 Every action defaults to dry run. The executing scripts record local receipts
 under the governance checkout’s Git directory, scoped to the manifest hash.

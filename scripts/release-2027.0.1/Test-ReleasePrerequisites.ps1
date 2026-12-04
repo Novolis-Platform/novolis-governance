@@ -91,9 +91,7 @@ foreach ($entry in $entries) {
         }
         $approved[$entry.name] = @{}
         foreach ($path in $paths) {
-            if ($path -notmatch '^[A-Za-z0-9._-]+\.slnx$') { throw "Only tracked root solution fixes can accompany a wave: $path" }
-            [void](Invoke-Git $repo @('ls-files', '--error-unmatch', '--', $path))
-            $approved[$entry.name][$path] = (Get-FileHash -LiteralPath (Join-Path $repo $path)).Hash
+            $approved[$entry.name][$path] = Get-ApprovedRolloutChangeHash $repo $entry $path
         }
     }
     if ($changes.Count -gt 0 -and
