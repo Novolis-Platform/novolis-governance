@@ -4,7 +4,7 @@
   "title": "Forest work ledger",
   "outcome": "Generic work-item ledger over a whole multi-repo checkout, stored in novolis-governance, with manual and agent paths sharing one library, and GitHub Issues/Discussions only on governance.",
   "openedAt": "2026-05-04T13:08:00+00:00",
-  "closedAt": null,
+  "closedAt": "2026-12-04T13:23:48.2031295+00:00",
   "baseShas": {},
   "observations": [
     {
@@ -18,8 +18,21 @@
       "kind": "note",
       "text": "Opening next item; clearing active pointer from 0001.",
       "repo": null
+    },
+    {
+      "at": "2026-12-04T13:23:40.6556866+00:00",
+      "kind": "note",
+      "text": "Loops 0002-0006 landed. Work ledger is optional for agents/LLMs; Cursor does not gate on an active item.",
+      "repo": null
     }
   ],
-  "receipts": [],
+  "receipts": [
+    {
+      "at": "2026-12-04T13:23:44.6356592+00:00",
+      "command": "forest work ledger loops 0002-0006",
+      "exitCode": 0,
+      "summary": "0002 status, 0003 impact, 0004 optional helpers, 0005 Repo Studio, 0006 one GitHub issue surface. Agent gates removed."
+    }
+  ],
   "waives": []
 }
