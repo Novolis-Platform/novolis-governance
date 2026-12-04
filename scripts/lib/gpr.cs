@@ -64,7 +64,11 @@ static class NovolisGpr
         if (System.Text.RegularExpressions.Regex.IsMatch(version, @"^2026\.1\.(99|100)(\.|$)"))
             return true;
         var three = System.Text.RegularExpressions.Regex.Match(version, @"^2026\.1\.(\d+)$");
-        return three.Success && int.Parse(three.Groups[1].Value) >= 90;
+        if (three.Success && int.Parse(three.Groups[1].Value) >= 90)
+            return true;
+        // Manual float-poison seeds (9000+) outrank real GITHUB_RUN_NUMBER builds.
+        var seed = System.Text.RegularExpressions.Regex.Match(version, @"^2027\.0\.0\.(\d+)$");
+        return seed.Success && int.Parse(seed.Groups[1].Value) >= 9000;
     }
 
     public static (int Exit, string Stdout, string Stderr) CaptureGh(params string[] arguments)

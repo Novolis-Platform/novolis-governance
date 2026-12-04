@@ -96,6 +96,14 @@ function Test-NovolisJunkPackageVersion {
         }
     }
 
+    # Manual float-poison seeds (9000+) outrank real GITHUB_RUN_NUMBER builds.
+    if ($Version -match '^2027\.0\.0\.(\d+)$') {
+        $build = [int]$Matches[1]
+        if ($build -ge 9000) {
+            return $true
+        }
+    }
+
     return $false
 }
 

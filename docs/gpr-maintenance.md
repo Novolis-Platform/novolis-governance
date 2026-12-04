@@ -50,8 +50,9 @@ Junk (delete on sight):
 - `1.0.0`
 - `2026.1.99`, `2026.1.100`
 - Three-segment `2026.1.N` with `N >= 90` (local/bootstrap stubs)
+- Four-segment `2027.0.0.N` with `N >= 9000` (manual float-poison seeds that outrank real `GITHUB_RUN_NUMBER` builds)
 
-Under a platform float `2027.0.*`, `2026.1.99` sorts **above** `2026.1.10.36` and silently wins restore.
+Under a platform float `2027.0.*`, `2026.1.99` sorts **above** `2026.1.10.36` and silently wins restore. The same happens with `2027.0.0.9100` over `2027.0.0.78`.
 
 ## Cleanup procedure
 
