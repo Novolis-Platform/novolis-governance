@@ -100,9 +100,9 @@ function Get-PrepareContent($Entry, [string]$Repo) {
     $updates
 }
 
-function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase) {
+function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [string]$Checkout) {
     $name = $Entry.name
-    $repo = Join-Path $Root $name
+    $repo = if ($Checkout) { $Checkout } else { Join-Path $Root $name }
     Assert-RolloutRepo $repo $name
     $receipt = Get-StatePath $Root "prepared-$name"
     if (Test-Path -LiteralPath $receipt) {
@@ -168,9 +168,9 @@ function Complete-Prepare([string]$Repo, $Record) {
     Assert-ReleaseVersion $Repo
 }
 
-function Push-RolloutRepo($Entry, [string]$Root) {
+function Push-RolloutRepo($Entry, [string]$Root, [string]$Checkout) {
     $name = $Entry.name
-    $repo = Join-Path $Root $name
+    $repo = if ($Checkout) { $Checkout } else { Join-Path $Root $name }
     Assert-RolloutRepo $repo $name
     $prepared = Read-State (Get-StatePath $Root "prepared-$name")
     $files = @($prepared.files.PSObject.Properties.Name | Sort-Object)

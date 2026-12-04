@@ -32,9 +32,9 @@ foreach ($entry in $plan.repositories | Where-Object kind -eq 'release') {
     }
 }
 
-if ($plan.blockers.Count -gt 0 -and $plan.waves.Count -gt 0) {
+if ($plan.blockers.Count -gt 0 -and $plan.waves.Count -gt 1) {
     $blocked = $false
-    try { & (Join-Path $PSScriptRoot 'generated/Push-Wave-01.ps1') -WorkspaceRoot $root -Execute }
+    try { & (Join-Path $PSScriptRoot 'generated/Push-Wave-02.ps1') -WorkspaceRoot $root -Execute }
     catch {
         if ($_.Exception.Message -notlike 'Rollout is blocked:*') { throw }
         $blocked = $true

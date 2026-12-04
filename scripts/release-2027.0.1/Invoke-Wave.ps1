@@ -30,19 +30,30 @@ if (-not $Execute) {
             Verify { Write-Host "  $($entry.name): restore $($entry.packages.Count) package(s) for their evaluated frameworks" }
         }
     }
-    if ($plan.blockers.Count -gt 0) { Write-Host "Execute is disabled by $($plan.blockers.Count) blocker(s); see generated/waves.md." }
+    if ($plan.blockers.Count -gt 0) {
+        Write-Host "Full rollout is blocked by $($plan.blockers.Count) issue(s); see generated/waves.md."
+        if ($Wave -eq 1) { Write-Host 'Wave 01 requires its independent preflight while the full rollout is blocked.' }
+    }
     return
 }
 
-Assert-NoBlockers $plan
-$preflight = Read-State (Get-StatePath $root 'preflight')
+$preflightPath = Get-StatePath $root 'preflight'
+$scopedPath = Get-StatePath $root 'preflight-wave-one'
+if ($Wave -eq 1 -and (Test-Path -LiteralPath $scopedPath) -and
+    ($plan.blockers.Count -gt 0 -or -not (Test-Path -LiteralPath $preflightPath))) {
+    $preflightPath = $scopedPath
+} else {
+    Assert-NoBlockers $plan
+}
+$preflight = Get-Content -LiteralPath $preflightPath -Raw | ConvertFrom-Json -AsHashtable
 if ($Wave -gt 1) { [void](Read-State (Get-StatePath $root "verified-wave-$($Wave - 1)")) }
 
 switch ($Action) {
-    Prepare { foreach ($entry in $entries) { Prepare-RolloutRepo $entry $root $preflight.baselines.($entry.name) } }
+    Prepare { foreach ($entry in $entries) { Prepare-RolloutRepo $entry $root $preflight.baselines[$entry.name] $preflight.checkouts[$entry.name] } }
     Push {
         foreach ($entry in $entries) { [void](Read-State (Get-StatePath $root "prepared-$($entry.name)")) }
-        foreach ($entry in $entries) { Push-RolloutRepo $entry $root }
+        # Release-only repositories add a GitHub Release step. Push the ordinary library commits first.
+        foreach ($entry in $entries | Sort-Object kind, name) { Push-RolloutRepo $entry $root $preflight.checkouts[$entry.name] }
         Write-Host 'Wait for CI separately. Run the Verify script once after CI completes.'
     }
     Verify {

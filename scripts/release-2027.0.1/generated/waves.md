@@ -1,6 +1,6 @@
 # 2027.0.1 publication order
 
-Blocked. The waves below are the acyclic prefix only; execute scripts are disabled until blockers are resolved.
+The full rollout is blocked. The waves below are the acyclic prefix only. Wave 01 requires its independent preflight; all later waves are blocked.
 
 - Wave 01: novolis-analyzers, novolis-aspire, novolis-astro, novolis-codegen, novolis-commands, novolis-economy, novolis-http, novolis-inference, novolis-inspection, novolis-language, novolis-mapping, novolis-math, novolis-msbuild, novolis-scheduling, novolis-scripting, novolis-smoketest, novolis-templates, novolis-video
 - Wave 02: novolis-civics, novolis-machinelearning, novolis-modeling, novolis-pdf, novolis-physics, novolis-raylib, novolis-silk, novolis-time, novolis-xsd

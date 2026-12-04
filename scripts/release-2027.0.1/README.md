@@ -6,8 +6,9 @@ references stay on `2027.0.*`. A `2027.0.1` CI build sorts above any
 
 Start with [the evaluated map](generated/waves.md). The JSON manifest contains
 the package IDs, TFMs, publishing method, and per-project dependency evidence.
-An acyclic prefix is for review only if the manifest has blockers; every
-execute gate will reject it. A package in the project map but outside the CI
+If the manifest has blockers, Wave 01 is the only wave eligible to execute,
+and only after a separate preflight re-evaluates it without the other
+publishers. A package in the project map but outside the CI
 pack solution is not evidence that CI will publish it. Fix the publishing
 scope or explicitly reconcile the map before regenerating. A repository-level
 cycle must be resolved even when its packages form an acyclic graph: CI builds
@@ -53,6 +54,13 @@ build timestamps and absolute checkout paths are not part of the manifest.
    `Test-ReleaseVersionLine.ps1 -Execute` and `Test-ConsumerRestore.ps1 -Execute`.
    The latter restores and builds the app catalog from the pushed commits in
    an isolated workspace; it does not dispatch an app release or create installers.
+
+To push only Wave 01 while the full graph is blocked, run
+`Test-ReleasePrerequisites.ps1 -IndependentWaveOne -Execute`, followed by the
+normal Wave 01 scripts. The preflight requires the scoped graph to match the
+manifest and resolve every Novolis package edge without another repository.
+It preserves dirty lock files by using a clean local clone when needed. The
+receipt authorizes only Wave 01; it does not unlock Wave 02 or final closure.
 
 Every action defaults to dry run. The executing scripts record local receipts
 under the governance checkout’s Git directory, scoped to the manifest hash.

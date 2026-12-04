@@ -27,15 +27,18 @@ try
         return 0;
     }
 
-    if (args is not [var root, var scripts, var output])
-        throw new ArgumentException("Expected WORKSPACE_ROOT SCRIPT_DIRECTORY OUTPUT_DIRECTORY or --self-test.");
+    if (args is not [var root, var scripts, var output, .. var scope]
+        || (scope.Length != 0 && scope is not ["--only", _, ..]))
+        throw new ArgumentException("Expected WORKSPACE_ROOT SCRIPT_DIRECTORY OUTPUT_DIRECTORY [--only PUBLISHER ...] or --self-test.");
+    var selected = scope.Skip(1).ToHashSet(comparer);
     var map = XDocument.Load(Path.Combine(root, "novolis-governance/build/generated/Novolis.PackageToProject.props"))
         .Descendants("NovolisPackageProject")
         .ToDictionary(e => (string)e.Attribute("Include")!,
             e => e.Element("ProjectPath")!.Value.Replace("$(NovolisLibraryRoot)\\", "").Replace('\\', '/'), comparer);
     var projectsByPath = map.ToLookup(kv => kv.Value, kv => kv.Key, comparer);
     var repoNames = Directory.EnumerateDirectories(root).Select(p => Path.GetFileName(p)!)
-        .Where(r => File.Exists(Path.Combine(root, r, "build/version.json"))).Order(StringComparer.Ordinal).ToArray();
+        .Where(r => (selected.Count == 0 || selected.Contains(r)) && File.Exists(Path.Combine(root, r, "build/version.json")))
+        .Order(StringComparer.Ordinal).ToArray();
     var repositories = new List<Repository>();
     var errors = new SortedSet<string>(StringComparer.Ordinal);
     var scopes = new Dictionary<string, (HashSet<string> Pack, HashSet<string> Build)>(comparer);
@@ -165,6 +168,8 @@ try
     }).OrderBy(r => r.Name, StringComparer.Ordinal).ToList();
     foreach (var r in repositories.Where(r => r.Kind is "merge" or "release" && r.Packages.Length == 0))
         errors.Add($"{r.Name}: no published packages.");
+    foreach (var missing in selected.Except(scopes.Keys, comparer))
+        errors.Add($"{missing}: selected repository is not a package publisher.");
 
     var manifest = new { line, repositories, waves, edges, unscheduled, blockers = errors.ToArray() };
     Directory.CreateDirectory(output);
@@ -186,7 +191,7 @@ try
         }
     }
     Save("waves.md", "# 2027.0.1 publication order\n\n"
-        + (errors.Count == 0 ? "" : "Blocked. The waves below are the acyclic prefix only; execute scripts are disabled until blockers are resolved.\n\n")
+        + (errors.Count == 0 ? "" : "The full rollout is blocked. The waves below are the acyclic prefix only. Wave 01 requires its independent preflight; all later waves are blocked.\n\n")
         + string.Join("", waves.Select((w, index) => $"- Wave {index + 1:00}: {string.Join(", ", w)}\n"))
         + "\n## Non-publishers\n\n"
         + string.Join("", repositories.Where(r => r.Kind is "consumer" or "excluded")
