@@ -19,7 +19,7 @@ foreach ($repo in $repos) {
     $dp = Join-Path $repo.FullName 'Directory.Packages.props'
     if (Test-Path $dp) {
         $t = Get-Content $dp -Raw
-        $n = $t -replace '(Include="Novolis\.[^"]+"\s+Version=")2026\.[0-9.]+[^"]*(")', '${1}2026.1.*${2}'
+        $n = $t -replace '(Include="Novolis\.[^"]+"\s+Version=")2026\.[0-9.]+[^"]*(")', '${1}2027.0.*${2}'
         if ($n -ne $t) { Set-Content $dp $n.TrimEnd() -Encoding utf8NoBOM }
     }
 }
@@ -27,7 +27,7 @@ foreach ($repo in $repos) {
 $labDp = Join-Path $Root 'novolis-lab\Directory.Packages.props'
 if (Test-Path $labDp) {
     $t = Get-Content $labDp -Raw
-    $n = $t -replace '(Include="Novolis\.[^"]+"\s+Version=")2026\.[0-9.]+[^"]*(")', '${1}2026.1.*${2}'
+    $n = $t -replace '(Include="Novolis\.[^"]+"\s+Version=")2026\.[0-9.]+[^"]*(")', '${1}2027.0.*${2}'
     if ($n -ne $t) { Set-Content $labDp $n.TrimEnd() -Encoding utf8NoBOM }
 }
 

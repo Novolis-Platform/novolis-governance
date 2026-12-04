@@ -68,11 +68,11 @@ function Get-NovolisGprPackageVersions {
 function Test-NovolisJunkPackageVersion {
     <#
     .SYNOPSIS
-      Returns $true when a NuGet version is a known throwaway that poisons 2026.1.* floats.
+      Returns $true when a NuGet version is a known throwaway that poisons 2027.0.* floats.
     .DESCRIPTION
       Real Novolis CI versions are YEAR.MAJOR.MINOR.BUILD (four segments), e.g. 2026.1.6.53.
       Junk like 2026.1.99 or 2026.1.100 is three segments and sorts above legitimate builds
-      under a platform-line float (2026.1.*).
+      under a platform-line float (2027.0.*).
     #>
     param(
         [Parameter(Mandatory)]

@@ -1,6 +1,6 @@
 # Platform import — Phase 4 backlog
 
-Tracked in [platform-import-plan.md](platform-import-plan.md). **Do not start** until Phase 1–2 packages are on GPR (`2026.1.*`).
+Tracked in [platform-import-plan.md](platform-import-plan.md). **Do not start** until Phase 1–2 packages are on GPR (`2027.0.*`).
 
 | Wave | Repo | Frank source | Blockers |
 |------|------|--------------|----------|

@@ -182,7 +182,7 @@ See [`platform-import-phase4-backlog.md`](platform-import-phase4-backlog.md).
 
 1. `pwsh -File novolis-governance/scripts/verify-nuget-only.ps1` → exit 0
 2. Affected solution `dotnet build` + `dotnet test`
-3. Pack affected packages `2026.1.*`; bump consumer `Directory.Packages.props`
+3. Pack affected packages `2027.0.*`; bump consumer `Directory.Packages.props`
 4. Update this status table + [frank-inventory.md](frank-inventory.md)
 
 ---

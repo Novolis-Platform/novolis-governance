@@ -72,7 +72,7 @@ pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemot
 | [`Novolis.ProjectReferenceMode.props`](../build/Novolis.ProjectReferenceMode.props) | Trigger + workspace root |
 | [`Novolis.ProjectReferenceMode.targets`](../build/Novolis.ProjectReferenceMode.targets) | Evaluation-time intersect substitution (required for NuGet static-graph restore) |
 | [`Novolis.LibraryReferenceBridge.props`](../build/Novolis.LibraryReferenceBridge.props) | Copy map → `LibraryProjectMap` |
-| [`Novolis.LibraryReference.targets`](../build/Novolis.LibraryReference.targets) | Expand `LibraryReference` after the map; default version `2026.1.*` |
+| [`Novolis.LibraryReference.targets`](../build/Novolis.LibraryReference.targets) | Expand `LibraryReference` after the map; default version `2027.0.*` |
 | [`Novolis.Packaging.targets`](../build/Novolis.Packaging.targets) | Imports mode targets (all repos) |
 | `Novolis.Workspaces.DotNet.Slnx` + `novolis-solution generate` | Map + meta-solution generator |
 
@@ -93,7 +93,7 @@ imports without adding cross-repository project references to consumer files.
 </ItemGroup>
 ```
 
-Governance copies `@(NovolisPackageProject)` into `@(LibraryProjectMap)`, then expands the item: sibling `.csproj` exists → `ProjectReference`; missing → `PackageReference` at `2026.1.*` (`LibraryReferenceDefaultVersion`). This does not depend on `NovolisUseProjectReferences`.
+Governance copies `@(NovolisPackageProject)` into `@(LibraryProjectMap)`, then expands the item: sibling `.csproj` exists → `ProjectReference`; missing → `PackageReference` at `2027.0.*` (`LibraryReferenceDefaultVersion`). This does not depend on `NovolisUseProjectReferences`.
 
 Existing `PackageReference` items still use ProjectReference mode. Leave that mode in place until those items are switched.
 

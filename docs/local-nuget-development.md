@@ -36,7 +36,7 @@ See [library-boundaries.md](library-boundaries.md).
 
 | Context | Version |
 |---------|---------|
-| CI / GitHub Packages | Platform line `2026.1.*` — see [package-policy.md](package-policy.md) |
+| CI / GitHub Packages | Platform line `2027.0.*` — see [package-policy.md](package-policy.md) |
 | Local meta build | Source via ProjectReference mode (no version bump needed) |
 
 ## Related

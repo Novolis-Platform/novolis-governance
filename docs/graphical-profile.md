@@ -97,7 +97,7 @@ libraries at the edge.
 
 The delivery surfaces follow the same separation:
 
-- GitHub Packages carries continuous `2026.1.*` package builds.
+- GitHub Packages carries continuous `2027.0.*` package builds.
 - GitHub Releases carries installable products, Android bundles, and other
   deliberate artifacts.
 - Library merges promote packages to nuget.org. A GitHub Release does not.

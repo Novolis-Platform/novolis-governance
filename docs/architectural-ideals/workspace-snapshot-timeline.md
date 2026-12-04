@@ -32,4 +32,4 @@ Editor and studio apps (Voice Studio, scenario tools, 4X saves) need:
 
 ## Consumer pattern
 
-Apps reference adapter packages (`Workspaces.Timeline`, etc.) via GitHub Packages `2026.1.*`. See [novolis-workspaces design](https://github.com/Novolis-Platform/novolis-workspaces/blob/main/docs/design.md).
+Apps reference adapter packages (`Workspaces.Timeline`, etc.) via GitHub Packages `2027.0.*`. See [novolis-workspaces design](https://github.com/Novolis-Platform/novolis-workspaces/blob/main/docs/design.md).

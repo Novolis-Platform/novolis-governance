@@ -42,7 +42,7 @@ if (hits.Count == 0)
     return 0;
 }
 
-Console.Error.WriteLine($"Found {hits.Count} build-line float(s). Prefer 2026.1.* or an exact published pin:");
+Console.Error.WriteLine($"Found {hits.Count} build-line float(s). Prefer 2027.0.* or an exact published pin:");
 foreach (var hit in hits)
     Console.Error.WriteLine($"  {hit.File}:{hit.Line} {hit.Package} {hit.Version}");
 Console.Error.WriteLine("See novolis-governance/docs/nuget-only-policy.md");

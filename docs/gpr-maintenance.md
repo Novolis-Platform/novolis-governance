@@ -1,6 +1,6 @@
 # GitHub Packages (GPR) maintenance
 
-Operational runbook for keeping the Novolis org NuGet feed healthy. Floats (`2026.1.*`) only work when the feed has no throwaway versions and packages are linked to their publishing repos.
+Operational runbook for keeping the Novolis org NuGet feed healthy. Floats (`2027.0.*`) only work when the feed has no throwaway versions and packages are linked to their publishing repos.
 
 ## Quick overview
 
@@ -26,7 +26,7 @@ Requires `gh` authenticated with `read:packages` (delete needs `delete:packages`
 |--------|---------|------|
 | [`gpr-health-check.ps1`](../scripts/gpr-health-check.ps1) | One-shot: overview + junk + floats + local feeds + stale ids + nuget-only + project-ref mode | 1 if any hard check fails |
 | [`gpr-package-overview.ps1`](../scripts/gpr-package-overview.ps1) | Package inventory (latest, versions, linked repo, visibility) | 1 if unlinked or junk present |
-| [`gpr-find-junk-versions.ps1`](../scripts/gpr-find-junk-versions.ps1) | List throwaway versions that poison `2026.1.*` | 1 if any found |
+| [`gpr-find-junk-versions.ps1`](../scripts/gpr-find-junk-versions.ps1) | List throwaway versions that poison `2027.0.*` | 1 if any found |
 | [`gpr-remove-junk-versions.ps1`](../scripts/gpr-remove-junk-versions.ps1) | Delete junk versions (`-WhatIf` first) | 1 on API failure |
 | [`gpr-find-broken-deps.ps1`](../scripts/gpr-find-broken-deps.ps1) | Latest nuspec depends on a Novolis version missing from GPR | 1 if broken edges found |
 | [`gpr-delete-package-version.ps1`](../scripts/gpr-delete-package-version.ps1) | Delete one package version by id+version (`-WhatIf` first) | 1 on API failure |
@@ -51,7 +51,7 @@ Junk (delete on sight):
 - `2026.1.99`, `2026.1.100`
 - Three-segment `2026.1.N` with `N >= 90` (local/bootstrap stubs)
 
-Under a platform float `2026.1.*`, `2026.1.99` sorts **above** `2026.1.10.36` and silently wins restore.
+Under a platform float `2027.0.*`, `2026.1.99` sorts **above** `2026.1.10.36` and silently wins restore.
 
 ## Cleanup procedure
 
@@ -91,17 +91,17 @@ Under a platform float `2026.1.*`, `2026.1.99` sorts **above** `2026.1.10.36` an
 
 | Pattern | OK? | Notes |
 |---------|-----|-------|
-| `2026.1.*` | Yes | Platform line — **only** allowed float |
-| `2026.1.10.*` / `2026.1.1.*` | No | Build-line float; fails when that build was never published |
-| Exact `2026.1.10.32` | Avoid | Prefer `2026.1.*`; pins hide publish races and rot |
+| `2027.0.*` | Yes | Platform line — **only** allowed float |
+| `2026.1.10.*` / `2027.0.0.*` | No | Build-line float; fails when that build was never published |
+| Exact `2026.1.10.32` | Avoid | Prefer `2027.0.*`; pins hide publish races and rot |
 
-Normalize checkout floats by setting `Novolis.*` versions to `2026.1.*` and re-running `find-build-line-floats.cs`. The one-shot rewrite script was retired.
+Normalize checkout floats by setting `Novolis.*` versions to `2027.0.*` and re-running `find-build-line-floats.cs`. The one-shot rewrite script was retired.
 
 ## Broken dependency versions (float poison)
 
 A published package whose nuspec requires a **missing** Novolis dependency version
 (e.g. `Live.Protocol 2026.1.10.36` → `LocalIpc 2026.1.10.36` never published) wins
-`2026.1.*` restores and fails consumers.
+`2027.0.*` restores and fails consumers.
 
 ```powershell
 # Targeted

@@ -1,4 +1,4 @@
-// Find throwaway NuGet versions on GitHub Packages that poison 2026.1.* floats.
+// Find throwaway NuGet versions on GitHub Packages that poison 2027.0.* floats.
 //
 //   dotnet run --file d:\novolis\novolis-governance\scripts\gpr-find-junk-versions.cs
 
@@ -41,7 +41,7 @@ if (hits.Count == 0)
     return 0;
 }
 
-Console.Error.WriteLine($"Found {hits.Count} junk version(s) that can poison 2026.1.* floats:");
+Console.Error.WriteLine($"Found {hits.Count} junk version(s) that can poison 2027.0.* floats:");
 foreach (var hit in hits.OrderBy(h => h.Package).ThenBy(h => h.Version))
     Console.Error.WriteLine($"  {hit.Package} {hit.Version} {hit.Repository} {hit.Created}");
 Console.Error.WriteLine("Remove with gpr-remove-junk-versions.ps1 (stays PowerShell).");

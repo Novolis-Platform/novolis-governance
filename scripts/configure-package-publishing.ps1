@@ -6,9 +6,9 @@ $SyncScript = Join-Path $PSScriptRoot 'sync-version-props.ps1'
 $GovVersionJson = Join-Path $PSScriptRoot '..\build\version.json'
 $versionJsonTemplate = @'
 {
-  "year": 2026,
-  "major": 1,
-  "minor": 2,
+  "year": 2027,
+  "major": 0,
+  "minor": 0,
   "dotnetBaseline": "net11.0",
   "publicPackage": true
 }

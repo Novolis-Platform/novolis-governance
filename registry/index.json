@@ -5,7 +5,7 @@
       "id": "novolis.agent.core",
       "name": "Novolis.Agent.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-agent",
       "packageId": "Novolis.Agent.Core"
@@ -14,7 +14,7 @@
       "id": "novolis.agent.surface",
       "name": "Novolis.Agent.Surface",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-agent",
       "packageId": "Novolis.Agent.Surface"
@@ -23,7 +23,7 @@
       "id": "novolis.agent.testing",
       "name": "Novolis.Agent.Testing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-agent",
       "packageId": "Novolis.Agent.Testing"
@@ -32,7 +32,7 @@
       "id": "novolis.analyzers.codelength",
       "name": "Novolis.Analyzers.CodeLength",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-analyzers",
       "packageId": "Novolis.Analyzers.CodeLength"
@@ -41,7 +41,7 @@
       "id": "novolis.analyzers.conventions",
       "name": "Novolis.Analyzers.Conventions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-analyzers",
       "packageId": "Novolis.Analyzers.Conventions"
@@ -50,7 +50,7 @@
       "id": "novolis.analyzers.licensing",
       "name": "Novolis.Analyzers.Licensing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-analyzers",
       "packageId": "Novolis.Analyzers.Licensing"
@@ -59,7 +59,7 @@
       "id": "novolis.analyzers.onetypeperfile",
       "name": "Novolis.Analyzers.OneTypePerFile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-analyzers",
       "packageId": "Novolis.Analyzers.OneTypePerFile"
@@ -68,7 +68,7 @@
       "id": "novolis.analyzers.readabilitycomplexity",
       "name": "Novolis.Analyzers.ReadabilityComplexity",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-analyzers",
       "packageId": "Novolis.Analyzers.ReadabilityComplexity"
@@ -77,7 +77,7 @@
       "id": "novolis.analyzers.stackboundaries",
       "name": "Novolis.Analyzers.StackBoundaries",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-analyzers",
       "packageId": "Novolis.Analyzers.StackBoundaries"
@@ -86,7 +86,7 @@
       "id": "novolis.aspire.hosting.signoz",
       "name": "Novolis.Aspire.Hosting.Signoz",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-aspire",
       "packageId": "Novolis.Aspire.Hosting.Signoz"
@@ -95,7 +95,7 @@
       "id": "novolis.assetstudio",
       "name": "Novolis.AssetStudio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.AssetStudio"
@@ -104,7 +104,7 @@
       "id": "novolis.assetstudio.authoring",
       "name": "Novolis.AssetStudio.Authoring",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.AssetStudio.Authoring"
@@ -113,7 +113,7 @@
       "id": "novolis.assetstudio.export",
       "name": "Novolis.AssetStudio.Export",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.AssetStudio.Export"
@@ -122,7 +122,7 @@
       "id": "novolis.assetstudio.import",
       "name": "Novolis.AssetStudio.Import",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.AssetStudio.Import"
@@ -131,7 +131,7 @@
       "id": "novolis.astro.abstractions",
       "name": "Novolis.Astro.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Abstractions"
@@ -140,7 +140,7 @@
       "id": "novolis.astro.assessment",
       "name": "Novolis.Astro.Assessment",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Assessment"
@@ -149,7 +149,7 @@
       "id": "novolis.astro.catalog",
       "name": "Novolis.Astro.Catalog",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Catalog"
@@ -158,7 +158,7 @@
       "id": "novolis.astro.catalog.data",
       "name": "Novolis.Astro.Catalog.Data",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Catalog.Data"
@@ -167,7 +167,7 @@
       "id": "novolis.astro.overlay",
       "name": "Novolis.Astro.Overlay",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Overlay"
@@ -176,7 +176,7 @@
       "id": "novolis.astro.plotting",
       "name": "Novolis.Astro.Plotting",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Plotting"
@@ -185,7 +185,7 @@
       "id": "novolis.astro.routing",
       "name": "Novolis.Astro.Routing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-astro",
       "packageId": "Novolis.Astro.Routing"
@@ -194,7 +194,7 @@
       "id": "novolis.audio",
       "name": "Novolis.Audio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio"
@@ -203,7 +203,7 @@
       "id": "novolis.audio.abstractions",
       "name": "Novolis.Audio.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Abstractions"
@@ -212,7 +212,7 @@
       "id": "novolis.audio.bindings",
       "name": "Novolis.Audio.Bindings",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Bindings"
@@ -221,7 +221,7 @@
       "id": "novolis.audio.catalog",
       "name": "Novolis.Audio.Catalog",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Catalog"
@@ -230,7 +230,7 @@
       "id": "novolis.audio.codecs",
       "name": "Novolis.Audio.Codecs",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Codecs"
@@ -239,7 +239,7 @@
       "id": "novolis.audio.core",
       "name": "Novolis.Audio.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Core"
@@ -248,7 +248,7 @@
       "id": "novolis.audio.edit",
       "name": "Novolis.Audio.Edit",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Edit"
@@ -257,7 +257,7 @@
       "id": "novolis.audio.effects",
       "name": "Novolis.Audio.Effects",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Effects"
@@ -266,7 +266,7 @@
       "id": "novolis.audio.filters",
       "name": "Novolis.Audio.Filters",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Filters"
@@ -275,7 +275,7 @@
       "id": "novolis.audio.live",
       "name": "Novolis.Audio.Live",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Live"
@@ -284,7 +284,7 @@
       "id": "novolis.audio.live.dsl",
       "name": "Novolis.Audio.Live.Dsl",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Live.Dsl"
@@ -293,7 +293,7 @@
       "id": "novolis.audio.live.protocol",
       "name": "Novolis.Audio.Live.Protocol",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Live.Protocol"
@@ -302,7 +302,7 @@
       "id": "novolis.audio.live.render",
       "name": "Novolis.Audio.Live.Render",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Live.Render"
@@ -311,7 +311,7 @@
       "id": "novolis.audio.live.visuals",
       "name": "Novolis.Audio.Live.Visuals",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Live.Visuals"
@@ -320,7 +320,7 @@
       "id": "novolis.audio.manifests",
       "name": "Novolis.Audio.Manifests",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Manifests"
@@ -329,7 +329,7 @@
       "id": "novolis.audio.midi",
       "name": "Novolis.Audio.Midi",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Midi"
@@ -338,7 +338,7 @@
       "id": "novolis.audio.musictheory",
       "name": "Novolis.Audio.MusicTheory",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.MusicTheory"
@@ -347,7 +347,7 @@
       "id": "novolis.audio.musicxml",
       "name": "Novolis.Audio.MusicXml",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.MusicXml"
@@ -356,7 +356,7 @@
       "id": "novolis.audio.native",
       "name": "Novolis.Audio.Native",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Native"
@@ -365,7 +365,7 @@
       "id": "novolis.audio.output.abstractions",
       "name": "Novolis.Audio.Output.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Output.Abstractions"
@@ -374,7 +374,7 @@
       "id": "novolis.audio.output.naudio",
       "name": "Novolis.Audio.Output.NAudio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Output.NAudio"
@@ -383,7 +383,7 @@
       "id": "novolis.audio.patterns",
       "name": "Novolis.Audio.Patterns",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Patterns"
@@ -392,7 +392,7 @@
       "id": "novolis.audio.playback",
       "name": "Novolis.Audio.Playback",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Playback"
@@ -401,7 +401,7 @@
       "id": "novolis.audio.runtime",
       "name": "Novolis.Audio.Runtime",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Runtime"
@@ -410,7 +410,7 @@
       "id": "novolis.audio.voice",
       "name": "Novolis.Audio.Voice",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice"
@@ -419,7 +419,7 @@
       "id": "novolis.audio.voice.abstractions",
       "name": "Novolis.Audio.Voice.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Abstractions"
@@ -428,7 +428,7 @@
       "id": "novolis.audio.voice.azurespeech",
       "name": "Novolis.Audio.Voice.AzureSpeech",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.AzureSpeech"
@@ -437,7 +437,7 @@
       "id": "novolis.audio.voice.design",
       "name": "Novolis.Audio.Voice.Design",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Design"
@@ -446,7 +446,7 @@
       "id": "novolis.audio.voice.edgetts",
       "name": "Novolis.Audio.Voice.EdgeTts",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.EdgeTts"
@@ -455,7 +455,7 @@
       "id": "novolis.audio.voice.kokoro",
       "name": "Novolis.Audio.Voice.Kokoro",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Kokoro"
@@ -464,7 +464,7 @@
       "id": "novolis.audio.voice.phraseology",
       "name": "Novolis.Audio.Voice.Phraseology",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Phraseology"
@@ -473,7 +473,7 @@
       "id": "novolis.audio.voice.platform.abstractions",
       "name": "Novolis.Audio.Voice.Platform.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Platform.Abstractions"
@@ -482,7 +482,7 @@
       "id": "novolis.audio.voice.platform.android",
       "name": "Novolis.Audio.Voice.Platform.Android",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Platform.Android"
@@ -491,7 +491,7 @@
       "id": "novolis.audio.voice.platform.maui",
       "name": "Novolis.Audio.Voice.Platform.Maui",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Platform.Maui"
@@ -500,7 +500,7 @@
       "id": "novolis.audio.voice.platform.windows",
       "name": "Novolis.Audio.Voice.Platform.Windows",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Platform.Windows"
@@ -509,7 +509,7 @@
       "id": "novolis.audio.voice.profiles",
       "name": "Novolis.Audio.Voice.Profiles",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.Profiles"
@@ -518,7 +518,7 @@
       "id": "novolis.audio.voice.sherpaonnx",
       "name": "Novolis.Audio.Voice.SherpaOnnx",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-audio",
       "packageId": "Novolis.Audio.Voice.SherpaOnnx"
@@ -527,7 +527,7 @@
       "id": "novolis.avalonia.agent",
       "name": "Novolis.Avalonia.Agent",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Agent"
@@ -536,7 +536,7 @@
       "id": "novolis.avalonia.agent.protocol",
       "name": "Novolis.Avalonia.Agent.Protocol",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Agent.Protocol"
@@ -545,7 +545,7 @@
       "id": "novolis.avalonia.assetstudio",
       "name": "Novolis.Avalonia.AssetStudio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.AssetStudio"
@@ -554,7 +554,7 @@
       "id": "novolis.avalonia.audio",
       "name": "Novolis.Avalonia.Audio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Audio"
@@ -563,7 +563,7 @@
       "id": "novolis.avalonia.briefing",
       "name": "Novolis.Avalonia.Briefing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Briefing"
@@ -572,7 +572,7 @@
       "id": "novolis.avalonia.cad",
       "name": "Novolis.Avalonia.Cad",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Cad"
@@ -581,7 +581,7 @@
       "id": "novolis.avalonia.cad.ship",
       "name": "Novolis.Avalonia.Cad.Ship",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Cad.Ship"
@@ -590,7 +590,7 @@
       "id": "novolis.avalonia.chat",
       "name": "Novolis.Avalonia.Chat",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Chat"
@@ -599,7 +599,7 @@
       "id": "novolis.avalonia.controls",
       "name": "Novolis.Avalonia.Controls",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Controls"
@@ -608,7 +608,7 @@
       "id": "novolis.avalonia.controls.sketch",
       "name": "Novolis.Avalonia.Controls.Sketch",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Controls.Sketch"
@@ -617,7 +617,7 @@
       "id": "novolis.avalonia.diagnostics",
       "name": "Novolis.Avalonia.Diagnostics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Diagnostics"
@@ -626,7 +626,7 @@
       "id": "novolis.avalonia.gaming",
       "name": "Novolis.Avalonia.Gaming",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Gaming"
@@ -635,7 +635,7 @@
       "id": "novolis.avalonia.git",
       "name": "Novolis.Avalonia.Git",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Git"
@@ -644,7 +644,7 @@
       "id": "novolis.avalonia.graphicalprofile",
       "name": "Novolis.Avalonia.GraphicalProfile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.GraphicalProfile"
@@ -653,7 +653,7 @@
       "id": "novolis.avalonia.layout",
       "name": "Novolis.Avalonia.Layout",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Layout"
@@ -662,7 +662,7 @@
       "id": "novolis.avalonia.live",
       "name": "Novolis.Avalonia.Live",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Live"
@@ -671,7 +671,7 @@
       "id": "novolis.avalonia.manuscript",
       "name": "Novolis.Avalonia.Manuscript",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Manuscript"
@@ -680,7 +680,7 @@
       "id": "novolis.avalonia.map",
       "name": "Novolis.Avalonia.Map",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Map"
@@ -689,7 +689,7 @@
       "id": "novolis.avalonia.markdown",
       "name": "Novolis.Avalonia.Markdown",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Markdown"
@@ -698,7 +698,7 @@
       "id": "novolis.avalonia.mermaid",
       "name": "Novolis.Avalonia.Mermaid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Mermaid"
@@ -707,7 +707,7 @@
       "id": "novolis.avalonia.mobile",
       "name": "Novolis.Avalonia.Mobile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Mobile"
@@ -716,7 +716,7 @@
       "id": "novolis.avalonia.mobile.android",
       "name": "Novolis.Avalonia.Mobile.Android",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Mobile.Android"
@@ -725,7 +725,7 @@
       "id": "novolis.avalonia.mobile.desktop",
       "name": "Novolis.Avalonia.Mobile.Desktop",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Mobile.Desktop"
@@ -734,7 +734,7 @@
       "id": "novolis.avalonia.modeling",
       "name": "Novolis.Avalonia.Modeling",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Modeling"
@@ -743,7 +743,7 @@
       "id": "novolis.avalonia.navigation",
       "name": "Novolis.Avalonia.Navigation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Navigation"
@@ -752,7 +752,7 @@
       "id": "novolis.avalonia.ndjson",
       "name": "Novolis.Avalonia.Ndjson",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Ndjson"
@@ -761,7 +761,7 @@
       "id": "novolis.avalonia.packaging.inno",
       "name": "Novolis.Avalonia.Packaging.Inno",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Packaging.Inno"
@@ -770,7 +770,7 @@
       "id": "novolis.avalonia.raylib",
       "name": "Novolis.Avalonia.Raylib",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Raylib"
@@ -779,7 +779,7 @@
       "id": "novolis.avalonia.rendering",
       "name": "Novolis.Avalonia.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Rendering"
@@ -788,7 +788,7 @@
       "id": "novolis.avalonia.ship",
       "name": "Novolis.Avalonia.Ship",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Ship"
@@ -797,7 +797,7 @@
       "id": "novolis.avalonia.ship.design",
       "name": "Novolis.Avalonia.Ship.Design",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Ship.Design"
@@ -806,7 +806,7 @@
       "id": "novolis.avalonia.speech",
       "name": "Novolis.Avalonia.Speech",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Speech"
@@ -815,7 +815,7 @@
       "id": "novolis.avalonia.starmap",
       "name": "Novolis.Avalonia.StarMap",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.StarMap"
@@ -824,7 +824,7 @@
       "id": "novolis.avalonia.studio",
       "name": "Novolis.Avalonia.Studio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Studio"
@@ -833,7 +833,7 @@
       "id": "novolis.avalonia.torrent",
       "name": "Novolis.Avalonia.Torrent",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Torrent"
@@ -842,7 +842,7 @@
       "id": "novolis.avalonia.updates",
       "name": "Novolis.Avalonia.Updates",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Updates"
@@ -851,7 +851,7 @@
       "id": "novolis.avalonia.video",
       "name": "Novolis.Avalonia.Video",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Video"
@@ -860,7 +860,7 @@
       "id": "novolis.avalonia.voice",
       "name": "Novolis.Avalonia.Voice",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-avalonia",
       "packageId": "Novolis.Avalonia.Voice"
@@ -869,7 +869,7 @@
       "id": "novolis.blazor.components",
       "name": "Novolis.Blazor.Components",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-blazor",
       "packageId": "Novolis.Blazor.Components"
@@ -878,7 +878,7 @@
       "id": "novolis.blazor.graphicalprofile",
       "name": "Novolis.Blazor.GraphicalProfile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-blazor",
       "packageId": "Novolis.Blazor.GraphicalProfile"
@@ -887,7 +887,7 @@
       "id": "novolis.blazor.mermaid",
       "name": "Novolis.Blazor.Mermaid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-blazor",
       "packageId": "Novolis.Blazor.Mermaid"
@@ -896,7 +896,7 @@
       "id": "novolis.cad.blueprint",
       "name": "Novolis.Cad.Blueprint",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Blueprint"
@@ -905,7 +905,7 @@
       "id": "novolis.cad.drawing",
       "name": "Novolis.Cad.Drawing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Drawing"
@@ -914,7 +914,7 @@
       "id": "novolis.cad.evaluation",
       "name": "Novolis.Cad.Evaluation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Evaluation"
@@ -923,7 +923,7 @@
       "id": "novolis.cad.generation",
       "name": "Novolis.Cad.Generation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Generation"
@@ -932,7 +932,7 @@
       "id": "novolis.cad.hierarchy",
       "name": "Novolis.Cad.Hierarchy",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Hierarchy"
@@ -941,7 +941,7 @@
       "id": "novolis.cad.primitives",
       "name": "Novolis.Cad.Primitives",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Primitives"
@@ -950,7 +950,7 @@
       "id": "novolis.cad.scenebridge",
       "name": "Novolis.Cad.SceneBridge",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.SceneBridge"
@@ -959,7 +959,7 @@
       "id": "novolis.cad.visibility",
       "name": "Novolis.Cad.Visibility",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-cad",
       "packageId": "Novolis.Cad.Visibility"
@@ -968,7 +968,7 @@
       "id": "novolis.chat.abstractions",
       "name": "Novolis.Chat.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-chat",
       "packageId": "Novolis.Chat.Abstractions"
@@ -977,7 +977,7 @@
       "id": "novolis.chat.directory",
       "name": "Novolis.Chat.Directory",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-chat",
       "packageId": "Novolis.Chat.Directory"
@@ -986,7 +986,7 @@
       "id": "novolis.chat.hosting.aspnetcore",
       "name": "Novolis.Chat.Hosting.AspNetCore",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-chat",
       "packageId": "Novolis.Chat.Hosting.AspNetCore"
@@ -995,7 +995,7 @@
       "id": "novolis.chat.live",
       "name": "Novolis.Chat.Live",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-chat",
       "packageId": "Novolis.Chat.Live"
@@ -1004,7 +1004,7 @@
       "id": "novolis.civics.agents",
       "name": "Novolis.Civics.Agents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-civics",
       "packageId": "Novolis.Civics.Agents"
@@ -1013,7 +1013,7 @@
       "id": "novolis.civics.core",
       "name": "Novolis.Civics.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-civics",
       "packageId": "Novolis.Civics.Core"
@@ -1022,7 +1022,7 @@
       "id": "novolis.civics.economybridge",
       "name": "Novolis.Civics.EconomyBridge",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-civics",
       "packageId": "Novolis.Civics.EconomyBridge"
@@ -1031,7 +1031,7 @@
       "id": "novolis.civics.simulation",
       "name": "Novolis.Civics.Simulation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-civics",
       "packageId": "Novolis.Civics.Simulation"
@@ -1040,7 +1040,7 @@
       "id": "novolis.codegen.bindings",
       "name": "Novolis.CodeGen.Bindings",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Bindings"
@@ -1049,7 +1049,7 @@
       "id": "novolis.codegen.bindings.roslyn",
       "name": "Novolis.CodeGen.Bindings.Roslyn",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Bindings.Roslyn"
@@ -1058,7 +1058,7 @@
       "id": "novolis.codegen.pipeline",
       "name": "Novolis.CodeGen.Pipeline",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Pipeline"
@@ -1067,7 +1067,7 @@
       "id": "novolis.codegen.reflection",
       "name": "Novolis.CodeGen.Reflection",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Reflection"
@@ -1076,7 +1076,7 @@
       "id": "novolis.codegen.reflection.classdiagram",
       "name": "Novolis.CodeGen.Reflection.ClassDiagram",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Reflection.ClassDiagram"
@@ -1085,7 +1085,7 @@
       "id": "novolis.codegen.reflection.dump",
       "name": "Novolis.CodeGen.Reflection.Dump",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Reflection.Dump"
@@ -1094,7 +1094,7 @@
       "id": "novolis.codegen.xml",
       "name": "Novolis.CodeGen.Xml",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Xml"
@@ -1103,7 +1103,7 @@
       "id": "novolis.codegen.xsd",
       "name": "Novolis.CodeGen.Xsd",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-codegen",
       "packageId": "Novolis.CodeGen.Xsd"
@@ -1112,7 +1112,7 @@
       "id": "novolis.commands.abstractions",
       "name": "Novolis.Commands.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.Abstractions"
@@ -1121,7 +1121,7 @@
       "id": "novolis.commands.dependencyinjection",
       "name": "Novolis.Commands.DependencyInjection",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.DependencyInjection"
@@ -1130,7 +1130,7 @@
       "id": "novolis.commands.engine",
       "name": "Novolis.Commands.Engine",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.Engine"
@@ -1139,7 +1139,7 @@
       "id": "novolis.commands.expressions",
       "name": "Novolis.Commands.Expressions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.Expressions"
@@ -1148,7 +1148,7 @@
       "id": "novolis.commands.navigation",
       "name": "Novolis.Commands.Navigation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.Navigation"
@@ -1157,7 +1157,7 @@
       "id": "novolis.commands.queueing",
       "name": "Novolis.Commands.Queueing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.Queueing"
@@ -1166,7 +1166,7 @@
       "id": "novolis.commands.testing",
       "name": "Novolis.Commands.Testing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-commands",
       "packageId": "Novolis.Commands.Testing"
@@ -1175,7 +1175,7 @@
       "id": "novolis.documents",
       "name": "Novolis.Documents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-documents",
       "packageId": "Novolis.Documents"
@@ -1184,7 +1184,7 @@
       "id": "novolis.documents.layout",
       "name": "Novolis.Documents.Layout",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-documents",
       "packageId": "Novolis.Documents.Layout"
@@ -1193,7 +1193,7 @@
       "id": "novolis.documents.skia",
       "name": "Novolis.Documents.Skia",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-documents",
       "packageId": "Novolis.Documents.Skia"
@@ -1202,7 +1202,7 @@
       "id": "novolis.economy.abstractions",
       "name": "Novolis.Economy.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Abstractions"
@@ -1211,7 +1211,7 @@
       "id": "novolis.economy.accounting",
       "name": "Novolis.Economy.Accounting",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Accounting"
@@ -1220,7 +1220,7 @@
       "id": "novolis.economy.agents",
       "name": "Novolis.Economy.Agents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Agents"
@@ -1229,7 +1229,7 @@
       "id": "novolis.economy.core",
       "name": "Novolis.Economy.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Core"
@@ -1238,7 +1238,7 @@
       "id": "novolis.economy.finance",
       "name": "Novolis.Economy.Finance",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Finance"
@@ -1247,7 +1247,7 @@
       "id": "novolis.economy.logistics",
       "name": "Novolis.Economy.Logistics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Logistics"
@@ -1256,7 +1256,7 @@
       "id": "novolis.economy.markets",
       "name": "Novolis.Economy.Markets",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Markets"
@@ -1265,7 +1265,7 @@
       "id": "novolis.economy.models.deterministicbounded",
       "name": "Novolis.Economy.Models.DeterministicBounded",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Models.DeterministicBounded"
@@ -1274,7 +1274,7 @@
       "id": "novolis.economy.models.smallopenregionaltrade",
       "name": "Novolis.Economy.Models.SmallOpenRegionalTrade",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Models.SmallOpenRegionalTrade"
@@ -1283,7 +1283,7 @@
       "id": "novolis.economy.population",
       "name": "Novolis.Economy.Population",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Population"
@@ -1292,7 +1292,7 @@
       "id": "novolis.economy.primitives",
       "name": "Novolis.Economy.Primitives",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Primitives"
@@ -1301,7 +1301,7 @@
       "id": "novolis.economy.production",
       "name": "Novolis.Economy.Production",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Production"
@@ -1310,7 +1310,7 @@
       "id": "novolis.economy.simulation",
       "name": "Novolis.Economy.Simulation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-economy",
       "packageId": "Novolis.Economy.Simulation"
@@ -1319,7 +1319,7 @@
       "id": "novolis.game.humanoid",
       "name": "Novolis.Game.Humanoid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Humanoid"
@@ -1328,7 +1328,7 @@
       "id": "novolis.game.identity",
       "name": "Novolis.Game.Identity",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Identity"
@@ -1337,7 +1337,7 @@
       "id": "novolis.game.identity.abstractions",
       "name": "Novolis.Game.Identity.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Identity.Abstractions"
@@ -1346,7 +1346,7 @@
       "id": "novolis.game.identity.aspnetcore",
       "name": "Novolis.Game.Identity.AspNetCore",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Identity.AspNetCore"
@@ -1355,7 +1355,7 @@
       "id": "novolis.game.menuflows",
       "name": "Novolis.Game.MenuFlows",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.MenuFlows"
@@ -1364,7 +1364,7 @@
       "id": "novolis.game.multiplayer.abstractions",
       "name": "Novolis.Game.Multiplayer.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Multiplayer.Abstractions"
@@ -1373,7 +1373,7 @@
       "id": "novolis.game.multiplayer.aspnetcore",
       "name": "Novolis.Game.Multiplayer.AspNetCore",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Multiplayer.AspNetCore"
@@ -1382,7 +1382,7 @@
       "id": "novolis.game.packaging.inno",
       "name": "Novolis.Game.Packaging.Inno",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Packaging.Inno"
@@ -1391,7 +1391,7 @@
       "id": "novolis.game.procedural",
       "name": "Novolis.Game.Procedural",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Procedural"
@@ -1400,7 +1400,7 @@
       "id": "novolis.game.scenes",
       "name": "Novolis.Game.Scenes",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Scenes"
@@ -1409,7 +1409,7 @@
       "id": "novolis.game.sudoku",
       "name": "Novolis.Game.Sudoku",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-gaming",
       "packageId": "Novolis.Game.Sudoku"
@@ -1418,7 +1418,7 @@
       "id": "novolis.geopolitics.conflict",
       "name": "Novolis.Geopolitics.Conflict",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.Conflict"
@@ -1427,7 +1427,7 @@
       "id": "novolis.geopolitics.core",
       "name": "Novolis.Geopolitics.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.Core"
@@ -1436,7 +1436,7 @@
       "id": "novolis.geopolitics.diplomacy",
       "name": "Novolis.Geopolitics.Diplomacy",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.Diplomacy"
@@ -1445,7 +1445,7 @@
       "id": "novolis.geopolitics.policyagents",
       "name": "Novolis.Geopolitics.PolicyAgents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.PolicyAgents"
@@ -1454,7 +1454,7 @@
       "id": "novolis.geopolitics.scenarios",
       "name": "Novolis.Geopolitics.Scenarios",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.Scenarios"
@@ -1463,7 +1463,7 @@
       "id": "novolis.geopolitics.simulation",
       "name": "Novolis.Geopolitics.Simulation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.Simulation"
@@ -1472,7 +1472,7 @@
       "id": "novolis.geopolitics.trade",
       "name": "Novolis.Geopolitics.Trade",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-geopolitics",
       "packageId": "Novolis.Geopolitics.Trade"
@@ -1481,7 +1481,7 @@
       "id": "novolis.http.authentication",
       "name": "Novolis.Http.Authentication",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-http",
       "packageId": "Novolis.Http.Authentication"
@@ -1490,7 +1490,7 @@
       "id": "novolis.http.client",
       "name": "Novolis.Http.Client",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-http",
       "packageId": "Novolis.Http.Client"
@@ -1499,7 +1499,7 @@
       "id": "novolis.http.documents",
       "name": "Novolis.Http.Documents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-http",
       "packageId": "Novolis.Http.Documents"
@@ -1508,7 +1508,7 @@
       "id": "novolis.http.variables",
       "name": "Novolis.Http.Variables",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-http",
       "packageId": "Novolis.Http.Variables"
@@ -1517,7 +1517,7 @@
       "id": "novolis.inference.abstractions",
       "name": "Novolis.Inference.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.Abstractions"
@@ -1526,7 +1526,7 @@
       "id": "novolis.inference.agentframework",
       "name": "Novolis.Inference.AgentFramework",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.AgentFramework"
@@ -1535,7 +1535,7 @@
       "id": "novolis.inference.images",
       "name": "Novolis.Inference.Images",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.Images"
@@ -1544,7 +1544,7 @@
       "id": "novolis.inference.ollama",
       "name": "Novolis.Inference.Ollama",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.Ollama"
@@ -1553,7 +1553,7 @@
       "id": "novolis.inference.onnx",
       "name": "Novolis.Inference.Onnx",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.Onnx"
@@ -1562,7 +1562,7 @@
       "id": "novolis.inference.safety",
       "name": "Novolis.Inference.Safety",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.Safety"
@@ -1571,7 +1571,7 @@
       "id": "novolis.inference.sharpmind",
       "name": "Novolis.Inference.SharpMind",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inference",
       "packageId": "Novolis.Inference.SharpMind"
@@ -1580,7 +1580,7 @@
       "id": "novolis.inspection",
       "name": "Novolis.Inspection",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inspection",
       "packageId": "Novolis.Inspection"
@@ -1589,7 +1589,7 @@
       "id": "novolis.inspection.http",
       "name": "Novolis.Inspection.Http",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inspection",
       "packageId": "Novolis.Inspection.Http"
@@ -1598,7 +1598,7 @@
       "id": "novolis.inspection.json",
       "name": "Novolis.Inspection.Json",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inspection",
       "packageId": "Novolis.Inspection.Json"
@@ -1607,7 +1607,7 @@
       "id": "novolis.inspection.objectgraph",
       "name": "Novolis.Inspection.ObjectGraph",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inspection",
       "packageId": "Novolis.Inspection.ObjectGraph"
@@ -1616,7 +1616,7 @@
       "id": "novolis.inspection.xml",
       "name": "Novolis.Inspection.Xml",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-inspection",
       "packageId": "Novolis.Inspection.Xml"
@@ -1625,7 +1625,7 @@
       "id": "novolis.install",
       "name": "Novolis.Install",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Install"
@@ -1634,7 +1634,7 @@
       "id": "novolis.io.connecteddevices",
       "name": "Novolis.IO.ConnectedDevices",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.ConnectedDevices"
@@ -1643,7 +1643,7 @@
       "id": "novolis.io.git",
       "name": "Novolis.IO.Git",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Git"
@@ -1652,7 +1652,7 @@
       "id": "novolis.io.github",
       "name": "Novolis.IO.GitHub",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.GitHub"
@@ -1661,7 +1661,7 @@
       "id": "novolis.io.indexing",
       "name": "Novolis.IO.Indexing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Indexing"
@@ -1670,7 +1670,7 @@
       "id": "novolis.io.maps",
       "name": "Novolis.IO.Maps",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Maps"
@@ -1679,7 +1679,7 @@
       "id": "novolis.io.mobile.android",
       "name": "Novolis.IO.Mobile.Android",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Mobile.Android"
@@ -1688,7 +1688,7 @@
       "id": "novolis.io.ndjson",
       "name": "Novolis.IO.Ndjson",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Ndjson"
@@ -1697,7 +1697,7 @@
       "id": "novolis.io.paths",
       "name": "Novolis.IO.Paths",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Paths"
@@ -1706,7 +1706,7 @@
       "id": "novolis.io.platform.android",
       "name": "Novolis.IO.Platform.Android",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Platform.Android"
@@ -1715,7 +1715,7 @@
       "id": "novolis.io.processes",
       "name": "Novolis.IO.Processes",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Processes"
@@ -1724,7 +1724,7 @@
       "id": "novolis.io.recovery",
       "name": "Novolis.IO.Recovery",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Recovery"
@@ -1733,7 +1733,7 @@
       "id": "novolis.io.systemmetrics",
       "name": "Novolis.IO.SystemMetrics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.SystemMetrics"
@@ -1742,7 +1742,7 @@
       "id": "novolis.io.watching",
       "name": "Novolis.IO.Watching",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Watching"
@@ -1751,7 +1751,7 @@
       "id": "novolis.io.workspace",
       "name": "Novolis.IO.Workspace",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Workspace"
@@ -1760,7 +1760,7 @@
       "id": "novolis.io.workspace.abstractions",
       "name": "Novolis.IO.Workspace.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Workspace.Abstractions"
@@ -1769,7 +1769,7 @@
       "id": "novolis.io.workspace.testing",
       "name": "Novolis.IO.Workspace.Testing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-io",
       "packageId": "Novolis.IO.Workspace.Testing"
@@ -1778,7 +1778,7 @@
       "id": "novolis.language.diagnostics",
       "name": "Novolis.Language.Diagnostics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-language",
       "packageId": "Novolis.Language.Diagnostics"
@@ -1787,7 +1787,7 @@
       "id": "novolis.language.execution",
       "name": "Novolis.Language.Execution",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-language",
       "packageId": "Novolis.Language.Execution"
@@ -1796,7 +1796,7 @@
       "id": "novolis.language.robosharp",
       "name": "Novolis.Language.RoboSharp",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-language",
       "packageId": "Novolis.Language.RoboSharp"
@@ -1805,7 +1805,7 @@
       "id": "novolis.language.syntax",
       "name": "Novolis.Language.Syntax",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-language",
       "packageId": "Novolis.Language.Syntax"
@@ -1814,7 +1814,7 @@
       "id": "novolis.language.text",
       "name": "Novolis.Language.Text",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-language",
       "packageId": "Novolis.Language.Text"
@@ -1823,7 +1823,7 @@
       "id": "novolis.logging.agent",
       "name": "Novolis.Logging.Agent",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Agent"
@@ -1832,7 +1832,7 @@
       "id": "novolis.logging.contracts",
       "name": "Novolis.Logging.Contracts",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Contracts"
@@ -1841,7 +1841,7 @@
       "id": "novolis.logging.core",
       "name": "Novolis.Logging.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Core"
@@ -1850,7 +1850,7 @@
       "id": "novolis.logging.diagnostics",
       "name": "Novolis.Logging.Diagnostics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Diagnostics"
@@ -1859,7 +1859,7 @@
       "id": "novolis.logging.faster",
       "name": "Novolis.Logging.Faster",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Faster"
@@ -1868,7 +1868,7 @@
       "id": "novolis.logging.ndjson",
       "name": "Novolis.Logging.Ndjson",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Ndjson"
@@ -1877,7 +1877,7 @@
       "id": "novolis.logging.telemetry",
       "name": "Novolis.Logging.Telemetry",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Telemetry"
@@ -1886,7 +1886,7 @@
       "id": "novolis.logging.transports",
       "name": "Novolis.Logging.Transports",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-logging",
       "packageId": "Novolis.Logging.Transports"
@@ -1895,7 +1895,7 @@
       "id": "novolis.machinelearning.algorithms",
       "name": "Novolis.MachineLearning.Algorithms",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.Algorithms"
@@ -1904,7 +1904,7 @@
       "id": "novolis.machinelearning.automl",
       "name": "Novolis.MachineLearning.AutoMl",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.AutoMl"
@@ -1913,7 +1913,7 @@
       "id": "novolis.machinelearning.core",
       "name": "Novolis.MachineLearning.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.Core"
@@ -1922,7 +1922,7 @@
       "id": "novolis.machinelearning.dump",
       "name": "Novolis.MachineLearning.Dump",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.Dump"
@@ -1931,7 +1931,7 @@
       "id": "novolis.machinelearning.llm.abstractions",
       "name": "Novolis.MachineLearning.Llm.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.Llm.Abstractions"
@@ -1940,7 +1940,7 @@
       "id": "novolis.machinelearning.neural",
       "name": "Novolis.MachineLearning.Neural",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.Neural"
@@ -1949,7 +1949,7 @@
       "id": "novolis.machinelearning.neural.abstractions",
       "name": "Novolis.MachineLearning.Neural.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.Neural.Abstractions"
@@ -1958,7 +1958,7 @@
       "id": "novolis.machinelearning.sharpmind",
       "name": "Novolis.MachineLearning.SharpMind",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-machinelearning",
       "packageId": "Novolis.MachineLearning.SharpMind"
@@ -1967,7 +1967,7 @@
       "id": "novolis.manuscript",
       "name": "Novolis.Manuscript",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript"
@@ -1976,7 +1976,7 @@
       "id": "novolis.manuscript.cli",
       "name": "Novolis.Manuscript.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Manuscript.Cli"
@@ -1985,7 +1985,7 @@
       "id": "novolis.manuscript.editorial",
       "name": "Novolis.Manuscript.Editorial",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.Editorial"
@@ -1994,7 +1994,7 @@
       "id": "novolis.manuscript.export.audio",
       "name": "Novolis.Manuscript.Export.Audio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.Export.Audio"
@@ -2003,7 +2003,7 @@
       "id": "novolis.manuscript.export.markdown",
       "name": "Novolis.Manuscript.Export.Markdown",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.Export.Markdown"
@@ -2012,7 +2012,7 @@
       "id": "novolis.manuscript.export.pdf",
       "name": "Novolis.Manuscript.Export.Pdf",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.Export.Pdf"
@@ -2021,7 +2021,7 @@
       "id": "novolis.manuscript.io",
       "name": "Novolis.Manuscript.IO",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.IO"
@@ -2030,7 +2030,7 @@
       "id": "novolis.manuscript.legacybooks",
       "name": "Novolis.Manuscript.LegacyBooks",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.LegacyBooks"
@@ -2039,7 +2039,7 @@
       "id": "novolis.manuscript.metrics",
       "name": "Novolis.Manuscript.Metrics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.Metrics"
@@ -2048,7 +2048,7 @@
       "id": "novolis.manuscript.protocol",
       "name": "Novolis.Manuscript.Protocol",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.Protocol"
@@ -2057,7 +2057,7 @@
       "id": "novolis.manuscript.references",
       "name": "Novolis.Manuscript.References",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-manuscript",
       "packageId": "Novolis.Manuscript.References"
@@ -2066,7 +2066,7 @@
       "id": "novolis.mapping",
       "name": "Novolis.Mapping",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-mapping",
       "packageId": "Novolis.Mapping"
@@ -2075,7 +2075,7 @@
       "id": "novolis.markup.html",
       "name": "Novolis.Markup.Html",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Html"
@@ -2084,7 +2084,7 @@
       "id": "novolis.markup.markdown",
       "name": "Novolis.Markup.Markdown",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Markdown"
@@ -2093,7 +2093,7 @@
       "id": "novolis.markup.markdown.documents",
       "name": "Novolis.Markup.Markdown.Documents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Markdown.Documents"
@@ -2102,7 +2102,7 @@
       "id": "novolis.markup.markdown.mermaid.rendering",
       "name": "Novolis.Markup.Markdown.Mermaid.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Markdown.Mermaid.Rendering"
@@ -2111,7 +2111,7 @@
       "id": "novolis.markup.markdown.rendering",
       "name": "Novolis.Markup.Markdown.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Markdown.Rendering"
@@ -2120,7 +2120,7 @@
       "id": "novolis.markup.mermaid",
       "name": "Novolis.Markup.Mermaid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Mermaid"
@@ -2129,7 +2129,7 @@
       "id": "novolis.markup.mermaid.rendering",
       "name": "Novolis.Markup.Mermaid.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Mermaid.Rendering"
@@ -2138,7 +2138,7 @@
       "id": "novolis.markup.svg",
       "name": "Novolis.Markup.Svg",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-markup",
       "packageId": "Novolis.Markup.Svg"
@@ -2147,7 +2147,7 @@
       "id": "novolis.math.arrays",
       "name": "Novolis.Math.Arrays",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-math",
       "packageId": "Novolis.Math.Arrays"
@@ -2156,7 +2156,7 @@
       "id": "novolis.math.geometry",
       "name": "Novolis.Math.Geometry",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-math",
       "packageId": "Novolis.Math.Geometry"
@@ -2165,7 +2165,7 @@
       "id": "novolis.math.measure",
       "name": "Novolis.Math.Measure",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-math",
       "packageId": "Novolis.Math.Measure"
@@ -2174,7 +2174,7 @@
       "id": "novolis.math.topology",
       "name": "Novolis.Math.Topology",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-math",
       "packageId": "Novolis.Math.Topology"
@@ -2183,7 +2183,7 @@
       "id": "novolis.maui.activation",
       "name": "Novolis.Maui.Activation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Activation"
@@ -2192,7 +2192,7 @@
       "id": "novolis.maui.agent",
       "name": "Novolis.Maui.Agent",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Agent"
@@ -2201,7 +2201,7 @@
       "id": "novolis.maui.agent.protocol",
       "name": "Novolis.Maui.Agent.Protocol",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Agent.Protocol"
@@ -2210,7 +2210,7 @@
       "id": "novolis.maui.graphicalprofile",
       "name": "Novolis.Maui.GraphicalProfile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.GraphicalProfile"
@@ -2219,7 +2219,7 @@
       "id": "novolis.maui.map",
       "name": "Novolis.Maui.Map",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Map"
@@ -2228,7 +2228,7 @@
       "id": "novolis.maui.markdown",
       "name": "Novolis.Maui.Markdown",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Markdown"
@@ -2237,7 +2237,7 @@
       "id": "novolis.maui.mermaid",
       "name": "Novolis.Maui.Mermaid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Mermaid"
@@ -2246,7 +2246,7 @@
       "id": "novolis.maui.navigation",
       "name": "Novolis.Maui.Navigation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Navigation"
@@ -2255,7 +2255,7 @@
       "id": "novolis.maui.ndjson",
       "name": "Novolis.Maui.Ndjson",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Ndjson"
@@ -2264,7 +2264,7 @@
       "id": "novolis.maui.pdfviewer",
       "name": "Novolis.Maui.PdfViewer",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.PdfViewer"
@@ -2273,7 +2273,7 @@
       "id": "novolis.maui.updates",
       "name": "Novolis.Maui.Updates",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.Updates"
@@ -2282,7 +2282,7 @@
       "id": "novolis.maui.webview",
       "name": "Novolis.Maui.WebView",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-maui",
       "packageId": "Novolis.Maui.WebView"
@@ -2291,7 +2291,7 @@
       "id": "novolis.messaging",
       "name": "Novolis.Messaging",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging"
@@ -2300,7 +2300,7 @@
       "id": "novolis.messaging.abstractions",
       "name": "Novolis.Messaging.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.Abstractions"
@@ -2309,7 +2309,7 @@
       "id": "novolis.messaging.channels",
       "name": "Novolis.Messaging.Channels",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.Channels"
@@ -2318,7 +2318,7 @@
       "id": "novolis.messaging.coordination.abstractions",
       "name": "Novolis.Messaging.Coordination.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.Coordination.Abstractions"
@@ -2327,7 +2327,7 @@
       "id": "novolis.messaging.coordination.inmemory",
       "name": "Novolis.Messaging.Coordination.InMemory",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.Coordination.InMemory"
@@ -2336,7 +2336,7 @@
       "id": "novolis.messaging.coordination.redis",
       "name": "Novolis.Messaging.Coordination.Redis",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.Coordination.Redis"
@@ -2345,7 +2345,7 @@
       "id": "novolis.messaging.securetext",
       "name": "Novolis.Messaging.SecureText",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.SecureText"
@@ -2354,7 +2354,7 @@
       "id": "novolis.messaging.servicebus.abstractions",
       "name": "Novolis.Messaging.ServiceBus.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.ServiceBus.Abstractions"
@@ -2363,7 +2363,7 @@
       "id": "novolis.messaging.servicebus.broker.almost",
       "name": "Novolis.Messaging.ServiceBus.Broker.Almost",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.ServiceBus.Broker.Almost"
@@ -2372,7 +2372,7 @@
       "id": "novolis.messaging.servicebus.client",
       "name": "Novolis.Messaging.ServiceBus.Client",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.ServiceBus.Client"
@@ -2381,7 +2381,7 @@
       "id": "novolis.messaging.servicebus.primitives",
       "name": "Novolis.Messaging.ServiceBus.Primitives",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-messaging",
       "packageId": "Novolis.Messaging.ServiceBus.Primitives"
@@ -2390,7 +2390,7 @@
       "id": "novolis.modeling.import.assimp",
       "name": "Novolis.Modeling.Import.Assimp",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-modeling",
       "packageId": "Novolis.Modeling.Import.Assimp"
@@ -2399,7 +2399,7 @@
       "id": "novolis.modeling.scene",
       "name": "Novolis.Modeling.Scene",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-modeling",
       "packageId": "Novolis.Modeling.Scene"
@@ -2408,7 +2408,7 @@
       "id": "novolis.msbuild.buildreference",
       "name": "Novolis.MSBuild.BuildReference",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-msbuild",
       "packageId": "Novolis.MSBuild.BuildReference"
@@ -2417,7 +2417,7 @@
       "id": "novolis.msbuild.codegen",
       "name": "Novolis.MSBuild.CodeGen",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-msbuild",
       "packageId": "Novolis.MSBuild.CodeGen"
@@ -2426,7 +2426,7 @@
       "id": "novolis.msbuild.libraryreference",
       "name": "Novolis.MSBuild.LibraryReference",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-msbuild",
       "packageId": "Novolis.MSBuild.LibraryReference"
@@ -2435,7 +2435,7 @@
       "id": "novolis.msbuild.packaging",
       "name": "Novolis.MSBuild.Packaging",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-msbuild",
       "packageId": "Novolis.MSBuild.Packaging"
@@ -2444,7 +2444,7 @@
       "id": "novolis.msbuild.toolreference",
       "name": "Novolis.MSBuild.ToolReference",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-msbuild",
       "packageId": "Novolis.MSBuild.ToolReference"
@@ -2453,7 +2453,7 @@
       "id": "novolis.pdf.abstractions",
       "name": "Novolis.Pdf.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Abstractions"
@@ -2462,7 +2462,7 @@
       "id": "novolis.pdf.core",
       "name": "Novolis.Pdf.Core",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Core"
@@ -2471,7 +2471,7 @@
       "id": "novolis.pdf.documents",
       "name": "Novolis.Pdf.Documents",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Documents"
@@ -2480,7 +2480,7 @@
       "id": "novolis.pdf.parsing",
       "name": "Novolis.Pdf.Parsing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Parsing"
@@ -2489,7 +2489,7 @@
       "id": "novolis.pdf.platform",
       "name": "Novolis.Pdf.Platform",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Platform"
@@ -2498,7 +2498,7 @@
       "id": "novolis.pdf.rendering",
       "name": "Novolis.Pdf.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Rendering"
@@ -2507,7 +2507,7 @@
       "id": "novolis.pdf.rendering.skia",
       "name": "Novolis.Pdf.Rendering.Skia",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Rendering.Skia"
@@ -2516,7 +2516,7 @@
       "id": "novolis.pdf.text",
       "name": "Novolis.Pdf.Text",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-pdf",
       "packageId": "Novolis.Pdf.Text"
@@ -2525,7 +2525,7 @@
       "id": "novolis.physics",
       "name": "Novolis.Physics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics"
@@ -2534,7 +2534,7 @@
       "id": "novolis.physics.abstractions",
       "name": "Novolis.Physics.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Abstractions"
@@ -2543,7 +2543,7 @@
       "id": "novolis.physics.aerodynamics",
       "name": "Novolis.Physics.Aerodynamics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Aerodynamics"
@@ -2552,7 +2552,7 @@
       "id": "novolis.physics.astro",
       "name": "Novolis.Physics.Astro",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Astro"
@@ -2561,7 +2561,7 @@
       "id": "novolis.physics.ballistics",
       "name": "Novolis.Physics.Ballistics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Ballistics"
@@ -2570,7 +2570,7 @@
       "id": "novolis.physics.cloth",
       "name": "Novolis.Physics.Cloth",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Cloth"
@@ -2579,7 +2579,7 @@
       "id": "novolis.physics.collision.simple",
       "name": "Novolis.Physics.Collision.Simple",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Collision.Simple"
@@ -2588,7 +2588,7 @@
       "id": "novolis.physics.gravity",
       "name": "Novolis.Physics.Gravity",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Gravity"
@@ -2597,7 +2597,7 @@
       "id": "novolis.physics.joints",
       "name": "Novolis.Physics.Joints",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Joints"
@@ -2606,7 +2606,7 @@
       "id": "novolis.physics.motion",
       "name": "Novolis.Physics.Motion",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Motion"
@@ -2615,7 +2615,7 @@
       "id": "novolis.physics.orbits",
       "name": "Novolis.Physics.Orbits",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-physics",
       "packageId": "Novolis.Physics.Orbits"
@@ -2624,7 +2624,7 @@
       "id": "novolis.raylib",
       "name": "Novolis.Raylib",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib"
@@ -2633,7 +2633,7 @@
       "id": "novolis.raylib.abstractions",
       "name": "Novolis.Raylib.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Abstractions"
@@ -2642,7 +2642,7 @@
       "id": "novolis.raylib.bindings",
       "name": "Novolis.Raylib.Bindings",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Bindings"
@@ -2651,7 +2651,7 @@
       "id": "novolis.raylib.capture",
       "name": "Novolis.Raylib.Capture",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Capture"
@@ -2660,7 +2660,7 @@
       "id": "novolis.raylib.game",
       "name": "Novolis.Raylib.Game",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Game"
@@ -2669,7 +2669,7 @@
       "id": "novolis.raylib.hosting",
       "name": "Novolis.Raylib.Hosting",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Hosting"
@@ -2678,7 +2678,7 @@
       "id": "novolis.raylib.input",
       "name": "Novolis.Raylib.Input",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Input"
@@ -2687,7 +2687,7 @@
       "id": "novolis.raylib.loaders",
       "name": "Novolis.Raylib.Loaders",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Loaders"
@@ -2696,7 +2696,7 @@
       "id": "novolis.raylib.manifests",
       "name": "Novolis.Raylib.Manifests",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Manifests"
@@ -2705,7 +2705,7 @@
       "id": "novolis.raylib.native",
       "name": "Novolis.Raylib.Native",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Native"
@@ -2714,7 +2714,7 @@
       "id": "novolis.raylib.raygui",
       "name": "Novolis.Raylib.Raygui",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Raygui"
@@ -2723,7 +2723,7 @@
       "id": "novolis.raylib.raygui.native",
       "name": "Novolis.Raylib.Raygui.Native",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Raygui.Native"
@@ -2732,7 +2732,7 @@
       "id": "novolis.raylib.runtime",
       "name": "Novolis.Raylib.Runtime",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Runtime"
@@ -2741,7 +2741,7 @@
       "id": "novolis.raylib.testing",
       "name": "Novolis.Raylib.Testing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-raylib",
       "packageId": "Novolis.Raylib.Testing"
@@ -2750,7 +2750,7 @@
       "id": "novolis.registry",
       "name": "Novolis.Registry",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-registry",
       "packageId": "Novolis.Registry"
@@ -2759,7 +2759,7 @@
       "id": "novolis.registry.abstractions",
       "name": "Novolis.Registry.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-registry",
       "packageId": "Novolis.Registry.Abstractions"
@@ -2768,7 +2768,7 @@
       "id": "novolis.registry.github",
       "name": "Novolis.Registry.GitHub",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-registry",
       "packageId": "Novolis.Registry.GitHub"
@@ -2777,7 +2777,7 @@
       "id": "novolis.registry.primitives",
       "name": "Novolis.Registry.Primitives",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-registry",
       "packageId": "Novolis.Registry.Primitives"
@@ -2786,7 +2786,7 @@
       "id": "novolis.registry.updates",
       "name": "Novolis.Registry.Updates",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-registry",
       "packageId": "Novolis.Registry.Updates"
@@ -2795,7 +2795,7 @@
       "id": "novolis.rendering",
       "name": "Novolis.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering"
@@ -2804,7 +2804,7 @@
       "id": "novolis.rendering.abstractions",
       "name": "Novolis.Rendering.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Abstractions"
@@ -2813,7 +2813,7 @@
       "id": "novolis.rendering.appearance",
       "name": "Novolis.Rendering.Appearance",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Appearance"
@@ -2822,7 +2822,7 @@
       "id": "novolis.rendering.backends.cpu",
       "name": "Novolis.Rendering.Backends.Cpu",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Backends.Cpu"
@@ -2831,7 +2831,7 @@
       "id": "novolis.rendering.backends.igpu",
       "name": "Novolis.Rendering.Backends.Igpu",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Backends.Igpu"
@@ -2840,7 +2840,7 @@
       "id": "novolis.rendering.backends.vulkan",
       "name": "Novolis.Rendering.Backends.Vulkan",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Backends.Vulkan"
@@ -2849,7 +2849,7 @@
       "id": "novolis.rendering.compile",
       "name": "Novolis.Rendering.Compile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Compile"
@@ -2858,7 +2858,7 @@
       "id": "novolis.rendering.dependencyinjection",
       "name": "Novolis.Rendering.DependencyInjection",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.DependencyInjection"
@@ -2867,7 +2867,7 @@
       "id": "novolis.rendering.framegraph",
       "name": "Novolis.Rendering.FrameGraph",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.FrameGraph"
@@ -2876,7 +2876,7 @@
       "id": "novolis.rendering.materials",
       "name": "Novolis.Rendering.Materials",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Materials"
@@ -2885,7 +2885,7 @@
       "id": "novolis.rendering.pathtrace.demos",
       "name": "Novolis.Rendering.PathTrace.Demos",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.PathTrace.Demos"
@@ -2894,7 +2894,7 @@
       "id": "novolis.rendering.planar",
       "name": "Novolis.Rendering.Planar",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Planar"
@@ -2903,7 +2903,7 @@
       "id": "novolis.rendering.presentation.abstractions",
       "name": "Novolis.Rendering.Presentation.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Presentation.Abstractions"
@@ -2912,7 +2912,7 @@
       "id": "novolis.rendering.presentation.raylib",
       "name": "Novolis.Rendering.Presentation.Raylib",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Presentation.Raylib"
@@ -2921,7 +2921,7 @@
       "id": "novolis.rendering.runtime",
       "name": "Novolis.Rendering.Runtime",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Runtime"
@@ -2930,7 +2930,7 @@
       "id": "novolis.rendering.scene",
       "name": "Novolis.Rendering.Scene",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Scene"
@@ -2939,7 +2939,7 @@
       "id": "novolis.rendering.testing",
       "name": "Novolis.Rendering.Testing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-rendering",
       "packageId": "Novolis.Rendering.Testing"
@@ -2948,7 +2948,7 @@
       "id": "novolis.scheduling",
       "name": "Novolis.Scheduling",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-scheduling",
       "packageId": "Novolis.Scheduling"
@@ -2957,7 +2957,7 @@
       "id": "novolis.scheduling.cron",
       "name": "Novolis.Scheduling.Cron",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-scheduling",
       "packageId": "Novolis.Scheduling.Cron"
@@ -2966,7 +2966,7 @@
       "id": "novolis.scripting.completion",
       "name": "Novolis.Scripting.Completion",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-scripting",
       "packageId": "Novolis.Scripting.Completion"
@@ -2975,7 +2975,7 @@
       "id": "novolis.scripting.csharp",
       "name": "Novolis.Scripting.CSharp",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-scripting",
       "packageId": "Novolis.Scripting.CSharp"
@@ -2984,7 +2984,7 @@
       "id": "novolis.scripting.hosting",
       "name": "Novolis.Scripting.Hosting",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-scripting",
       "packageId": "Novolis.Scripting.Hosting"
@@ -2993,7 +2993,7 @@
       "id": "novolis.security.authentication",
       "name": "Novolis.Security.Authentication",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authentication"
@@ -3002,7 +3002,7 @@
       "id": "novolis.security.authentication.abstractions",
       "name": "Novolis.Security.Authentication.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authentication.Abstractions"
@@ -3011,7 +3011,7 @@
       "id": "novolis.security.authentication.aspnetcore",
       "name": "Novolis.Security.Authentication.AspNetCore",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authentication.AspNetCore"
@@ -3020,7 +3020,7 @@
       "id": "novolis.security.authentication.storage",
       "name": "Novolis.Security.Authentication.Storage",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authentication.Storage"
@@ -3029,7 +3029,7 @@
       "id": "novolis.security.authorization",
       "name": "Novolis.Security.Authorization",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authorization"
@@ -3038,7 +3038,7 @@
       "id": "novolis.security.authorization.abstractions",
       "name": "Novolis.Security.Authorization.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authorization.Abstractions"
@@ -3047,7 +3047,7 @@
       "id": "novolis.security.authorization.aspnetcore",
       "name": "Novolis.Security.Authorization.AspNetCore",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authorization.AspNetCore"
@@ -3056,7 +3056,7 @@
       "id": "novolis.security.authorization.storage",
       "name": "Novolis.Security.Authorization.Storage",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Authorization.Storage"
@@ -3065,7 +3065,7 @@
       "id": "novolis.security.cryptography",
       "name": "Novolis.Security.Cryptography",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Cryptography"
@@ -3074,7 +3074,7 @@
       "id": "novolis.security.encryption",
       "name": "Novolis.Security.Encryption",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Encryption"
@@ -3083,7 +3083,7 @@
       "id": "novolis.security.haveibeenpwned",
       "name": "Novolis.Security.HaveIBeenPwned",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.HaveIBeenPwned"
@@ -3092,7 +3092,7 @@
       "id": "novolis.security.oauth",
       "name": "Novolis.Security.OAuth",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.OAuth"
@@ -3101,7 +3101,7 @@
       "id": "novolis.security.oauth.abstractions",
       "name": "Novolis.Security.OAuth.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.OAuth.Abstractions"
@@ -3110,7 +3110,7 @@
       "id": "novolis.security.oauth.aspnetcore",
       "name": "Novolis.Security.OAuth.AspNetCore",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.OAuth.AspNetCore"
@@ -3119,7 +3119,7 @@
       "id": "novolis.security.oauth.client",
       "name": "Novolis.Security.OAuth.Client",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.OAuth.Client"
@@ -3128,7 +3128,7 @@
       "id": "novolis.security.oauth.storage",
       "name": "Novolis.Security.OAuth.Storage",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.OAuth.Storage"
@@ -3137,7 +3137,7 @@
       "id": "novolis.security.passwordhashing",
       "name": "Novolis.Security.PasswordHashing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.PasswordHashing"
@@ -3146,7 +3146,7 @@
       "id": "novolis.security.secrets",
       "name": "Novolis.Security.Secrets",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.Secrets"
@@ -3155,7 +3155,7 @@
       "id": "novolis.security.securetext",
       "name": "Novolis.Security.SecureText",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-security",
       "packageId": "Novolis.Security.SecureText"
@@ -3164,7 +3164,7 @@
       "id": "novolis.ship.analysis",
       "name": "Novolis.Ship.Analysis",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-ship",
       "packageId": "Novolis.Ship.Analysis"
@@ -3173,7 +3173,7 @@
       "id": "novolis.ship.design",
       "name": "Novolis.Ship.Design",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-ship",
       "packageId": "Novolis.Ship.Design"
@@ -3182,7 +3182,7 @@
       "id": "novolis.ship.primitives",
       "name": "Novolis.Ship.Primitives",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-ship",
       "packageId": "Novolis.Ship.Primitives"
@@ -3191,7 +3191,7 @@
       "id": "novolis.ship.structure",
       "name": "Novolis.Ship.Structure",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-ship",
       "packageId": "Novolis.Ship.Structure"
@@ -3200,7 +3200,7 @@
       "id": "novolis.ship.topology",
       "name": "Novolis.Ship.Topology",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-ship",
       "packageId": "Novolis.Ship.Topology"
@@ -3209,7 +3209,7 @@
       "id": "novolis.ship.validation",
       "name": "Novolis.Ship.Validation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-ship",
       "packageId": "Novolis.Ship.Validation"
@@ -3218,7 +3218,7 @@
       "id": "novolis.silk",
       "name": "Novolis.Silk",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-silk",
       "packageId": "Novolis.Silk"
@@ -3227,7 +3227,7 @@
       "id": "novolis.silk.capture",
       "name": "Novolis.Silk.Capture",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-silk",
       "packageId": "Novolis.Silk.Capture"
@@ -3236,7 +3236,7 @@
       "id": "novolis.silk.compute",
       "name": "Novolis.Silk.Compute",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-silk",
       "packageId": "Novolis.Silk.Compute"
@@ -3245,7 +3245,7 @@
       "id": "novolis.silk.game",
       "name": "Novolis.Silk.Game",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-silk",
       "packageId": "Novolis.Silk.Game"
@@ -3254,7 +3254,7 @@
       "id": "novolis.silk.runtime",
       "name": "Novolis.Silk.Runtime",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-silk",
       "packageId": "Novolis.Silk.Runtime"
@@ -3263,7 +3263,7 @@
       "id": "novolis.simulation",
       "name": "Novolis.Simulation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation"
@@ -3272,7 +3272,7 @@
       "id": "novolis.simulation.abstractions",
       "name": "Novolis.Simulation.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Abstractions"
@@ -3281,7 +3281,7 @@
       "id": "novolis.simulation.humanoid",
       "name": "Novolis.Simulation.Humanoid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Humanoid"
@@ -3290,7 +3290,7 @@
       "id": "novolis.simulation.humanoid.import",
       "name": "Novolis.Simulation.Humanoid.Import",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Humanoid.Import"
@@ -3299,7 +3299,7 @@
       "id": "novolis.simulation.humanoid.physics",
       "name": "Novolis.Simulation.Humanoid.Physics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Humanoid.Physics"
@@ -3308,7 +3308,7 @@
       "id": "novolis.simulation.humanoid.skinning",
       "name": "Novolis.Simulation.Humanoid.Skinning",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Humanoid.Skinning"
@@ -3317,7 +3317,7 @@
       "id": "novolis.simulation.kinematics",
       "name": "Novolis.Simulation.Kinematics",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Kinematics"
@@ -3326,7 +3326,7 @@
       "id": "novolis.simulation.logic",
       "name": "Novolis.Simulation.Logic",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Logic"
@@ -3335,7 +3335,7 @@
       "id": "novolis.simulation.mesh",
       "name": "Novolis.Simulation.Mesh",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Mesh"
@@ -3344,7 +3344,7 @@
       "id": "novolis.simulation.racing",
       "name": "Novolis.Simulation.Racing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Racing"
@@ -3353,7 +3353,7 @@
       "id": "novolis.simulation.replay",
       "name": "Novolis.Simulation.Replay",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Replay"
@@ -3362,7 +3362,7 @@
       "id": "novolis.simulation.spacecombat",
       "name": "Novolis.Simulation.SpaceCombat",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.SpaceCombat"
@@ -3371,7 +3371,7 @@
       "id": "novolis.simulation.tiles",
       "name": "Novolis.Simulation.Tiles",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Tiles"
@@ -3380,7 +3380,7 @@
       "id": "novolis.simulation.view",
       "name": "Novolis.Simulation.View",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.View"
@@ -3389,7 +3389,7 @@
       "id": "novolis.simulation.voxels",
       "name": "Novolis.Simulation.Voxels",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Voxels"
@@ -3398,7 +3398,7 @@
       "id": "novolis.simulation.voxels.meshing",
       "name": "Novolis.Simulation.Voxels.Meshing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.Voxels.Meshing"
@@ -3407,7 +3407,7 @@
       "id": "novolis.simulation.world",
       "name": "Novolis.Simulation.World",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.World"
@@ -3416,7 +3416,7 @@
       "id": "novolis.simulation.world.builders",
       "name": "Novolis.Simulation.World.Builders",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-simulation",
       "packageId": "Novolis.Simulation.World.Builders"
@@ -3425,7 +3425,7 @@
       "id": "novolis.snapshots.abstractions",
       "name": "Novolis.Snapshots.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Snapshots.Abstractions"
@@ -3434,7 +3434,7 @@
       "id": "novolis.snapshots.filesystem",
       "name": "Novolis.Snapshots.FileSystem",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Snapshots.FileSystem"
@@ -3443,7 +3443,7 @@
       "id": "novolis.snapshots.json",
       "name": "Novolis.Snapshots.Json",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Snapshots.Json"
@@ -3452,7 +3452,7 @@
       "id": "novolis.snapshots.memory",
       "name": "Novolis.Snapshots.Memory",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Snapshots.Memory"
@@ -3461,7 +3461,7 @@
       "id": "novolis.snapshots.zip",
       "name": "Novolis.Snapshots.Zip",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Snapshots.Zip"
@@ -3470,7 +3470,7 @@
       "id": "novolis.solution.tool",
       "name": "Novolis.Solution.Tool",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Solution.Tool"
@@ -3479,7 +3479,7 @@
       "id": "novolis.storage.abstractions",
       "name": "Novolis.Storage.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.Abstractions"
@@ -3488,7 +3488,7 @@
       "id": "novolis.storage.azureblob",
       "name": "Novolis.Storage.AzureBlob",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.AzureBlob"
@@ -3497,7 +3497,7 @@
       "id": "novolis.storage.azurecombinedstorage",
       "name": "Novolis.Storage.AzureCombinedStorage",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.AzureCombinedStorage"
@@ -3506,7 +3506,7 @@
       "id": "novolis.storage.azuretables",
       "name": "Novolis.Storage.AzureTables",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.AzureTables"
@@ -3515,7 +3515,7 @@
       "id": "novolis.storage.indexing",
       "name": "Novolis.Storage.Indexing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.Indexing"
@@ -3524,7 +3524,7 @@
       "id": "novolis.storage.inmemory",
       "name": "Novolis.Storage.InMemory",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.InMemory"
@@ -3533,7 +3533,7 @@
       "id": "novolis.storage.json",
       "name": "Novolis.Storage.Json",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.Json"
@@ -3542,7 +3542,7 @@
       "id": "novolis.storage.litedb",
       "name": "Novolis.Storage.LiteDb",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.LiteDb"
@@ -3551,7 +3551,7 @@
       "id": "novolis.storage.ndjson",
       "name": "Novolis.Storage.Ndjson",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.Ndjson"
@@ -3560,7 +3560,7 @@
       "id": "novolis.storage.query",
       "name": "Novolis.Storage.Query",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.Query"
@@ -3569,7 +3569,7 @@
       "id": "novolis.storage.sqlite",
       "name": "Novolis.Storage.Sqlite",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-storage",
       "packageId": "Novolis.Storage.Sqlite"
@@ -3578,7 +3578,7 @@
       "id": "novolis.templates",
       "name": "Novolis.Templates",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-templates",
       "packageId": "Novolis.Templates"
@@ -3587,7 +3587,7 @@
       "id": "novolis.testing.appium",
       "name": "Novolis.Testing.Appium",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Appium"
@@ -3596,7 +3596,7 @@
       "id": "novolis.testing.budgets",
       "name": "Novolis.Testing.Budgets",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Budgets"
@@ -3605,7 +3605,7 @@
       "id": "novolis.testing.coverage",
       "name": "Novolis.Testing.Coverage",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Coverage"
@@ -3614,7 +3614,7 @@
       "id": "novolis.testing.logging",
       "name": "Novolis.Testing.Logging",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Logging"
@@ -3623,7 +3623,7 @@
       "id": "novolis.testing.playwright",
       "name": "Novolis.Testing.Playwright",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Playwright"
@@ -3632,7 +3632,7 @@
       "id": "novolis.testing.servicebus",
       "name": "Novolis.Testing.ServiceBus",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.ServiceBus"
@@ -3641,7 +3641,7 @@
       "id": "novolis.testing.testbases",
       "name": "Novolis.Testing.TestBases",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.TestBases"
@@ -3650,7 +3650,7 @@
       "id": "novolis.testing.testcontainers",
       "name": "Novolis.Testing.Testcontainers",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Testcontainers"
@@ -3659,7 +3659,7 @@
       "id": "novolis.testing.testserver",
       "name": "Novolis.Testing.TestServer",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.TestServer"
@@ -3668,7 +3668,7 @@
       "id": "novolis.testing.timeline",
       "name": "Novolis.Testing.Timeline",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.Timeline"
@@ -3677,7 +3677,7 @@
       "id": "novolis.testing.tunit",
       "name": "Novolis.Testing.TUnit",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-testing",
       "packageId": "Novolis.Testing.TUnit"
@@ -3686,7 +3686,7 @@
       "id": "novolis.time",
       "name": "Novolis.Time",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-time",
       "packageId": "Novolis.Time"
@@ -3695,7 +3695,7 @@
       "id": "novolis.time.month",
       "name": "Novolis.Time.Month",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-time",
       "packageId": "Novolis.Time.Month"
@@ -3704,7 +3704,7 @@
       "id": "novolis.time.week",
       "name": "Novolis.Time.Week",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-time",
       "packageId": "Novolis.Time.Week"
@@ -3713,7 +3713,7 @@
       "id": "novolis.time.workday",
       "name": "Novolis.Time.Workday",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-time",
       "packageId": "Novolis.Time.Workday"
@@ -3722,7 +3722,7 @@
       "id": "novolis.time.worktime",
       "name": "Novolis.Time.Worktime",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-time",
       "packageId": "Novolis.Time.Worktime"
@@ -3731,7 +3731,7 @@
       "id": "novolis.time.worktime.legal",
       "name": "Novolis.Time.Worktime.Legal",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-time",
       "packageId": "Novolis.Time.Worktime.Legal"
@@ -3740,7 +3740,7 @@
       "id": "novolis.timeline.abstractions",
       "name": "Novolis.Timeline.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Timeline.Abstractions"
@@ -3749,7 +3749,7 @@
       "id": "novolis.timeline.filesystem",
       "name": "Novolis.Timeline.FileSystem",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Timeline.FileSystem"
@@ -3758,7 +3758,7 @@
       "id": "novolis.timeline.memory",
       "name": "Novolis.Timeline.Memory",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Timeline.Memory"
@@ -3767,7 +3767,7 @@
       "id": "novolis.timeline.presentation",
       "name": "Novolis.Timeline.Presentation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Timeline.Presentation"
@@ -3776,7 +3776,7 @@
       "id": "novolis.tools.agentdev",
       "name": "Novolis.Tools.AgentDev",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.AgentDev"
@@ -3785,7 +3785,7 @@
       "id": "novolis.tools.agentdev.cli",
       "name": "Novolis.Tools.AgentDev.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.AgentDev.Cli"
@@ -3794,7 +3794,7 @@
       "id": "novolis.tools.android.cli",
       "name": "Novolis.Tools.Android.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Android.Cli"
@@ -3803,7 +3803,7 @@
       "id": "novolis.tools.canvashtml",
       "name": "Novolis.Tools.CanvasHtml",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.CanvasHtml"
@@ -3812,7 +3812,7 @@
       "id": "novolis.tools.canvashtml.cli",
       "name": "Novolis.Tools.CanvasHtml.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.CanvasHtml.Cli"
@@ -3821,7 +3821,7 @@
       "id": "novolis.tools.cli",
       "name": "Novolis.Tools.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Cli"
@@ -3830,7 +3830,7 @@
       "id": "novolis.tools.clockify",
       "name": "Novolis.Tools.Clockify",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Clockify"
@@ -3839,7 +3839,7 @@
       "id": "novolis.tools.clockify.cli",
       "name": "Novolis.Tools.Clockify.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Clockify.Cli"
@@ -3848,7 +3848,7 @@
       "id": "novolis.tools.codelayout",
       "name": "Novolis.Tools.CodeLayout",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.CodeLayout"
@@ -3857,7 +3857,7 @@
       "id": "novolis.tools.codelayout.cli",
       "name": "Novolis.Tools.CodeLayout.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.CodeLayout.Cli"
@@ -3866,7 +3866,7 @@
       "id": "novolis.tools.coverage",
       "name": "Novolis.Tools.Coverage",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Coverage"
@@ -3875,7 +3875,7 @@
       "id": "novolis.tools.coverage.cli",
       "name": "Novolis.Tools.Coverage.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Coverage.Cli"
@@ -3884,7 +3884,7 @@
       "id": "novolis.tools.docs",
       "name": "Novolis.Tools.Docs",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Docs"
@@ -3893,7 +3893,7 @@
       "id": "novolis.tools.docs.cli",
       "name": "Novolis.Tools.Docs.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Docs.Cli"
@@ -3902,7 +3902,7 @@
       "id": "novolis.tools.doom.cli",
       "name": "Novolis.Tools.Doom.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Doom.Cli"
@@ -3911,7 +3911,7 @@
       "id": "novolis.tools.litedb",
       "name": "Novolis.Tools.LiteDb",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.LiteDb"
@@ -3920,7 +3920,7 @@
       "id": "novolis.tools.litedb.cli",
       "name": "Novolis.Tools.LiteDb.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.LiteDb.Cli"
@@ -3929,7 +3929,7 @@
       "id": "novolis.tools.markdownpdf",
       "name": "Novolis.Tools.MarkdownPdf",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.MarkdownPdf"
@@ -3938,7 +3938,7 @@
       "id": "novolis.tools.markdownpdf.cli",
       "name": "Novolis.Tools.MarkdownPdf.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.MarkdownPdf.Cli"
@@ -3947,7 +3947,7 @@
       "id": "novolis.tools.networkpath.cli",
       "name": "Novolis.Tools.NetworkPath.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.NetworkPath.Cli"
@@ -3956,7 +3956,7 @@
       "id": "novolis.tools.sqlite",
       "name": "Novolis.Tools.Sqlite",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Sqlite"
@@ -3965,7 +3965,7 @@
       "id": "novolis.tools.sqlite.cli",
       "name": "Novolis.Tools.Sqlite.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.Sqlite.Cli"
@@ -3974,7 +3974,7 @@
       "id": "novolis.tools.systemmetrics.cli",
       "name": "Novolis.Tools.SystemMetrics.Cli",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Tools.SystemMetrics.Cli"
@@ -3983,7 +3983,7 @@
       "id": "novolis.transports.abstractions",
       "name": "Novolis.Transports.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Abstractions"
@@ -3992,7 +3992,7 @@
       "id": "novolis.transports.datagrams",
       "name": "Novolis.Transports.Datagrams",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Datagrams"
@@ -4001,7 +4001,7 @@
       "id": "novolis.transports.discovery",
       "name": "Novolis.Transports.Discovery",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Discovery"
@@ -4010,7 +4010,7 @@
       "id": "novolis.transports.ed2k",
       "name": "Novolis.Transports.Ed2k",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Ed2k"
@@ -4019,7 +4019,7 @@
       "id": "novolis.transports.framing",
       "name": "Novolis.Transports.Framing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Framing"
@@ -4028,7 +4028,7 @@
       "id": "novolis.transports.kad",
       "name": "Novolis.Transports.Kad",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Kad"
@@ -4037,7 +4037,7 @@
       "id": "novolis.transports.localipc",
       "name": "Novolis.Transports.LocalIpc",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.LocalIpc"
@@ -4046,7 +4046,7 @@
       "id": "novolis.transports.networkpath",
       "name": "Novolis.Transports.NetworkPath",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.NetworkPath"
@@ -4055,7 +4055,7 @@
       "id": "novolis.transports.quic",
       "name": "Novolis.Transports.Quic",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Quic"
@@ -4064,7 +4064,7 @@
       "id": "novolis.transports.tailscale",
       "name": "Novolis.Transports.Tailscale",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Tailscale"
@@ -4073,7 +4073,7 @@
       "id": "novolis.transports.tcp",
       "name": "Novolis.Transports.Tcp",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Tcp"
@@ -4082,7 +4082,7 @@
       "id": "novolis.transports.tcp.abstractions",
       "name": "Novolis.Transports.Tcp.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Tcp.Abstractions"
@@ -4091,7 +4091,7 @@
       "id": "novolis.transports.tcp.client",
       "name": "Novolis.Transports.Tcp.Client",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Tcp.Client"
@@ -4100,7 +4100,7 @@
       "id": "novolis.transports.tcp.server",
       "name": "Novolis.Transports.Tcp.Server",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Tcp.Server"
@@ -4109,7 +4109,7 @@
       "id": "novolis.transports.torrent",
       "name": "Novolis.Transports.Torrent",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Torrent"
@@ -4118,7 +4118,7 @@
       "id": "novolis.transports.torrent.search",
       "name": "Novolis.Transports.Torrent.Search",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Torrent.Search"
@@ -4127,7 +4127,7 @@
       "id": "novolis.transports.torrent.trackers",
       "name": "Novolis.Transports.Torrent.Trackers",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Torrent.Trackers"
@@ -4136,7 +4136,7 @@
       "id": "novolis.transports.udp",
       "name": "Novolis.Transports.Udp",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.Udp"
@@ -4145,7 +4145,7 @@
       "id": "novolis.transports.wirefish",
       "name": "Novolis.Transports.WireFish",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-transports",
       "packageId": "Novolis.Transports.WireFish"
@@ -4154,7 +4154,7 @@
       "id": "novolis.video.abstractions",
       "name": "Novolis.Video.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Abstractions"
@@ -4163,7 +4163,7 @@
       "id": "novolis.video.capture.windows",
       "name": "Novolis.Video.Capture.Windows",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Capture.Windows"
@@ -4172,7 +4172,7 @@
       "id": "novolis.video.codecs.h264",
       "name": "Novolis.Video.Codecs.H264",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Codecs.H264"
@@ -4181,7 +4181,7 @@
       "id": "novolis.video.edit",
       "name": "Novolis.Video.Edit",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Edit"
@@ -4190,7 +4190,7 @@
       "id": "novolis.video.playback.android",
       "name": "Novolis.Video.Playback.Android",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Playback.Android"
@@ -4199,7 +4199,7 @@
       "id": "novolis.video.rtc",
       "name": "Novolis.Video.Rtc",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Rtc"
@@ -4208,7 +4208,7 @@
       "id": "novolis.video.rtc.abstractions",
       "name": "Novolis.Video.Rtc.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-video",
       "packageId": "Novolis.Video.Rtc.Abstractions"
@@ -4217,7 +4217,7 @@
       "id": "novolis.visual.adapters.rendering",
       "name": "Novolis.Visual.Adapters.Rendering",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Adapters.Rendering"
@@ -4226,7 +4226,7 @@
       "id": "novolis.visual.assets",
       "name": "Novolis.Visual.Assets",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Assets"
@@ -4235,7 +4235,7 @@
       "id": "novolis.visual.baking",
       "name": "Novolis.Visual.Baking",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Baking"
@@ -4244,7 +4244,7 @@
       "id": "novolis.visual.codegen",
       "name": "Novolis.Visual.CodeGen",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.CodeGen"
@@ -4253,7 +4253,7 @@
       "id": "novolis.visual.compile",
       "name": "Novolis.Visual.Compile",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Compile"
@@ -4262,7 +4262,7 @@
       "id": "novolis.visual.definitions",
       "name": "Novolis.Visual.Definitions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Definitions"
@@ -4271,7 +4271,7 @@
       "id": "novolis.visual.evaluation",
       "name": "Novolis.Visual.Evaluation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Evaluation"
@@ -4280,7 +4280,7 @@
       "id": "novolis.visual.materials",
       "name": "Novolis.Visual.Materials",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Materials"
@@ -4289,7 +4289,7 @@
       "id": "novolis.visual.presets",
       "name": "Novolis.Visual.Presets",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-visual",
       "packageId": "Novolis.Visual.Presets"
@@ -4298,7 +4298,7 @@
       "id": "novolis.windows.audio",
       "name": "Novolis.Windows.Audio",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-windows",
       "packageId": "Novolis.Windows.Audio"
@@ -4307,7 +4307,7 @@
       "id": "novolis.windows.clipboard",
       "name": "Novolis.Windows.Clipboard",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-windows",
       "packageId": "Novolis.Windows.Clipboard"
@@ -4316,7 +4316,7 @@
       "id": "novolis.windows.display",
       "name": "Novolis.Windows.Display",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-windows",
       "packageId": "Novolis.Windows.Display"
@@ -4325,7 +4325,7 @@
       "id": "novolis.windows.input",
       "name": "Novolis.Windows.Input",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-windows",
       "packageId": "Novolis.Windows.Input"
@@ -4334,7 +4334,7 @@
       "id": "novolis.windows.pdf",
       "name": "Novolis.Windows.Pdf",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-windows",
       "packageId": "Novolis.Windows.Pdf"
@@ -4343,7 +4343,7 @@
       "id": "novolis.windows.sessions",
       "name": "Novolis.Windows.Sessions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-windows",
       "packageId": "Novolis.Windows.Sessions"
@@ -4352,7 +4352,7 @@
       "id": "novolis.workflowengine",
       "name": "Novolis.WorkflowEngine",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine"
@@ -4361,7 +4361,7 @@
       "id": "novolis.workflowengine.abstractions",
       "name": "Novolis.WorkflowEngine.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Abstractions"
@@ -4370,7 +4370,7 @@
       "id": "novolis.workflowengine.channels",
       "name": "Novolis.WorkflowEngine.Channels",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Channels"
@@ -4379,7 +4379,7 @@
       "id": "novolis.workflowengine.flow",
       "name": "Novolis.WorkflowEngine.Flow",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Flow"
@@ -4388,7 +4388,7 @@
       "id": "novolis.workflowengine.flowgraph",
       "name": "Novolis.WorkflowEngine.FlowGraph",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.FlowGraph"
@@ -4397,7 +4397,7 @@
       "id": "novolis.workflowengine.graph",
       "name": "Novolis.WorkflowEngine.Graph",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Graph"
@@ -4406,7 +4406,7 @@
       "id": "novolis.workflowengine.graph.export.mermaid",
       "name": "Novolis.WorkflowEngine.Graph.Export.Mermaid",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Graph.Export.Mermaid"
@@ -4415,7 +4415,7 @@
       "id": "novolis.workflowengine.graph.export.svg",
       "name": "Novolis.WorkflowEngine.Graph.Export.Svg",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Graph.Export.Svg"
@@ -4424,7 +4424,7 @@
       "id": "novolis.workflowengine.graph.layout",
       "name": "Novolis.WorkflowEngine.Graph.Layout",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Graph.Layout"
@@ -4433,7 +4433,7 @@
       "id": "novolis.workflowengine.hosting",
       "name": "Novolis.WorkflowEngine.Hosting",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Hosting"
@@ -4442,7 +4442,7 @@
       "id": "novolis.workflowengine.mapping",
       "name": "Novolis.WorkflowEngine.Mapping",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Mapping"
@@ -4451,7 +4451,7 @@
       "id": "novolis.workflowengine.pipeline",
       "name": "Novolis.WorkflowEngine.Pipeline",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Pipeline"
@@ -4460,7 +4460,7 @@
       "id": "novolis.workflowengine.scheduling",
       "name": "Novolis.WorkflowEngine.Scheduling",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workflow-engine",
       "packageId": "Novolis.WorkflowEngine.Scheduling"
@@ -4469,7 +4469,7 @@
       "id": "novolis.workspaces.abstractions",
       "name": "Novolis.Workspaces.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.Abstractions"
@@ -4478,7 +4478,7 @@
       "id": "novolis.workspaces.dotnet.abstractions",
       "name": "Novolis.Workspaces.DotNet.Abstractions",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.DotNet.Abstractions"
@@ -4487,7 +4487,7 @@
       "id": "novolis.workspaces.dotnet.git",
       "name": "Novolis.Workspaces.DotNet.Git",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.DotNet.Git"
@@ -4496,7 +4496,7 @@
       "id": "novolis.workspaces.dotnet.indexing",
       "name": "Novolis.Workspaces.DotNet.Indexing",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.DotNet.Indexing"
@@ -4505,7 +4505,7 @@
       "id": "novolis.workspaces.dotnet.msbuild",
       "name": "Novolis.Workspaces.DotNet.MSBuild",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.DotNet.MSBuild"
@@ -4514,7 +4514,7 @@
       "id": "novolis.workspaces.dotnet.roslyn",
       "name": "Novolis.Workspaces.DotNet.Roslyn",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.DotNet.Roslyn"
@@ -4523,7 +4523,7 @@
       "id": "novolis.workspaces.dotnet.slnx",
       "name": "Novolis.Workspaces.DotNet.Slnx",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.DotNet.Slnx"
@@ -4532,7 +4532,7 @@
       "id": "novolis.workspaces.filesystem",
       "name": "Novolis.Workspaces.FileSystem",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.FileSystem"
@@ -4541,7 +4541,7 @@
       "id": "novolis.workspaces.projects.timeline",
       "name": "Novolis.Workspaces.Projects.Timeline",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.Projects.Timeline"
@@ -4550,7 +4550,7 @@
       "id": "novolis.workspaces.snapshots",
       "name": "Novolis.Workspaces.Snapshots",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.Snapshots"
@@ -4559,7 +4559,7 @@
       "id": "novolis.workspaces.timeline",
       "name": "Novolis.Workspaces.Timeline",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-workspaces",
       "packageId": "Novolis.Workspaces.Timeline"
@@ -4568,7 +4568,7 @@
       "id": "novolis.xsd",
       "name": "Novolis.Xsd",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-xsd",
       "packageId": "Novolis.Xsd"
@@ -4577,7 +4577,7 @@
       "id": "novolis.xsd.generator",
       "name": "Novolis.Xsd.Generator",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-xsd",
       "packageId": "Novolis.Xsd.Generator"
@@ -4586,7 +4586,7 @@
       "id": "novolis.xsd.peppol",
       "name": "Novolis.Xsd.Peppol",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-xsd",
       "packageId": "Novolis.Xsd.Peppol"
@@ -4595,7 +4595,7 @@
       "id": "novolis.xsd.tool",
       "name": "Novolis.Xsd.Tool",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-tools",
       "packageId": "Novolis.Xsd.Tool"
@@ -4604,7 +4604,7 @@
       "id": "novolis.xsd.ubl",
       "name": "Novolis.Xsd.Ubl",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-xsd",
       "packageId": "Novolis.Xsd.Ubl"
@@ -4613,7 +4613,7 @@
       "id": "novolis.xsd.ubl.lean",
       "name": "Novolis.Xsd.Ubl.Lean",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-xsd",
       "packageId": "Novolis.Xsd.Ubl.Lean"
@@ -4622,7 +4622,7 @@
       "id": "novolis.xsd.ubl.validation",
       "name": "Novolis.Xsd.Ubl.Validation",
       "kind": "package",
-      "version": "2026.1.1.0",
+      "version": "2027.0.0.0",
       "channel": "stable",
       "repository": "https://github.com/Novolis-Platform/novolis-xsd",
       "packageId": "Novolis.Xsd.Ubl.Validation"

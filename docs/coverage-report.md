@@ -5,7 +5,7 @@ Org-wide line/branch coverage for `novolis-*` test hosts, collected in parallel 
 ## Preferred: `novolis-coverage` (dotnet tool)
 
 ```powershell
-dotnet tool install --global Novolis.Tools.Coverage.Cli --version 2026.1.*
+dotnet tool install --global Novolis.Tools.Coverage.Cli --version 2027.0.*
 
 # Platform.slnx + ProjectRef (skip rebuild when already warm)
 novolis-coverage collect --platform --skip-build --fail-below -1 --out d:\novolis\coverage

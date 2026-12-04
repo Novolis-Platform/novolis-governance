@@ -29,7 +29,7 @@ Every file-based app starts with:
 
 ## Isolation
 
-[scripts/Directory.Build.props](../scripts/Directory.Build.props) stops a future forest-level props file from leaking into these apps. Do not place file-based apps next to a `.csproj`. Do not `#:project` a sibling checkout (NuGet-only). `#:package` published `Novolis.*` `2026.1.*` is allowed when BCL is not enough.
+[scripts/Directory.Build.props](../scripts/Directory.Build.props) stops a future forest-level props file from leaking into these apps. Do not place file-based apps next to a `.csproj`. Do not `#:project` a sibling checkout (NuGet-only). `#:package` published `Novolis.*` `2027.0.*` is allowed when BCL is not enough.
 
 ## What belongs here
 

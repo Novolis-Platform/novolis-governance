@@ -9,8 +9,8 @@
 #:property Nullable=enable
 #:property ManagePackageVersionsCentrally=false
 
-#:package Novolis.Avalonia.Agent.Protocol@2026.1.*
-#:package Novolis.Transports.LocalIpc@2026.1.*
+#:package Novolis.Avalonia.Agent.Protocol@2027.0.*
+#:package Novolis.Transports.LocalIpc@2027.0.*
 
 using System.Diagnostics;
 using System.Text;

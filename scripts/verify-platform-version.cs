@@ -1,4 +1,4 @@
-// Fails if build/version.json is not on the platform line YEAR.1.2 (default 2026.1.2).
+// Fails if build/version.json is not on the platform line YEAR.MAJOR.RELEASE (default 2027.0.0).
 //
 //   dotnet run --file d:\novolis\novolis-governance\scripts\verify-platform-version.cs -- --repo PATH
 
@@ -20,9 +20,9 @@ if (string.IsNullOrWhiteSpace(repo))
 }
 
 repo = Path.GetFullPath(repo);
-var expectedYear = int.Parse(NovolisWorkspace.Arg(args, "--year", "-ExpectedYear") ?? "2026");
-var expectedMajor = int.Parse(NovolisWorkspace.Arg(args, "--major", "-ExpectedMajor") ?? "1");
-var expectedMinor = int.Parse(NovolisWorkspace.Arg(args, "--minor", "-ExpectedMinor") ?? "2");
+var expectedYear = int.Parse(NovolisWorkspace.Arg(args, "--year", "-ExpectedYear") ?? "2027");
+var expectedMajor = int.Parse(NovolisWorkspace.Arg(args, "--major", "-ExpectedMajor") ?? "0");
+var expectedMinor = int.Parse(NovolisWorkspace.Arg(args, "--minor", "-ExpectedMinor") ?? "0");
 var jsonPath = Path.Combine(repo, "build", "version.json");
 if (!File.Exists(jsonPath))
 {
@@ -50,7 +50,7 @@ var failures = new List<string>();
 if (year != expectedYear)
     failures.Add($"year={year} (expected {expectedYear})");
 if (major != expectedMajor)
-    failures.Add($"major={major} (expected {expectedMajor} — a value of 2 would publish 2026.2.* and is forbidden without approval)");
+    failures.Add($"major={major} (expected {expectedMajor} — YEAR and MAJOR are set manually for the platform line)");
 if (minor != expectedMinor)
     failures.Add($"minor={minor} (expected {expectedMinor})");
 

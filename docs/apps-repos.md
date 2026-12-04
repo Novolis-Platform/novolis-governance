@@ -9,7 +9,7 @@ Novolis has three shipping repositories and one staging repository for executabl
 | [novolis-apps](https://github.com/Novolis-Platform/novolis-apps) | Production / daily-use product hosts | **None** — each app under `src/` is self-contained | Changed-app PR/merge matrices; selected-app release |
 | [novolis-lab](https://github.com/Novolis-Platform/novolis-lab) | Fast package experiments, demos, labs, smokes, and benchmarks | `labs/shared/*` helpers allowed temporarily | Changed-lab validation; no release artifacts |
 
-All four repositories consume `Novolis.*` packages from GitHub Packages only (`2026.1.*`) in committed projects. See [nuget-only-policy.md](nuget-only-policy.md).
+All four repositories consume `Novolis.*` packages from GitHub Packages only (`2027.0.*`) in committed projects. See [nuget-only-policy.md](nuget-only-policy.md).
 
 ## Placement (non-negotiable)
 
