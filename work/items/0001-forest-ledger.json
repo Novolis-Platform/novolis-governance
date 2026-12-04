@@ -3,10 +3,17 @@
   "slug": "forest-ledger",
   "title": "Forest work ledger",
   "outcome": "Generic work-item ledger over a whole multi-repo checkout, stored in novolis-governance, with manual and agent paths sharing one library, and GitHub Issues/Discussions only on governance.",
-  "openedAt": "2026-05-04T13:08:00.0000000+00:00",
+  "openedAt": "2026-05-04T13:08:00+00:00",
   "closedAt": null,
   "baseShas": {},
-  "observations": [],
+  "observations": [
+    {
+      "at": "2026-12-04T13:12:33.0987276+00:00",
+      "kind": "note",
+      "text": "Loop 1 landed: Novolis.Workspaces.Ledger round-trips, rejects a second active item, and computes footprint/impact over a hand-built graph.",
+      "repo": null
+    }
+  ],
   "receipts": [],
   "waives": []
 }

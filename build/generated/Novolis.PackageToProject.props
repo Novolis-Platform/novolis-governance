@@ -1534,6 +1534,9 @@
     <NovolisPackageProject Include="Novolis.Workspaces.FileSystem">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.FileSystem\Novolis.Workspaces.FileSystem.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Workspaces.Ledger">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Ledger\Novolis.Workspaces.Ledger.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Workspaces.Projects.Timeline">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Projects.Timeline\Novolis.Workspaces.Projects.Timeline.csproj</ProjectPath>
     </NovolisPackageProject>
