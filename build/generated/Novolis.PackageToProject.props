@@ -1471,6 +1471,9 @@
     <NovolisPackageProject Include="Novolis.Windows.Sessions">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-windows\src\Novolis.Windows.Sessions\Novolis.Windows.Sessions.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Work.Tool">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.Work.Tool\Novolis.Work.Tool.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.WorkflowEngine">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workflow-engine\src\Novolis.WorkflowEngine\Novolis.WorkflowEngine.csproj</ProjectPath>
     </NovolisPackageProject>
@@ -1536,6 +1539,9 @@
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Workspaces.Ledger">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Ledger\Novolis.Workspaces.Ledger.csproj</ProjectPath>
+    </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Workspaces.Ledger.Git">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Ledger.Git\Novolis.Workspaces.Ledger.Git.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Workspaces.Projects.Timeline">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Projects.Timeline\Novolis.Workspaces.Projects.Timeline.csproj</ProjectPath>

@@ -12,6 +12,12 @@
       "kind": "note",
       "text": "Loop 1 landed: Novolis.Workspaces.Ledger round-trips, rejects a second active item, and computes footprint/impact over a hand-built graph.",
       "repo": null
+    },
+    {
+      "at": "2026-12-04T13:15:38.3805349+00:00",
+      "kind": "note",
+      "text": "Opening next item; clearing active pointer from 0001.",
+      "repo": null
     }
   ],
   "receipts": [],
