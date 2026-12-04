@@ -5,7 +5,7 @@
 All NuGet and GitHub Package versions use **four numeric segments only** (no text, no prerelease labels):
 
 ```text
-YEAR.MAJOR.MINOR.BUILD
+YEAR.MAJOR.RELEASE.BUILD
 ```
 
 Example: `2027.0.0.351` — merge run 351 and release run 351 both use that exact shape.
@@ -21,7 +21,7 @@ Human-owned intent: [`build/version.json`](../build/version.json).
 
 MSBuild projection: `build/version.props` (run `scripts/sync-version-props.ps1` after editing JSON).
 
-Local pack without CI: `YEAR.MAJOR.MINOR.1` via `NovolisLocalBuild` (override with `/p:NovolisLocalBuild=42`).
+Local pack without CI: `YEAR.MAJOR.RELEASE.1` via `NovolisLocalBuild` (override with `/p:NovolisLocalBuild=42`).
 
 Cross-repo references: floating **`2027.0.*`** (`YEAR.MAJOR.*`) in `Directory.Packages.props`. Do not use build-line floats such as `2027.0.0.*`.
 
