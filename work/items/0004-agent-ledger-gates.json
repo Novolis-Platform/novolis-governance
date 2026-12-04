@@ -85,6 +85,12 @@
       "kind": "edit",
       "text": "d:\\novolis\\novolis-governance\\work\\hooks\\require-active.ps1",
       "repo": "novolis-governance"
+    },
+    {
+      "at": "2026-12-04T13:19:39.6178048+00:00",
+      "kind": "note",
+      "text": "Opening next item; clearing active pointer from 0004.",
+      "repo": null
     }
   ],
   "receipts": [
