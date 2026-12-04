@@ -1,19 +1,12 @@
-# beforeSubmitPrompt: exit 2 when no active work item.
+﻿# Optional helper: exit 2 when no active work item.
+# Not a Cursor gate — agents and LLMs must not be forced through this.
 $ErrorActionPreference = 'Continue'
 . "$PSScriptRoot\Invoke-NovolisWork.ps1"
 try {
     [void][Console]::In.ReadToEnd()
     $code = Invoke-NovolisWork -WorkArgs @('require-active')
-    if ($code -ne 0) {
-        Write-Output (@{
-            user_message = 'No active work item. Run novolis-work open before prompting the agent.'
-            agent_message = 'Blocked: work ledger has no active item. Open one with novolis-work open.'
-        } | ConvertTo-Json -Compress)
-        exit 2
-    }
-    Write-Output '{}'
-    exit 0
+    exit $code
 } catch {
-    Write-Output (@{ user_message = $_.Exception.Message } | ConvertTo-Json -Compress)
-    exit 2
+    Write-Error $_.Exception.Message
+    exit 1
 }

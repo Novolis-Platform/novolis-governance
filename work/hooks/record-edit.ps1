@@ -1,4 +1,5 @@
-# afterFileEdit: attribute the edited path to the active work item.
+﻿# Optional helper: attribute a file path to the active work item when one exists.
+# Not a Cursor gate — agents and LLMs must not be forced through this.
 $ErrorActionPreference = 'Continue'
 . "$PSScriptRoot\Invoke-NovolisWork.ps1"
 try {
@@ -13,19 +14,11 @@ try {
         } catch { }
     }
     if (-not $path) {
-        Write-Output '{}'
         exit 0
     }
     $code = Invoke-NovolisWork -WorkArgs @('record-edit', '--path', $path)
-    if ($code -ne 0) {
-        Write-Output (@{
-            user_message = "Failed to record edit for $path on the active work item."
-        } | ConvertTo-Json -Compress)
-        exit 2
-    }
-    Write-Output '{}'
-    exit 0
+    exit $code
 } catch {
-    Write-Output (@{ user_message = $_.Exception.Message } | ConvertTo-Json -Compress)
-    exit 2
+    Write-Error $_.Exception.Message
+    exit 1
 }
