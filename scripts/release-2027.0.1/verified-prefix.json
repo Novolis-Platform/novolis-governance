@@ -1,0 +1,8 @@
+[
+  ["novolis-analyzers", "novolis-aspire", "novolis-astro", "novolis-codegen", "novolis-commands", "novolis-economy", "novolis-http", "novolis-inference", "novolis-inspection", "novolis-language", "novolis-mapping", "novolis-math", "novolis-msbuild", "novolis-scheduling", "novolis-scripting", "novolis-smoketest", "novolis-templates", "novolis-video"],
+  ["novolis-civics", "novolis-machinelearning", "novolis-modeling", "novolis-pdf", "novolis-physics", "novolis-raylib", "novolis-silk", "novolis-time", "novolis-xsd"],
+  ["novolis-documents", "novolis-geopolitics", "novolis-rendering", "novolis-simulation", "novolis-windows"],
+  ["novolis-gaming", "novolis-markup", "novolis-visual"],
+  ["novolis-blazor", "novolis-cad"],
+  ["novolis-ship"]
+]

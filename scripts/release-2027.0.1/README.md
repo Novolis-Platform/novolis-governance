@@ -62,11 +62,22 @@ edge within the prefix. This receipt authorizes only wave `N`, not a later
 wave or final closure. After regenerating the manifest, pass
 `-PreviousManifestCommit` to retain verified receipts for earlier waves only
 if their membership, packages, and dependency edges are unchanged.
+`verified-prefix.json` preserves the order of Waves 01–06 when newly eligible
+repositories enter the graph. The generator still checks every dependency in
+that prefix.
 The preflight preserves unrelated lock-file edits by using a clean local clone
-when needed. `-IncludeChange` can explicitly include a tracked root solution
-or a tracked `src/` package project listed for that repository in the wave
-manifest. Preflight records the file hashes and rejects any other local
-changes to that repository.
+when needed. `-IncludeChange` can explicitly include packaging fixes and
+related source, test, or documentation changes. Stage new files first; deletions
+must identify tracked files. Preflight records the file hashes (or absence)
+and rejects changes outside that list, apart from the isolated lock-file edits.
+
+The cycle fix moves two existing package IDs without renaming them:
+`Novolis.Work.GitHub` ships with Workspaces (Wave 09) and
+`Novolis.Testing.ServiceBus` ships with Messaging (Wave 11). Their tests move
+with them. Before pushing each destination wave, grant its repository Actions
+write access to the existing GitHub package if it does not already have it,
+and authorize the new publishing repository in the corresponding NuGet.org
+trusted publishing policy. The incumbent repos stop packing those IDs first.
 
 Every action defaults to dry run. The executing scripts record local receipts
 under the governance checkout’s Git directory, scoped to the manifest hash.

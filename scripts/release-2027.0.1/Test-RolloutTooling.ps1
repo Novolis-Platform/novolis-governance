@@ -134,6 +134,8 @@ try {
     $project = Join-Path $repository $projectRelative
     [void][IO.Directory]::CreateDirectory((Split-Path $project -Parent))
     [IO.File]::WriteAllText($project, '<Project />')
+    $retiredPath = 'src/Fixture/Retired.cs'
+    [IO.File]::WriteAllText((Join-Path $repository $retiredPath), 'internal class Retired {}')
     Invoke-Git $repository @('add', '.')
     Invoke-Git $repository @('commit', '-m', 'Fixture baseline')
     Invoke-Git $repository @('push', '-u', 'origin', 'main')
@@ -147,13 +149,19 @@ try {
         [IO.File]::WriteAllText($solution, "<Solution><Project Path=`"$projectRelative`" /></Solution>")
         $projectContent = '<Project><ItemGroup><ProjectReference Include="../Other/Other.csproj" /></ItemGroup></Project>'
         [IO.File]::WriteAllText($project, $projectContent)
+        $addedPath = 'src/Fixture/Replacement.cs'
+        [IO.File]::WriteAllText((Join-Path $repository $addedPath), 'internal class Replacement {}')
+        Invoke-Git $repository @('add', '--', $addedPath)
+        Invoke-Git $repository @('rm', '--', $retiredPath)
         $approved = @{
             'Fixture.slnx' = Get-ApprovedRolloutChangeHash $repository $entry 'Fixture.slnx'
             $projectRelative = Get-ApprovedRolloutChangeHash $repository $entry $projectRelative
+            $addedPath = Get-ApprovedRolloutChangeHash $repository $entry $addedPath
+            $retiredPath = Get-ApprovedRolloutChangeHash $repository $entry $retiredPath
         }
         $rejected = $false
         try { Get-ApprovedRolloutChangeHash $repository @{ name = 'fixture'; packages = @() } $projectRelative } catch {
-            if ($_.Exception.Message -notlike '*manifest package project fixes*') { throw }
+            if ($_.Exception.Message -notlike '*manifest package projects*') { throw }
             $rejected = $true
         }
         if (-not $rejected) { throw 'Preflight approved a project absent from the manifest.' }
@@ -186,6 +194,10 @@ try {
         }
         if ((Invoke-Git $repository @('show', "HEAD:$projectRelative")) -cne $projectContent) {
             throw 'The approved package project change was not included in the release commit.'
+        }
+        $contents = @(Invoke-Git $repository @('ls-tree', '-r', '--name-only', 'HEAD'))
+        if ($addedPath -notin $contents -or $retiredPath -in $contents) {
+            throw 'The approved source migration was not included in the release commit.'
         }
     }
     Write-Host 'PowerShell syntax, dry runs, blocked execution, Merge gate cases, isolated NuGet configuration, probe solution parsing, and local prepare/push retries passed.'

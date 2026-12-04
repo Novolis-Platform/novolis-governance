@@ -158,7 +158,10 @@ try
         .ThenBy(e => e.Package, StringComparer.Ordinal).ToList();
     var dependencies = scopes.Keys.ToDictionary(r => r,
         r => edges.Where(e => e.From == r).Select(e => e.To).ToHashSet(comparer), comparer);
-    var (waves, cycles) = Layer(dependencies);
+    var verifiedPrefix = JsonSerializer.Deserialize<string[][]>(File.ReadAllText(Path.Combine(scripts, "verified-prefix.json")))
+        ?? throw new InvalidOperationException("The verified wave prefix is missing.");
+    var frozen = selected.Count == 0 ? verifiedPrefix : verifiedPrefix.Where(w => w.Any(selected.Contains)).ToArray();
+    var (waves, cycles) = Layer(dependencies, frozen);
     var unscheduled = scopes.Keys.Except(waves.SelectMany(w => w), comparer).Order(StringComparer.Ordinal).ToArray();
     foreach (var cycle in cycles)
         errors.Add($"Repository cycle: {string.Join(", ", cycle)}");
@@ -299,10 +302,21 @@ static List<Evaluation> Evaluate(string root, string scripts, Dictionary<string,
     finally { Directory.Delete(temp, true); }
 }
 
-static (List<string[]> Waves, List<string[]> Cycles) Layer(Dictionary<string, HashSet<string>> dependencies)
+static (List<string[]> Waves, List<string[]> Cycles) Layer(
+    Dictionary<string, HashSet<string>> dependencies, string[][]? prefix = null)
 {
     var remaining = dependencies.Keys.ToHashSet(dependencies.Comparer);
     var waves = new List<string[]>();
+    foreach (var wave in prefix ?? [])
+    {
+        var index = waves.Count + 1;
+        if (wave.Length == 0 || wave.Distinct(dependencies.Comparer).Count() != wave.Length ||
+            wave.Any(r => !remaining.Contains(r) || dependencies[r].Overlaps(remaining)))
+            throw new InvalidOperationException($"Verified Wave {index:00} no longer matches an independent dependency layer.");
+        waves.Add(wave);
+        remaining.ExceptWith(wave);
+    }
+
     while (remaining.Count > 0)
     {
         var ready = remaining.Where(r => !dependencies[r].Overlaps(remaining)).Order(StringComparer.Ordinal).ToArray();
@@ -344,6 +358,15 @@ static void SelfTest()
     var (waves, cycles) = Layer(cases);
     if (cycles.Count != 0 || string.Join("/", waves.Select(w => string.Join(",", w))) != "a,d/b/c")
         throw new InvalidOperationException("Layering regression.");
+    (waves, cycles) = Layer(cases, [["a"], ["b"]]);
+    if (cycles.Count != 0 || string.Join("/", waves.Select(w => string.Join(",", w))) != "a/b/c,d")
+        throw new InvalidOperationException("Verified waves were merged with newly eligible publishers.");
+    try
+    {
+        Layer(cases, [["b"]]);
+        throw new Exception("Verified prefix accepted an unpublished dependency.");
+    }
+    catch (InvalidOperationException ex) when (ex.Message.StartsWith("Verified Wave 01", StringComparison.Ordinal)) { }
     cases["a"].Add("b");
     (waves, cycles) = Layer(cases);
     if (waves.Count != 1 || cycles.Count != 1 || !cycles[0].SequenceEqual(new[] { "a", "b" }))

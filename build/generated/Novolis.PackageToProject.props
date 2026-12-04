@@ -1226,7 +1226,7 @@
       <ProjectPath>$(NovolisLibraryRoot)\novolis-testing\src\Novolis.Testing.Playwright\Novolis.Testing.Playwright.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Testing.ServiceBus">
-      <ProjectPath>$(NovolisLibraryRoot)\novolis-testing\src\Novolis.Testing.ServiceBus\Novolis.Testing.ServiceBus.csproj</ProjectPath>
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-messaging\src\Novolis.Testing.ServiceBus\Novolis.Testing.ServiceBus.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Testing.TestBases">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-testing\src\Novolis.Testing.TestBases\Novolis.Testing.TestBases.csproj</ProjectPath>
@@ -1475,7 +1475,7 @@
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Work.Abstractions\Novolis.Work.Abstractions.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Work.GitHub">
-      <ProjectPath>$(NovolisLibraryRoot)\novolis-io\src\Novolis.Work.GitHub\Novolis.Work.GitHub.csproj</ProjectPath>
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Work.GitHub\Novolis.Work.GitHub.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Work.Ledger">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Work.Ledger\Novolis.Work.Ledger.csproj</ProjectPath>

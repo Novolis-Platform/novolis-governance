@@ -454,6 +454,14 @@
           ]
         },
         {
+          "id": "Novolis.Audio.Voice.Platform.Maui",
+          "project": "novolis-audio/src/Novolis.Audio.Voice.Platform.Maui/Novolis.Audio.Voice.Platform.Maui.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
+        {
           "id": "Novolis.Audio.Voice.Platform.Windows",
           "project": "novolis-audio/src/Novolis.Audio.Voice.Platform.Windows/Novolis.Audio.Voice.Platform.Windows.csproj",
           "tool": false,
@@ -1723,14 +1731,6 @@
           "frameworks": [
             "net11.0"
           ]
-        },
-        {
-          "id": "Novolis.Work.GitHub",
-          "project": "novolis-io/src/Novolis.Work.GitHub/Novolis.Work.GitHub.csproj",
-          "tool": false,
-          "frameworks": [
-            "net11.0"
-          ]
         }
       ]
     },
@@ -2335,6 +2335,14 @@
         {
           "id": "Novolis.Messaging.ServiceBus.Primitives",
           "project": "novolis-messaging/src/Novolis.Messaging.ServiceBus.Primitives/Novolis.Messaging.ServiceBus.Primitives.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
+        {
+          "id": "Novolis.Testing.ServiceBus",
+          "project": "novolis-messaging/src/Novolis.Testing.ServiceBus/Novolis.Testing.ServiceBus.csproj",
           "tool": false,
           "frameworks": [
             "net11.0"
@@ -3107,6 +3115,14 @@
           ]
         },
         {
+          "id": "Novolis.Security.OAuth.Client",
+          "project": "novolis-security/src/Novolis.Security.OAuth.Client/Novolis.Security.OAuth.Client.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
+        {
           "id": "Novolis.Security.OAuth.Storage",
           "project": "novolis-security/src/Novolis.Security.OAuth.Storage/Novolis.Security.OAuth.Storage.csproj",
           "tool": false,
@@ -3579,14 +3595,6 @@
         {
           "id": "Novolis.Testing.Playwright",
           "project": "novolis-testing/src/Novolis.Testing.Playwright/Novolis.Testing.Playwright.csproj",
-          "tool": false,
-          "frameworks": [
-            "net11.0"
-          ]
-        },
-        {
-          "id": "Novolis.Testing.ServiceBus",
-          "project": "novolis-testing/src/Novolis.Testing.ServiceBus/Novolis.Testing.ServiceBus.csproj",
           "tool": false,
           "frameworks": [
             "net11.0"
@@ -4543,6 +4551,14 @@
           ]
         },
         {
+          "id": "Novolis.Work.GitHub",
+          "project": "novolis-workspaces/src/Novolis.Work.GitHub/Novolis.Work.GitHub.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
+        {
           "id": "Novolis.Work.Ledger",
           "project": "novolis-workspaces/src/Novolis.Work.Ledger/Novolis.Work.Ledger.csproj",
           "tool": false,
@@ -4771,6 +4787,43 @@
     ],
     [
       "novolis-ship"
+    ],
+    [
+      "novolis-testing"
+    ],
+    [
+      "novolis-io"
+    ],
+    [
+      "novolis-registry",
+      "novolis-storage",
+      "novolis-workspaces"
+    ],
+    [
+      "novolis-security"
+    ],
+    [
+      "novolis-messaging"
+    ],
+    [
+      "novolis-chat",
+      "novolis-transports",
+      "novolis-workflow-engine"
+    ],
+    [
+      "novolis-agent",
+      "novolis-audio",
+      "novolis-maui"
+    ],
+    [
+      "novolis-logging",
+      "novolis-manuscript"
+    ],
+    [
+      "novolis-tools"
+    ],
+    [
+      "novolis-avalonia"
     ]
   ],
   "edges": [
@@ -6255,14 +6308,6 @@
       "scope": "ci-only-project"
     },
     {
-      "from": "novolis-io",
-      "to": "novolis-workspaces",
-      "project": "novolis-io/src/Novolis.Work.GitHub/Novolis.Work.GitHub.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Work.Abstractions",
-      "scope": "pack-project"
-    },
-    {
       "from": "novolis-logging",
       "to": "novolis-agent",
       "project": "novolis-logging/src/Novolis.Logging.Agent/Novolis.Logging.Agent.csproj",
@@ -7136,6 +7181,14 @@
     },
     {
       "from": "novolis-security",
+      "to": "novolis-http",
+      "project": "novolis-security/src/Novolis.Security.OAuth.Client/Novolis.Security.OAuth.Client.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.Http.Client",
+      "scope": "pack-project"
+    },
+    {
+      "from": "novolis-security",
       "to": "novolis-storage",
       "project": "novolis-security/src/Novolis.Security.Authentication.Storage/Novolis.Security.Authentication.Storage.csproj",
       "framework": "net11.0",
@@ -7204,14 +7257,6 @@
       "project": "novolis-security/tests/Novolis.Security.Unit/Novolis.Security.Unit.csproj",
       "framework": "net11.0",
       "package": "Novolis.Storage.InMemory",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-security",
-      "to": "novolis-testing",
-      "project": "novolis-security/tests/Novolis.Security.Unit/Novolis.Security.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Testing.Logging",
       "scope": "ci-only-project"
     },
     {
@@ -7532,54 +7577,6 @@
       "project": "novolis-testing/tests/Novolis.Testing.Unit/Novolis.Testing.Unit.csproj",
       "framework": "net11.0",
       "package": "Novolis.CodeGen.Reflection.Dump",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-messaging",
-      "project": "novolis-testing/src/Novolis.Testing.ServiceBus/Novolis.Testing.ServiceBus.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.ServiceBus.Abstractions",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-messaging",
-      "project": "novolis-testing/src/Novolis.Testing.ServiceBus/Novolis.Testing.ServiceBus.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.ServiceBus.Broker.Almost",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-messaging",
-      "project": "novolis-testing/src/Novolis.Testing.ServiceBus/Novolis.Testing.ServiceBus.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.ServiceBus.Client",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-messaging",
-      "project": "novolis-testing/tests/Novolis.Testing.Unit/Novolis.Testing.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.ServiceBus.Abstractions",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-messaging",
-      "project": "novolis-testing/tests/Novolis.Testing.Unit/Novolis.Testing.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.ServiceBus.Client",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-messaging",
-      "project": "novolis-testing/tests/Novolis.Testing.Unit/Novolis.Testing.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.ServiceBus.Primitives",
       "scope": "ci-only-project"
     },
     {
@@ -8265,6 +8262,14 @@
     {
       "from": "novolis-workspaces",
       "to": "novolis-io",
+      "project": "novolis-workspaces/src/Novolis.Work.GitHub/Novolis.Work.GitHub.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.IO.GitHub",
+      "scope": "pack-project"
+    },
+    {
+      "from": "novolis-workspaces",
+      "to": "novolis-io",
       "project": "novolis-workspaces/src/Novolis.Workspaces.Abstractions/Novolis.Workspaces.Abstractions.csproj",
       "framework": "net11.0",
       "package": "Novolis.IO.Workspace.Abstractions",
@@ -8335,28 +8340,6 @@
       "scope": "ci-only-project"
     }
   ],
-  "unscheduled": [
-    "novolis-agent",
-    "novolis-audio",
-    "novolis-avalonia",
-    "novolis-chat",
-    "novolis-io",
-    "novolis-logging",
-    "novolis-manuscript",
-    "novolis-maui",
-    "novolis-messaging",
-    "novolis-registry",
-    "novolis-security",
-    "novolis-storage",
-    "novolis-testing",
-    "novolis-tools",
-    "novolis-transports",
-    "novolis-workflow-engine",
-    "novolis-workspaces"
-  ],
-  "blockers": [
-    "Mapped package Novolis.Audio.Voice.Platform.Maui (novolis-audio/src/Novolis.Audio.Voice.Platform.Maui/Novolis.Audio.Voice.Platform.Maui.csproj) is not packable in its CI solution under the evaluated configuration.",
-    "Mapped package Novolis.Security.OAuth.Client (novolis-security/src/Novolis.Security.OAuth.Client/Novolis.Security.OAuth.Client.csproj) is not packable in its CI solution under the evaluated configuration.",
-    "Repository cycle: novolis-io, novolis-messaging, novolis-security, novolis-storage, novolis-testing, novolis-workspaces"
-  ]
+  "unscheduled": [],
+  "blockers": []
 }

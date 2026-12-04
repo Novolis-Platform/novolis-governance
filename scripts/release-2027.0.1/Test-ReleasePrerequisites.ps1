@@ -84,9 +84,11 @@ foreach ($entry in $entries) {
     $repo = Join-Path $root $entry.name
     Assert-RolloutRepo $repo $entry.name
     $changes = @(Get-ChangedFiles $repo)
+    $lockChanges = @($changes | Where-Object { $_ -match '(^|/)packages\.lock\.json$' })
+    $releaseChanges = @($changes | Where-Object { $_ -notin $lockChanges })
     if ($IncludeChange.ContainsKey($entry.name)) {
         $paths = @($IncludeChange[$entry.name] | Sort-Object -Unique)
-        if (-not $paths.Count -or (Compare-Object $changes $paths)) {
+        if (-not $paths.Count -or (Compare-Object $releaseChanges $paths)) {
             throw "$($entry.name) has changes other than the explicitly included paths."
         }
         $approved[$entry.name] = @{}
@@ -94,9 +96,8 @@ foreach ($entry in $entries) {
             $approved[$entry.name][$path] = Get-ApprovedRolloutChangeHash $repo $entry $path
         }
     }
-    if ($changes.Count -gt 0 -and
-        -not $approved.ContainsKey($entry.name) -and
-        (-not $ThroughWave -or @($changes | Where-Object { $_ -notmatch '(^|/)packages\.lock\.json$' }).Count -gt 0)) {
+    if (($lockChanges.Count -gt 0 -and -not $ThroughWave) -or
+        ($releaseChanges.Count -gt 0 -and -not $approved.ContainsKey($entry.name))) {
         throw "Local changes in $($entry.name) could affect the evaluated graph. Use a clean checkout."
     }
     $current = Invoke-Git $repo @('rev-parse', 'HEAD')
@@ -104,7 +105,7 @@ foreach ($entry in $entries) {
         throw "$($entry.name) is not aligned with origin/main."
     }
     $baselines[$entry.name] = $current
-    if ($changes.Count -gt 0 -and -not $approved.ContainsKey($entry.name)) {
+    if ($lockChanges.Count -gt 0) {
         # Lock files do not affect the evaluation-only graph. Use clean committed files for the push.
         $isolatedRoot = Join-Path $root ('.tmp/rollout-2027.0.1-wave{0:00}' -f $ThroughWave)
         [void][IO.Directory]::CreateDirectory($isolatedRoot)
@@ -113,10 +114,31 @@ foreach ($entry in $entries) {
             $origin = Invoke-Git $repo @('remote', 'get-url', 'origin')
             Invoke-Git $root @('clone', '--no-hardlinks', '--single-branch', '--no-tags', '-b', 'main', '--', $repo, $clone)
             Invoke-Git $clone @('remote', 'set-url', 'origin', $origin)
+            foreach ($path in $releaseChanges) {
+                $source = Join-Path $repo $path
+                $destination = Join-Path $clone $path
+                if ($approved[$entry.name][$path]) {
+                    if ((Get-RolloutFileHash $source) -ne $approved[$entry.name][$path]) {
+                        throw "$($entry.name)/$path changed during preflight."
+                    }
+                    [void][IO.Directory]::CreateDirectory((Split-Path $destination -Parent))
+                    [IO.File]::Copy($source, $destination, $true)
+                    Invoke-Git $clone @('add', '--', $path)
+                } else {
+                    if (Test-Path -LiteralPath $source) { throw "$($entry.name)/$path returned during preflight." }
+                    Invoke-Git $clone @('rm', '--', $path)
+                }
+            }
         }
         Assert-RolloutRepo $clone $entry.name
-        if ((Invoke-Git $clone @('rev-parse', 'HEAD')) -ne $current -or @(Get-ChangedFiles $clone).Count -ne 0) {
-            throw "Existing isolated checkout $clone does not match the clean baseline."
+        if ((Invoke-Git $clone @('rev-parse', 'HEAD')) -ne $current -or
+            ((Get-ChangedFiles $clone) -join "`n") -cne ($releaseChanges -join "`n")) {
+            throw "Existing isolated checkout $clone does not match the expected release changes."
+        }
+        foreach ($path in $releaseChanges) {
+            if ((Get-RolloutFileHash (Join-Path $clone $path)) -ne $approved[$entry.name][$path]) {
+                throw "Existing isolated checkout $clone has different content for $path."
+            }
         }
         $checkouts[$entry.name] = $clone
         Write-Host "Using clean isolated checkout for $($entry.name); local lock files are unchanged."

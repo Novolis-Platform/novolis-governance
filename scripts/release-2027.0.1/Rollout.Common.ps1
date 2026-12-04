@@ -125,13 +125,31 @@ function Get-ChangedFiles([string]$Repo) {
 
 function Get-ApprovedRolloutChangeHash([string]$Repo, $Entry, [string]$Path) {
     $packageProjects = @($Entry.packages | ForEach-Object { $_.project })
-    if ($Path -notmatch '^[A-Za-z0-9._-]+\.slnx$' -and
-        ($Path -notmatch '^src/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)+[A-Za-z0-9._-]+\.csproj$' -or
-            "$($Entry.name)/$Path" -cnotin $packageProjects)) {
-        throw "Only tracked root solution and manifest package project fixes can accompany a wave: $Path"
+    $file = Join-Path $Repo $Path
+    $exists = Test-Path -LiteralPath $file -PathType Leaf
+    $rootPackaging = $Path -cmatch '^([A-Za-z0-9._-]+\.slnx|Directory\.Packages\.props|README\.md|\.novolis/packages\.json)$'
+    $sourceOrTest = $Path -cmatch '^(src|tests)/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.(cs|csproj|md)$'
+    $docs = $Path -cmatch '^docs/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*\.md$'
+    if (-not ($rootPackaging -or $sourceOrTest -or $docs) -or
+        ($exists -and $Path -clike 'src/*.csproj' -and "$($Entry.name)/$Path" -cnotin $packageProjects)) {
+        throw "Only explicitly listed packaging files, manifest package projects, and related source, tests, and docs can accompany a wave: $Path"
     }
-    [void](Invoke-Git $Repo @('ls-files', '--error-unmatch', '--', $Path))
-    (Get-FileHash -LiteralPath (Join-Path $Repo $Path)).Hash
+    if ($exists) {
+        [void](Invoke-Git $Repo @('ls-files', '--error-unmatch', '--', $Path))
+    } else {
+        [void](Invoke-Git $Repo @('cat-file', '-e', "HEAD:$Path"))
+    }
+    Get-RolloutFileHash $file
+}
+
+function Get-RolloutFileHash([string]$Path) {
+    if (Test-Path -LiteralPath $Path) {
+        if ((Get-Item -LiteralPath $Path).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "A rollout file cannot be a symbolic link: $Path"
+        }
+        return (Get-FileHash -LiteralPath $Path).Hash
+    }
+    return ''
 }
 
 function Get-PrepareContent($Entry, [string]$Repo) {
@@ -189,10 +207,10 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
     $updates = Get-PrepareContent $Entry $repo
     foreach ($file in $existingFiles) {
         $path = Join-Path $repo $file
-        if ($updates.Contains($file) -or (Get-FileHash -LiteralPath $path).Hash -ne $ApprovedChanges[$file]) {
+        if ($updates.Contains($file) -or (Get-RolloutFileHash $path) -ne $ApprovedChanges[$file]) {
             throw "$name/$file has changed since preflight or overlaps a generated version change."
         }
-        $updates[$file] = [IO.File]::ReadAllText($path)
+        $updates[$file] = if (Test-Path -LiteralPath $path) { [IO.File]::ReadAllText($path) } else { $null }
     }
     $temp = [IO.Directory]::CreateTempSubdirectory('novolis-version-').FullName
     try {
@@ -211,8 +229,10 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
         $items = [ordered]@{}
         foreach ($file in $files) {
             $path = Join-Path $repo $file
-            $original = if (Test-Path -LiteralPath $path) { (Get-FileHash -LiteralPath $path).Hash } else { '' }
-            $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($updates[$file])))
+            $original = Get-RolloutFileHash $path
+            $hash = if ($null -eq $updates[$file]) { '' } else {
+                [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($updates[$file])))
+            }
             $items[$file] = @{ original = $original; hash = $hash; content = $updates[$file] }
         }
         Write-State $receipt @{ base = $head; files = $items }
@@ -229,12 +249,14 @@ function Complete-Prepare([string]$Repo, $Record) {
     }
     foreach ($file in $files) {
         $path = Join-Path $Repo $file
-        $current = if (Test-Path -LiteralPath $path) { (Get-FileHash -LiteralPath $path).Hash } else { '' }
+        $current = Get-RolloutFileHash $path
         $expected = $Record.files.$file
         if ($current -notin @($expected.original, $expected.hash)) { throw "$path changed since prepare started." }
     }
     foreach ($file in $files) {
-        [IO.File]::WriteAllText((Join-Path $Repo $file), $Record.files.$file.content)
+        if ($null -ne $Record.files.$file.content) {
+            [IO.File]::WriteAllText((Join-Path $Repo $file), $Record.files.$file.content)
+        }
     }
     Assert-ReleaseVersion $Repo
 }
@@ -251,12 +273,13 @@ function Push-RolloutRepo($Entry, [string]$Root, [string]$Checkout) {
             throw "$name working changes do not match its prepare receipt."
         }
         foreach ($file in $files) {
-            if ((Get-FileHash -LiteralPath (Join-Path $repo $file)).Hash -ne $prepared.files.$file.hash) {
+            if ((Get-RolloutFileHash (Join-Path $repo $file)) -ne $prepared.files.$file.hash) {
                 throw "$name/$file changed since prepare."
             }
         }
         Assert-ReleaseVersion $repo
-        Invoke-Git $repo (@('add', '--') + $files)
+        $present = @($files | Where-Object { $prepared.files.$_.hash })
+        if ($present.Count) { Invoke-Git $repo (@('add', '--') + $present) }
         Invoke-Git $repo (@('commit', '--only', '-m', "Release platform line $script:ReleaseLine", '--') + $files)
         $head = Invoke-Git $repo @('rev-parse', 'HEAD')
     } else {
@@ -267,7 +290,7 @@ function Push-RolloutRepo($Entry, [string]$Root, [string]$Checkout) {
             throw "$name has moved away from its prepare receipt."
         }
         foreach ($file in $files) {
-            if ((Get-FileHash -LiteralPath (Join-Path $repo $file)).Hash -ne $prepared.files.$file.hash) {
+            if ((Get-RolloutFileHash (Join-Path $repo $file)) -ne $prepared.files.$file.hash) {
                 throw "$name/$file does not match the prepare receipt."
             }
         }

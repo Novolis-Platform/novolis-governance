@@ -1,13 +1,21 @@
 # 2027.0.1 publication order
 
-The full rollout is blocked. The waves below form the acyclic prefix. A wave can run only after its prefix passes scoped preflight and all preceding waves are verified.
-
 - Wave 01: novolis-analyzers, novolis-aspire, novolis-astro, novolis-codegen, novolis-commands, novolis-economy, novolis-http, novolis-inference, novolis-inspection, novolis-language, novolis-mapping, novolis-math, novolis-msbuild, novolis-scheduling, novolis-scripting, novolis-smoketest, novolis-templates, novolis-video
 - Wave 02: novolis-civics, novolis-machinelearning, novolis-modeling, novolis-pdf, novolis-physics, novolis-raylib, novolis-silk, novolis-time, novolis-xsd
 - Wave 03: novolis-documents, novolis-geopolitics, novolis-rendering, novolis-simulation, novolis-windows
 - Wave 04: novolis-gaming, novolis-markup, novolis-visual
 - Wave 05: novolis-blazor, novolis-cad
 - Wave 06: novolis-ship
+- Wave 07: novolis-testing
+- Wave 08: novolis-io
+- Wave 09: novolis-registry, novolis-storage, novolis-workspaces
+- Wave 10: novolis-security
+- Wave 11: novolis-messaging
+- Wave 12: novolis-chat, novolis-transports, novolis-workflow-engine
+- Wave 13: novolis-agent, novolis-audio, novolis-maui
+- Wave 14: novolis-logging, novolis-manuscript
+- Wave 15: novolis-tools
+- Wave 16: novolis-avalonia
 
 ## Non-publishers
 
@@ -24,25 +32,9 @@ The full rollout is blocked. The waves below form the acyclic prefix. A wave can
 
 ## Blockers
 
-- Mapped package Novolis.Audio.Voice.Platform.Maui (novolis-audio/src/Novolis.Audio.Voice.Platform.Maui/Novolis.Audio.Voice.Platform.Maui.csproj) is not packable in its CI solution under the evaluated configuration.
-- Mapped package Novolis.Security.OAuth.Client (novolis-security/src/Novolis.Security.OAuth.Client/Novolis.Security.OAuth.Client.csproj) is not packable in its CI solution under the evaluated configuration.
-- Repository cycle: novolis-io, novolis-messaging, novolis-security, novolis-storage, novolis-testing, novolis-workspaces
+None.
 
 ## Cycle evidence
 
-- `novolis-io/tests/Novolis.IO.Budget/Novolis.IO.Budget.csproj` → `Novolis.Testing.Budgets` (ci-only-project)
-- `novolis-io/src/Novolis.Work.GitHub/Novolis.Work.GitHub.csproj` → `Novolis.Work.Abstractions` (pack-project)
-- `novolis-messaging/src/Novolis.Messaging.SecureText/Novolis.Messaging.SecureText.csproj` → `Novolis.Security.SecureText` (pack-project)
-- `novolis-messaging/tests/Novolis.Messaging.Unit/Novolis.Messaging.Unit.csproj` → `Novolis.Testing.TUnit` (ci-only-project)
-- `novolis-security/src/Novolis.Security.Authentication.Storage/Novolis.Security.Authentication.Storage.csproj` → `Novolis.Storage.Abstractions` (pack-project)
-- `novolis-security/tests/Novolis.Security.OAuth.Integration/Novolis.Security.OAuth.Integration.csproj` → `Novolis.Storage.Abstractions` (ci-only-project)
-- `novolis-security/tests/Novolis.Security.Unit/Novolis.Security.Unit.csproj` → `Novolis.Testing.Logging` (ci-only-project)
-- `novolis-storage/src/Novolis.Storage.Json/Novolis.Storage.Json.csproj` → `Novolis.IO.Workspace` (pack-project)
-- `novolis-storage/tests/Novolis.Storage.Unit/Novolis.Storage.Unit.csproj` → `Novolis.IO.Workspace` (ci-only-project)
-- `novolis-testing/src/Novolis.Testing.ServiceBus/Novolis.Testing.ServiceBus.csproj` → `Novolis.Messaging.ServiceBus.Abstractions` (pack-project)
-- `novolis-testing/tests/Novolis.Testing.Unit/Novolis.Testing.Unit.csproj` → `Novolis.Messaging.ServiceBus.Abstractions` (ci-only-project)
-- `novolis-workspaces/src/Novolis.Workspaces.Abstractions/Novolis.Workspaces.Abstractions.csproj` → `Novolis.IO.Workspace.Abstractions` (pack-project)
-
-Unscheduled publishers (cycle members or downstream): novolis-agent, novolis-audio, novolis-avalonia, novolis-chat, novolis-io, novolis-logging, novolis-manuscript, novolis-maui, novolis-messaging, novolis-registry, novolis-security, novolis-storage, novolis-testing, novolis-tools, novolis-transports, novolis-workflow-engine, novolis-workspaces.
 
 Project and framework evidence for each edge is in `waves.json`.
