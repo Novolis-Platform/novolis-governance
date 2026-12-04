@@ -1,0 +1,12 @@
+{
+  "id": "0001",
+  "slug": "forest-ledger",
+  "title": "Forest work ledger",
+  "outcome": "Generic work-item ledger over a whole multi-repo checkout, stored in novolis-governance, with manual and agent paths sharing one library, and GitHub Issues/Discussions only on governance.",
+  "openedAt": "2026-05-04T13:08:00.0000000+00:00",
+  "closedAt": null,
+  "baseShas": {},
+  "observations": [],
+  "receipts": [],
+  "waives": []
+}
