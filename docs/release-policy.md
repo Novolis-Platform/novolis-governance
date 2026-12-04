@@ -8,7 +8,7 @@ All NuGet and GitHub Package versions use **four numeric segments only** (no tex
 YEAR.MAJOR.MINOR.BUILD
 ```
 
-Example: `2026.1.1.351` — merge run 351 and release run 351 both use that exact shape.
+Example: `2026.1.2.351` — merge run 351 and release run 351 both use that exact shape.
 
 | Segment | Source | When it changes |
 |---------|--------|-----------------|
@@ -23,14 +23,14 @@ MSBuild projection: `build/version.props` (run `scripts/sync-version-props.ps1` 
 
 Local pack without CI: `YEAR.MAJOR.MINOR.1` via `NovolisLocalBuild` (override with `/p:NovolisLocalBuild=42`).
 
-Cross-repo references: floating **`2026.1.1.*`** in `Directory.Packages.props`.
+Cross-repo references: floating **`2026.1.2.*`** in `Directory.Packages.props`.
 
 ## Registries
 
 | Registry | Who | Trigger | Version |
 |----------|-----|---------|---------|
-| GitHub Packages and nuget.org | Libraries | Push to `main` (`merge.yml`) | `2026.1.1.{run}` |
-| GitHub Packages and nuget.org | `novolis-tools`, `novolis-analyzers` | GitHub Release published (`release.yml`) | `2026.1.1.{run}` |
+| GitHub Packages and nuget.org | Libraries | Push to `main` (`merge.yml`) | `2026.1.2.{run}` |
+| GitHub Packages and nuget.org | `novolis-tools`, `novolis-analyzers` | GitHub Release published (`release.yml`) | `2026.1.2.{run}` |
 
 Library `merge.yml` pushes the same pack to GitHub Packages and nuget.org. Library `release.yml` does not push nuget.org. `novolis-tools` and `novolis-analyzers` push both feeds from `release.yml`. nuget.org trust is one policy per repository, owned by the NuGet organization **Novolis**, named for the repository, matching GitHub owner `Novolis-Platform` and package glob `Novolis.*`. `NuGet/login` (user `Novolis`) runs in that repository's own workflow. A reusable workflow's `job_workflow_ref` names `novolis-workflows`, which does not match the policy.
 
@@ -149,5 +149,5 @@ Library nuget.org pushes use Trusted Publishing (`id-token: write`). Android APK
 
 ```bash
 dotnet pack -c Release /p:NovolisLocalPack=true
-# Produces 2026.1.1.0 (or set /p:NovolisLocalBuild=42)
+# Produces 2026.1.2.0 (or set /p:NovolisLocalBuild=42)
 ```

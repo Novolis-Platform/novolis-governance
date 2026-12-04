@@ -8,7 +8,7 @@ Spike date: 2026-05-17. Method: shallow clone, project/package enumeration, rele
 - **Deps:** `Frank.Reflection`, `Frank.Testing.Logging`
 - **Tests:** 3 test files, 0 `[Fact]` in quick scan — **high migration risk**
 - **Differentiation:** DI-first `AddCronJob<T>(expression)` + `IScheduleMaintainer` for runtime schedule changes
-- **Verdict:** Extract only if scheduling is a Novolis product goal; prefer **rebuild** with tests on `net10.0`. Name: `Novolis.Scheduling` (new repo or hosting extension — **governance decision needed**)
+- **Verdict:** Extract only if scheduling is a Novolis product goal; prefer **rebuild** with tests on `net11.0`. Name: `Novolis.Scheduling` (new repo or hosting extension — **governance decision needed**)
 - **Re-score:** 11 → hold at P1 until scheduling domain approved
 
 ## Frank.Reflection — partial extract

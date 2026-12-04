@@ -27,7 +27,7 @@
 
 ## Done when
 
-- Three packages build on `net10.0`
+- Three packages build on `net11.0`
 - Reflection + Dump + Mermaid tests pass
 - `Novolis.Testing.TUnit` references `Novolis.CodeGen.Reflection.Dump` (no duplicated Dump sources)
 - No `Frank.*` in production code

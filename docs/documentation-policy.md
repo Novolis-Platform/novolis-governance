@@ -40,7 +40,7 @@ Each packable project directory must contain `README.md` with:
 
 1. Title and one-line purpose
 2. `dotnet add package <PackageId>`
-3. Prerequisites (`.NET 10` / `net10.0`)
+3. Prerequisites (`.NET 11` / `net11.0`)
 4. Minimal quick-start code sample
 5. When to use this package vs sibling packages (table for meta/umbrella packages)
 6. Links to repo `docs/getting-started.md` and related package READMEs

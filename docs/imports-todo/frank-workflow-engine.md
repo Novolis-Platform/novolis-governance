@@ -63,7 +63,7 @@ Package grain:
    source adapters; retarget dependencies to Novolis packages.
 3. Port sample as `novolis-dogfooding` or docs sample (not shipped NuGet).
 4. Rebuild tests with TUnit; no Frank.Testing package refs in production.
-5. Modernize `Microsoft.Extensions.*` to .NET 10 aligned versions.
+5. Modernize `Microsoft.Extensions.*` to .NET 11 aligned versions.
 
 ## Acceptance
 

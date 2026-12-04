@@ -5,7 +5,7 @@
 ## Source
 
 - Repo: [frankhaugen/Frank.Channels.DependencyInjection](https://github.com/frankhaugen/Frank.Channels.DependencyInjection)
-- Package: `Frank.Channels.DependencyInjection` (net10.0)
+- Package: `Frank.Channels.DependencyInjection` (net11.0)
 
 ## Target
 

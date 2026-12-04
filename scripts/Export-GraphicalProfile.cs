@@ -3,7 +3,7 @@
 //   dotnet run --file d:\novolis\novolis-governance\scripts\Export-GraphicalProfile.cs
 //   dotnet run --file d:\novolis\novolis-governance\scripts\Export-GraphicalProfile.cs -- --check
 
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property PackAsTool=false
 #:property ImplicitUsings=enable

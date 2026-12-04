@@ -26,6 +26,6 @@
 
 ## Done when
 
-- All facets on `net10.0`, CI green
+- All facets on `net11.0`, CI green
 - Registry entries for packable facets
 - Frank.Security README banner

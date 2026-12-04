@@ -24,7 +24,7 @@
 
 ## Done when
 
-- Three packages build on `net10.0`
+- Three packages build on `net11.0`
 - Tests pass for Json + Sqlite
 - Registry entries added
 - Frank.DataStorage README banner (full repo archive deferred until all backends decided)

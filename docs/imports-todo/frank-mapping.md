@@ -34,7 +34,7 @@ Published on NuGet; **no Frank.* production dependencies** (BCL + JsonPath/XPath
 
 ### Port steps
 
-1. Bootstrap `novolis-mapping` from `novolis-template-dotnet`, `net10.0`.
+1. Bootstrap `novolis-mapping` from `novolis-template-dotnet`, `net11.0`.
 2. Rename namespaces; preserve public API where possible for low churn.
 3. Port analyzer tests; enable `Novolis.Documentation.props`.
 4. Publish `2026.1.*` before `Frank.WorkflowEngine` port.

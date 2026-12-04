@@ -46,6 +46,6 @@ NuGet packages are public on Novolis-Platform; Frank.ML may remain private on Gi
 
 ## Done when
 
-- Three packages build and tests pass on `net10.0`
+- Three packages build and tests pass on `net11.0`
 - Registry entries added
 - Frank.ML README partial-migration block (no archive)

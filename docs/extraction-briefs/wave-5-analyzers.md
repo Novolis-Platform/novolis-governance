@@ -29,7 +29,7 @@ Keep Frank `FRANK####` IDs for AutoMapper stability in this wave; CodeLength use
 
 ## Done when
 
-- Both analyzer packages build and pack on `net10.0`
+- Both analyzer packages build and pack on `net11.0`
 - CodeLength has at least one passing TUnit smoke test
 - AutoMapper tests compile (skipped OK)
 - No `Frank.*` in production code

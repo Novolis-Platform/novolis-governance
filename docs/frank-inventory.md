@@ -2,7 +2,7 @@
 
 Master inventory for migrating legacy [frankhaugen](https://github.com/frankhaugen) libraries into [Novolis-Platform](https://github.com/Novolis-Platform).
 
-- **Assessed:** 2026-05-17 (shallow clone + metadata; SDK **10.0.203** / **net10.0** on sampled repos)
+- **Assessed:** 2026-05-17 (shallow clone + metadata; SDK **10.0.203** / **net11.0** on sampled repos)
 - **Naming:** [frank-naming-and-structure.md](frank-naming-and-structure.md) — package/folder/namespace sign-off
 - **Gate:** [bootstrap-gate-assessment.md](bootstrap-gate-assessment.md) — org bootstrap done; migration publish gate on `novolis-messaging`
 - **Runbook:** [frank-migration-runbook.md](frank-migration-runbook.md)

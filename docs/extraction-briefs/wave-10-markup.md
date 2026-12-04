@@ -24,7 +24,7 @@
 
 ## Done when
 
-- Both packages build on `net10.0`
+- Both packages build on `net11.0`
 - All ported tests pass
 - No `Frank.*` in production code
 - Registry entries for both packages

@@ -8,8 +8,8 @@ $versionJsonTemplate = @'
 {
   "year": 2026,
   "major": 1,
-  "minor": 1,
-  "dotnetBaseline": "net10.0",
+  "minor": 2,
+  "dotnetBaseline": "net11.0",
   "publicPackage": true
 }
 '@

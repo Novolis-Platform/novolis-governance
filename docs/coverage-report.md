@@ -69,7 +69,7 @@ pwsh -File d:\novolis\novolis-governance\scripts\get-coverage-report.ps1 -Platfo
 pwsh -File d:\novolis\novolis-governance\scripts\get-coverage-report.ps1 -PlatformSlnx -ListRepos
 ```
 
-Requires .NET 10 SDK (MTP `--coverage`) and `reportgenerator` (`dotnet tool install -g dotnet-reportgenerator-globaltool` — auto-installed if missing).
+Requires .NET 11 SDK (MTP `--coverage`) and `reportgenerator` (`dotnet tool install -g dotnet-reportgenerator-globaltool` — auto-installed if missing).
 
 Do **not** pass `--nologo` to `dotnet test` under MTP — it is treated as an unknown argument and yields exit code 5 with zero tests.
 

@@ -26,7 +26,7 @@
 
 ## Done when
 
-- Both packages build on `net10.0`
+- Both packages build on `net11.0`
 - Tests pass
 - Registry entries added
 - Frank.GameEngine README partial-migration block (no archive)

@@ -35,7 +35,7 @@ Full framework source trees for debugging and API discovery.
 
 ### Why not import
 
-- Novolis targets **net10.0** and **PackageReference** to Microsoft.* packages.
+- Novolis targets **net11.0** and **PackageReference** to Microsoft.* packages.
 - Vendoring creates impossible merge burden.
 
 ### How to use locally

@@ -28,7 +28,7 @@ Tests use `Frank.Testing.*` only.
 
 ### Port steps
 
-1. Confirm EF Core version aligned with `net10.0` platform standard.
+1. Confirm EF Core version aligned with `net11.0` platform standard.
 2. Bootstrap repo; port repositories; add TUnit + Testcontainers SQL if needed.
 3. Strip `Frank.Testing` → `Novolis.Testing.*`.
 4. Document when to use Storage vs EF packages.

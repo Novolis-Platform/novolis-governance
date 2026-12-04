@@ -23,7 +23,7 @@ From [frank-inventory.md](../frank-inventory.md): P1 **conditional** — 2 packa
    - Shallow clone Frank.CronJobs; list public API and Frank dependencies.
    - Decide: extract verbatim vs rebuild minimal `ICronJob` + scheduler.
 2. **Repo bootstrap**
-   - Use `novolis-template-dotnet`; `net10.0`; TUnit from `novolis-testing`.
+   - Use `novolis-template-dotnet`; `net11.0`; TUnit from `novolis-testing`.
 3. **Dependency policy**
    - `Novolis.Scheduling` → `Novolis.CodeGen.Reflection` (or Abstractions only) + BCL.
    - No dependency on Messaging unless job dispatch needs channels (explicit decision).

@@ -5,7 +5,7 @@
 - [x] Organization and governance
 - [x] Template, workflows, registry, installer scaffolding
 - [x] Reserved domain repositories
-- [x] .NET 10 standard (2026-05-17)
+- [x] .NET 11 standard (2026-05-17)
 - [ ] NuGet trusted publishing on smoketest (org bootstrap / template only)
 - [ ] Branch rulesets on all repos
 

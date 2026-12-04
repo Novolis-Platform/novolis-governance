@@ -26,7 +26,7 @@ Assessment date: 2026-05-17. Split per [frank-naming-and-structure.md](frank-nam
 | Governance, template, workflows, installer, registry | Done |
 | Reserved domain repos exist | Done |
 | CI on template / smoketest | Done |
-| .NET 10 standard | Done (2026-05-17) |
+| .NET 11 standard | Done (2026-05-17) |
 
 `novolis-smoketest` validates **org bootstrap only** (`Novolis.TemplateSmokeTest`). It is **not** the Frank migration publish gate.
 

@@ -2,7 +2,7 @@
 //
 //   dotnet run --file d:\novolis\novolis-governance\scripts\capture-avalonia-shot.cs -- --endpoint novolis-avalonia-agent-sketch --output d:\novolis\frankhaugen-com\wwwroot\media\sketch-studio.png -- d:\path\SketchStudio.exe
 
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property PackAsTool=false
 #:property ImplicitUsings=enable

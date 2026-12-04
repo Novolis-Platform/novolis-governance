@@ -1,8 +1,8 @@
-// Fails if build/version.json is not on the platform line YEAR.1.1 (default 2026.1.1).
+// Fails if build/version.json is not on the platform line YEAR.1.2 (default 2026.1.2).
 //
 //   dotnet run --file d:\novolis\novolis-governance\scripts\verify-platform-version.cs -- --repo PATH
 
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property PackAsTool=false
 #:property ImplicitUsings=enable
@@ -22,7 +22,7 @@ if (string.IsNullOrWhiteSpace(repo))
 repo = Path.GetFullPath(repo);
 var expectedYear = int.Parse(NovolisWorkspace.Arg(args, "--year", "-ExpectedYear") ?? "2026");
 var expectedMajor = int.Parse(NovolisWorkspace.Arg(args, "--major", "-ExpectedMajor") ?? "1");
-var expectedMinor = int.Parse(NovolisWorkspace.Arg(args, "--minor", "-ExpectedMinor") ?? "1");
+var expectedMinor = int.Parse(NovolisWorkspace.Arg(args, "--minor", "-ExpectedMinor") ?? "2");
 var jsonPath = Path.Combine(repo, "build", "version.json");
 if (!File.Exists(jsonPath))
 {

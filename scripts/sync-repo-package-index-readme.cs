@@ -2,7 +2,7 @@
 //
 //   dotnet run --file d:\novolis\novolis-governance\scripts\sync-repo-package-index-readme.cs -- --repo PATH [--replace]
 
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property PackAsTool=false
 #:property ImplicitUsings=enable

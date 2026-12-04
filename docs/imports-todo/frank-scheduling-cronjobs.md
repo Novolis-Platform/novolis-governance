@@ -33,7 +33,7 @@
 ### Port steps
 
 1. Spike public API surface + Reflection usage.
-2. Bootstrap repo; `net10.0`; `Novolis.Testing.TUnit`.
+2. Bootstrap repo; `net11.0`; `Novolis.Testing.TUnit`.
 3. Port or rewrite with deterministic clock injection for tests.
 4. Publish before [frank-workflow-engine.md](frank-workflow-engine.md).
 5. Add registry + inventory row.

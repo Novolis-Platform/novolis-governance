@@ -1,6 +1,6 @@
 // Prefer the ArtillerySimulator workflow script:
 //   dotnet run --file d:\novolis\novolis-lab\labs\simulation\ArtillerySimulator\scripts\build-kristiansand-map.cs -p:NovolisUseProjectReferences=true
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property ImplicitUsings=enable
 

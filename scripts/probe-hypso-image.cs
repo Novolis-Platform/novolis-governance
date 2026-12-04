@@ -1,5 +1,5 @@
 #:package SkiaSharp@3.116.1
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 
 using SkiaSharp;
 

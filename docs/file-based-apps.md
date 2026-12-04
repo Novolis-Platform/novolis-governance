@@ -1,6 +1,6 @@
 # File-based apps
 
-Standing verify and generate scripts in this repository are .NET 10 file-based apps. Process glue (`git`, `gh`, hooks, destructive GPR deletes) stays PowerShell.
+Standing verify and generate scripts in this repository are .NET 11 file-based apps. Process glue (`git`, `gh`, hooks, destructive GPR deletes) stays PowerShell.
 
 ## Run
 
@@ -18,7 +18,7 @@ Existing `.ps1` names remain as thin forwarders until shared workflows call `--f
 Every file-based app starts with:
 
 ```csharp
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property PackAsTool=false
 #:property ImplicitUsings=enable

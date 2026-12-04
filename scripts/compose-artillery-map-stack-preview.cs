@@ -1,6 +1,6 @@
 // Moved next to the lab app. Prefer:
 //   dotnet run --file d:\novolis\novolis-lab\labs\simulation\ArtillerySimulator\tools\compose-artillery-map-stack-preview.cs
-#:property TargetFramework=net10.0
+#:property TargetFramework=net11.0
 #:property PublishAot=false
 #:property ImplicitUsings=enable
 
