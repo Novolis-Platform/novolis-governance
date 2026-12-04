@@ -1540,6 +1540,9 @@
     <NovolisPackageProject Include="Novolis.Workspaces.Ledger">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Ledger\Novolis.Workspaces.Ledger.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Workspaces.Ledger.DotNet">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Ledger.DotNet\Novolis.Workspaces.Ledger.DotNet.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Workspaces.Ledger.Git">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Workspaces.Ledger.Git\Novolis.Workspaces.Ledger.Git.csproj</ProjectPath>
     </NovolisPackageProject>
