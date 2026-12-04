@@ -1471,6 +1471,15 @@
     <NovolisPackageProject Include="Novolis.Windows.Sessions">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-windows\src\Novolis.Windows.Sessions\Novolis.Windows.Sessions.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Work.Abstractions">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Work.Abstractions\Novolis.Work.Abstractions.csproj</ProjectPath>
+    </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Work.GitHub">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-io\src\Novolis.Work.GitHub\Novolis.Work.GitHub.csproj</ProjectPath>
+    </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Work.Ledger">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-workspaces\src\Novolis.Work.Ledger\Novolis.Work.Ledger.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Work.Tool">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.Work.Tool\Novolis.Work.Tool.csproj</ProjectPath>
     </NovolisPackageProject>
