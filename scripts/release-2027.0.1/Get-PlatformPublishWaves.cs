@@ -191,7 +191,7 @@ try
         }
     }
     Save("waves.md", "# 2027.0.1 publication order\n\n"
-        + (errors.Count == 0 ? "" : "The full rollout is blocked. The waves below are the acyclic prefix only. Wave 01 requires its independent preflight; all later waves are blocked.\n\n")
+        + (errors.Count == 0 ? "" : "The full rollout is blocked. The waves below form the acyclic prefix. A wave can run only after its prefix passes scoped preflight and all preceding waves are verified.\n\n")
         + string.Join("", waves.Select((w, index) => $"- Wave {index + 1:00}: {string.Join(", ", w)}\n"))
         + "\n## Non-publishers\n\n"
         + string.Join("", repositories.Where(r => r.Kind is "consumer" or "excluded")

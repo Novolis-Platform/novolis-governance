@@ -1,6 +1,6 @@
 # 2027.0.1 publication order
 
-The full rollout is blocked. The waves below are the acyclic prefix only. Wave 01 requires its independent preflight; all later waves are blocked.
+The full rollout is blocked. The waves below form the acyclic prefix. A wave can run only after its prefix passes scoped preflight and all preceding waves are verified.
 
 - Wave 01: novolis-analyzers, novolis-aspire, novolis-astro, novolis-codegen, novolis-commands, novolis-economy, novolis-http, novolis-inference, novolis-inspection, novolis-language, novolis-mapping, novolis-math, novolis-msbuild, novolis-scheduling, novolis-scripting, novolis-smoketest, novolis-templates, novolis-video
 - Wave 02: novolis-civics, novolis-machinelearning, novolis-modeling, novolis-pdf, novolis-physics, novolis-raylib, novolis-silk, novolis-time, novolis-xsd
@@ -27,7 +27,6 @@ The full rollout is blocked. The waves below are the acyclic prefix only. Wave 0
 - Mapped package Novolis.Audio.Voice.Platform.Maui (novolis-audio/src/Novolis.Audio.Voice.Platform.Maui/Novolis.Audio.Voice.Platform.Maui.csproj) is not packable in its CI solution under the evaluated configuration.
 - Mapped package Novolis.Cad.Dxf (novolis-cad/src/Novolis.Cad.Dxf/Novolis.Cad.Dxf.csproj) is not packable in its CI solution under the evaluated configuration.
 - Mapped package Novolis.Security.OAuth.Client (novolis-security/src/Novolis.Security.OAuth.Client/Novolis.Security.OAuth.Client.csproj) is not packable in its CI solution under the evaluated configuration.
-- Mapped package Novolis.Xsd.Peppol (novolis-xsd/src/Novolis.Xsd.Peppol/Novolis.Xsd.Peppol.csproj) is not packable in its CI solution under the evaluated configuration.
 - Repository cycle: novolis-io, novolis-messaging, novolis-security, novolis-storage, novolis-testing, novolis-workspaces
 
 ## Cycle evidence

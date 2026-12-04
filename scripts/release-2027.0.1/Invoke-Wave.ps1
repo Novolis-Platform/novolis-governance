@@ -32,24 +32,32 @@ if (-not $Execute) {
     }
     if ($plan.blockers.Count -gt 0) {
         Write-Host "Full rollout is blocked by $($plan.blockers.Count) issue(s); see generated/waves.md."
-        if ($Wave -eq 1) { Write-Host 'Wave 01 requires its independent preflight while the full rollout is blocked.' }
+        Write-Host "Wave $Wave requires its own prefix preflight while the full rollout is blocked."
     }
     return
 }
 
 $preflightPath = Get-StatePath $root 'preflight'
-$scopedPath = Get-StatePath $root 'preflight-wave-one'
-if ($Wave -eq 1 -and (Test-Path -LiteralPath $scopedPath) -and
+$scopedPath = Get-StatePath $root "preflight-wave-$Wave"
+if ($Wave -eq 1 -and -not (Test-Path -LiteralPath $scopedPath)) {
+    $scopedPath = Get-StatePath $root 'preflight-wave-one'
+}
+if ((Test-Path -LiteralPath $scopedPath) -and
     ($plan.blockers.Count -gt 0 -or -not (Test-Path -LiteralPath $preflightPath))) {
     $preflightPath = $scopedPath
 } else {
     Assert-NoBlockers $plan
 }
 $preflight = Get-Content -LiteralPath $preflightPath -Raw | ConvertFrom-Json -AsHashtable
+if (-not $preflight.Contains('approved')) { $preflight.approved = @{} }
 if ($Wave -gt 1) { [void](Read-State (Get-StatePath $root "verified-wave-$($Wave - 1)")) }
 
 switch ($Action) {
-    Prepare { foreach ($entry in $entries) { Prepare-RolloutRepo $entry $root $preflight.baselines[$entry.name] $preflight.checkouts[$entry.name] } }
+    Prepare {
+        foreach ($entry in $entries) {
+            Prepare-RolloutRepo $entry $root $preflight.baselines[$entry.name] $preflight.checkouts[$entry.name] $preflight.approved[$entry.name]
+        }
+    }
     Push {
         foreach ($entry in $entries) { [void](Read-State (Get-StatePath $root "prepared-$($entry.name)")) }
         # Release-only repositories add a GitHub Release step. Push the ordinary library commits first.

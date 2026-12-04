@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $script:ReleaseLine = '2027.0.1'
 $script:ManifestPath = Join-Path $PSScriptRoot 'generated/waves.json'
@@ -41,11 +41,58 @@ function Assert-NoBlockers($Plan) {
     }
 }
 
-function Get-StatePath([string]$Root, [string]$Name) {
+function Get-StatePath([string]$Root, [string]$Name, [string]$ManifestHash) {
     $repo = Join-Path $Root 'novolis-governance'
     $gitDir = Invoke-Git $repo @('rev-parse', '--absolute-git-dir')
-    $manifestHash = Get-ManifestHash
+    if (-not $ManifestHash) { $ManifestHash = Get-ManifestHash }
     Join-Path $gitDir "novolis-rollout/$manifestHash/$Name.json"
+}
+
+function Get-RolloutPrefix($Plan, [int]$ThroughWave) {
+    if ($ThroughWave -lt 1 -or $ThroughWave -gt $Plan.waves.Count) {
+        throw "Wave $ThroughWave does not exist in this manifest."
+    }
+    $names = @($Plan.waves[0..($ThroughWave - 1)] | ForEach-Object { $_ })
+    [ordered]@{
+        line = $Plan.line
+        waves = @($Plan.waves[0..($ThroughWave - 1)])
+        repositories = @($Plan.repositories | Where-Object { $_.name -in $names })
+        edges = @($Plan.edges | Where-Object { $_.from -in $names })
+    } | ConvertTo-Json -Depth 20 -Compress
+}
+
+function Import-VerifiedPrefix($Plan, [int]$ThroughWave, [string]$Root, [string]$PreviousCommit) {
+    $repo = Join-Path $Root 'novolis-governance'
+    $revision = Invoke-Git $repo @('rev-parse', '--verify', '--end-of-options', "$PreviousCommit^{commit}")
+    $blob = "${revision}:scripts/release-2027.0.1/generated/waves.json"
+    $oldText = ((Invoke-Git $repo @('show', $blob)) -join "`n") + "`n"
+    $oldHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($oldText)))
+    $old = ConvertFrom-Json -InputObject $oldText
+    if ((Get-RolloutPrefix $old $ThroughWave) -cne (Get-RolloutPrefix $Plan $ThroughWave)) {
+        throw "Previously verified waves 01–$ThroughWave changed; they cannot be imported."
+    }
+    $receipts = @{}
+    for ($i = 1; $i -le $ThroughWave; $i++) {
+        $key = "verified-wave-$i"
+        $verified = Read-State (Get-StatePath $Root $key $oldHash)
+        $receipts[$key] = $verified
+        foreach ($name in $Plan.waves[$i - 1]) {
+            $key = "pushed-$name"
+            $pushed = Read-State (Get-StatePath $Root $key $oldHash)
+            if ($pushed.commit -ne $verified.$name) { throw "Push and verification receipts disagree for $name." }
+            $receipts[$key] = $pushed
+        }
+    }
+    foreach ($key in $receipts.Keys) {
+        $path = Get-StatePath $Root $key
+        if ((Test-Path -LiteralPath $path) -and
+            (ConvertTo-Json (Read-State $path) -Depth 20 -Compress) -cne
+                (ConvertTo-Json $receipts[$key] -Depth 20 -Compress)) {
+            throw "Existing receipt $key conflicts with the earlier manifest."
+        }
+    }
+    foreach ($key in $receipts.Keys) { Write-State (Get-StatePath $Root $key) $receipts[$key] }
+    Write-Host "Retained verification for unchanged waves 01–$ThroughWave."
 }
 
 function Write-State([string]$Path, $Value) {
@@ -100,7 +147,7 @@ function Get-PrepareContent($Entry, [string]$Repo) {
     $updates
 }
 
-function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [string]$Checkout) {
+function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [string]$Checkout, $ApprovedChanges) {
     $name = $Entry.name
     $repo = if ($Checkout) { $Checkout } else { Join-Path $Root $name }
     Assert-RolloutRepo $repo $name
@@ -114,7 +161,13 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
         }
         return
     }
-    if (@(Get-ChangedFiles $repo).Count -ne 0) { throw "$name has local changes; leave them intact and use a clean checkout." }
+    $existingFiles = @(Get-ChangedFiles $repo)
+    if ($ApprovedChanges -and $ApprovedChanges.Count -ne $existingFiles.Count) {
+        throw "$name no longer has the exact solution changes approved during preflight."
+    }
+    if (@($existingFiles | Where-Object { -not $ApprovedChanges -or -not $ApprovedChanges.Contains($_) }).Count -ne 0) {
+        throw "$name has unapproved local changes; leave them intact and use a clean checkout."
+    }
     $head = Invoke-Git $repo @('rev-parse', 'HEAD')
     if ($ExpectedBase -and $head -ne $ExpectedBase) {
         throw "$name changed since preflight; re-evaluate the release graph before proceeding."
@@ -123,6 +176,13 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
         throw "$name has local commits or is behind origin/main."
     }
     $updates = Get-PrepareContent $Entry $repo
+    foreach ($file in $existingFiles) {
+        $path = Join-Path $repo $file
+        if ($updates.Contains($file) -or (Get-FileHash -LiteralPath $path).Hash -ne $ApprovedChanges[$file]) {
+            throw "$name/$file has changed since preflight or overlaps a generated version change."
+        }
+        $updates[$file] = [IO.File]::ReadAllText($path)
+    }
     $temp = [IO.Directory]::CreateTempSubdirectory('novolis-version-').FullName
     try {
         [void][IO.Directory]::CreateDirectory((Join-Path $temp 'build'))
@@ -133,7 +193,7 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
         $updates['build/version.props'] = [IO.File]::ReadAllText((Join-Path $temp 'build/version.props'))
         $files = @($updates.Keys | Where-Object {
             $path = Join-Path $repo $_
-            -not (Test-Path -LiteralPath $path) -or [IO.File]::ReadAllText($path) -cne $updates[$_]
+            $_ -in $existingFiles -or -not (Test-Path -LiteralPath $path) -or [IO.File]::ReadAllText($path) -cne $updates[$_]
         })
         if ($files.Count -eq 0) { throw "$name is already on this line without a rollout receipt; inspect before publishing." }
         # Journal the expected content before editing so an interrupted prepare can be recovered.

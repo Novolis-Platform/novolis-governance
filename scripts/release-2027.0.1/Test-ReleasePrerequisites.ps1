@@ -1,6 +1,13 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 [CmdletBinding()]
-param([string]$WorkspaceRoot, [switch]$Execute, [switch]$IndependentWaveOne)
+param(
+    [string]$WorkspaceRoot,
+    [switch]$Execute,
+    [switch]$IndependentWaveOne,
+    [ValidateRange(1, 100)][int]$ThroughWave,
+    [string]$PreviousManifestCommit,
+    [hashtable]$IncludeChange = @{}
+)
 . (Join-Path $PSScriptRoot 'Rollout.Common.ps1')
 
 $root = Resolve-Workspace $WorkspaceRoot
@@ -23,8 +30,15 @@ if ((Get-FileHash (Join-Path $root $targets[0])).Hash -ne (Get-FileHash (Join-Pa
     throw 'The governance and published LibraryReference target copies differ.'
 }
 Write-Host 'Shared workflow and package-reference checks passed.'
-if (-not $IndependentWaveOne) { Assert-NoBlockers $plan }
-if (-not $Execute -and -not $IndependentWaveOne) {
+if ($IndependentWaveOne) {
+    if ($ThroughWave -and $ThroughWave -ne 1) { throw 'IndependentWaveOne and ThroughWave disagree.' }
+    $ThroughWave = 1
+}
+if (-not $ThroughWave) {
+    if ($PreviousManifestCommit -or $IncludeChange.Count) { throw 'Use -ThroughWave for a scoped preflight.' }
+    Assert-NoBlockers $plan
+}
+if (-not $Execute -and -not $ThroughWave) {
     Write-Host 'Dry run. -Execute checks the live checkout state and records a local receipt.'
     return
 }
@@ -36,37 +50,55 @@ if (@(Get-ChangedFiles $shared).Count -ne 0 -or $sharedHead -ne (Invoke-Git $sha
 }
 $entries = @($plan.repositories | Where-Object { $_.kind -ne 'excluded' })
 $receiptName = 'preflight'
-if ($IndependentWaveOne) {
-    if ($plan.waves.Count -eq 0) { throw 'No Wave 01 is present.' }
-    $receiptName = 'preflight-wave-one'
-    $wave = @($plan.waves[0])
+if ($ThroughWave) {
+    $expectedPrefix = Get-RolloutPrefix $plan $ThroughWave
+    $receiptName = "preflight-wave-$ThroughWave"
+    $wave = @($plan.waves[$ThroughWave - 1])
+    $prefix = @($plan.waves[0..($ThroughWave - 1)] | ForEach-Object { $_ })
     $entries = @($entries | Where-Object { $_.name -in $wave })
-    $temp = [IO.Directory]::CreateTempSubdirectory('novolis-wave-one-').FullName
+    $temp = [IO.Directory]::CreateTempSubdirectory('novolis-wave-prefix-').FullName
     try {
-        & dotnet run --file (Join-Path $PSScriptRoot 'Get-PlatformPublishWaves.cs') -- $root $PSScriptRoot $temp --only @wave
-        if ($LASTEXITCODE -ne 0) { throw 'Wave 01 is not independently publishable.' }
+        & dotnet run --file (Join-Path $PSScriptRoot 'Get-PlatformPublishWaves.cs') -- $root $PSScriptRoot $temp --only @prefix
+        if ($LASTEXITCODE -ne 0) { throw "The prefix through Wave $ThroughWave is not independently publishable." }
         $evaluated = Get-Content -LiteralPath (Join-Path $temp 'waves.json') -Raw | ConvertFrom-Json
-        $publishers = @($evaluated.repositories | Where-Object { $_.kind -in 'merge', 'release' })
-        if ($evaluated.waves.Count -ne 1 -or $evaluated.edges.Count -ne 0 -or
-            (Compare-Object $wave @($evaluated.waves[0])) -or
-            (ConvertTo-Json -InputObject $entries -Depth 20 -Compress) -cne
-                (ConvertTo-Json -InputObject $publishers -Depth 20 -Compress)) {
-            throw 'Wave 01 differs from the checked-in manifest.'
+        if ($evaluated.waves.Count -ne $ThroughWave -or (Get-RolloutPrefix $evaluated $ThroughWave) -cne $expectedPrefix) {
+            throw "The prefix through Wave $ThroughWave differs from the checked-in manifest."
         }
     } finally { Remove-Item -LiteralPath $temp -Recurse -Force }
-    Write-Host 'Wave 01 matches the manifest and has no cross-repository Novolis package edges.'
+    Write-Host "Waves 01–$ThroughWave match the manifest and have no Novolis package dependencies outside the prefix."
     if (-not $Execute) { return }
+    if ($ThroughWave -gt 1) {
+        if ($PreviousManifestCommit) { Import-VerifiedPrefix $plan ($ThroughWave - 1) $root $PreviousManifestCommit }
+        [void](Read-State (Get-StatePath $root "verified-wave-$($ThroughWave - 1)"))
+    }
 } else {
     & (Join-Path $PSScriptRoot 'New-PublishWaves.ps1') -WorkspaceRoot $root -Check
 }
 $baselines = @{}
 $checkouts = @{}
+$approved = @{}
+foreach ($name in $IncludeChange.Keys) {
+    if ($name -notin $entries.name) { throw "$name is not in this preflight's target wave." }
+}
 foreach ($entry in $entries) {
     $repo = Join-Path $root $entry.name
     Assert-RolloutRepo $repo $entry.name
     $changes = @(Get-ChangedFiles $repo)
+    if ($IncludeChange.ContainsKey($entry.name)) {
+        $paths = @($IncludeChange[$entry.name] | Sort-Object -Unique)
+        if (-not $paths.Count -or (Compare-Object $changes $paths)) {
+            throw "$($entry.name) has changes other than the explicitly included paths."
+        }
+        $approved[$entry.name] = @{}
+        foreach ($path in $paths) {
+            if ($path -notmatch '^[A-Za-z0-9._-]+\.slnx$') { throw "Only tracked root solution fixes can accompany a wave: $path" }
+            [void](Invoke-Git $repo @('ls-files', '--error-unmatch', '--', $path))
+            $approved[$entry.name][$path] = (Get-FileHash -LiteralPath (Join-Path $repo $path)).Hash
+        }
+    }
     if ($changes.Count -gt 0 -and
-        (-not $IndependentWaveOne -or @($changes | Where-Object { $_ -notmatch '(^|/)packages\.lock\.json$' }).Count -gt 0)) {
+        -not $approved.ContainsKey($entry.name) -and
+        (-not $ThroughWave -or @($changes | Where-Object { $_ -notmatch '(^|/)packages\.lock\.json$' }).Count -gt 0)) {
         throw "Local changes in $($entry.name) could affect the evaluated graph. Use a clean checkout."
     }
     $current = Invoke-Git $repo @('rev-parse', 'HEAD')
@@ -74,9 +106,9 @@ foreach ($entry in $entries) {
         throw "$($entry.name) is not aligned with origin/main."
     }
     $baselines[$entry.name] = $current
-    if ($changes.Count -gt 0) {
+    if ($changes.Count -gt 0 -and -not $approved.ContainsKey($entry.name)) {
         # Lock files do not affect the evaluation-only graph. Use clean committed files for the push.
-        $isolatedRoot = Join-Path $root '.tmp/rollout-2027.0.1-wave01'
+        $isolatedRoot = Join-Path $root ('.tmp/rollout-2027.0.1-wave{0:00}' -f $ThroughWave)
         [void][IO.Directory]::CreateDirectory($isolatedRoot)
         $clone = Join-Path $isolatedRoot $entry.name
         if (-not (Test-Path -LiteralPath $clone)) {
@@ -92,5 +124,7 @@ foreach ($entry in $entries) {
         Write-Host "Using clean isolated checkout for $($entry.name); local lock files are unchanged."
     }
 }
-Write-State (Get-StatePath $root $receiptName) @{ sharedWorkflow = $sharedHead; baselines = $baselines; checkouts = $checkouts }
+Write-State (Get-StatePath $root $receiptName) @{
+    sharedWorkflow = $sharedHead; baselines = $baselines; checkouts = $checkouts; approved = $approved
+}
 Write-Host 'Preflight passed.'

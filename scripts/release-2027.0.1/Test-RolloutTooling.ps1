@@ -32,16 +32,6 @@ foreach ($entry in $plan.repositories | Where-Object kind -eq 'release') {
     }
 }
 
-if ($plan.blockers.Count -gt 0 -and $plan.waves.Count -gt 1) {
-    $blocked = $false
-    try { & (Join-Path $PSScriptRoot 'generated/Push-Wave-02.ps1') -WorkspaceRoot $root -Execute }
-    catch {
-        if ($_.Exception.Message -notlike 'Rollout is blocked:*') { throw }
-        $blocked = $true
-    }
-    if (-not $blocked) { throw 'Push did not enforce graph blockers.' }
-}
-
 $temp = [IO.Directory]::CreateTempSubdirectory('novolis-rollout-tests-').FullName
 $priorEnvironment = @{}
 $envVars = @('EVENT_NAME', 'SKIP_PUBLISH', 'PUBLISH_FILES', 'CHANGED_FILES', 'FILTER_CI', 'VERSION_FILE', 'GITHUB_OUTPUT')
@@ -118,6 +108,15 @@ try {
     foreach ($directory in @($repository, $remote, $fakeGov)) { [void][IO.Directory]::CreateDirectory($directory) }
     Invoke-Git $remote @('init', '--bare', '-b', 'main')
     Invoke-Git $fakeGov @('init', '-b', 'main')
+    if ($plan.blockers.Count -gt 0 -and $plan.waves.Count -gt 1) {
+        $blocked = $false
+        try { & (Join-Path $PSScriptRoot 'generated/Push-Wave-02.ps1') -WorkspaceRoot $temp -Execute }
+        catch {
+            if ($_.Exception.Message -notlike 'Rollout is blocked:*') { throw }
+            $blocked = $true
+        }
+        if (-not $blocked) { throw 'Push did not enforce graph blockers without scoped preflight.' }
+    }
     Invoke-Git $repository @('init', '-b', 'main')
     Invoke-Git $repository @('config', 'user.name', 'Rollout fixture')
     Invoke-Git $repository @('config', 'user.email', 'rollout-fixture@example.invalid')
@@ -129,6 +128,8 @@ try {
     [IO.File]::WriteAllText((Join-Path $repository 'build/version.json'), '{"year":2027,"major":0,"minor":0,"publicPackage":true}')
     $fixtureMerge = Join-Path $repository '.github/workflows/merge.yml'
     [IO.File]::WriteAllText($fixtureMerge, "    paths-ignore:`n      - 'build/version.json'`n      - 'build/version.props'`n")
+    $solution = Join-Path $repository 'Fixture.slnx'
+    [IO.File]::WriteAllText($solution, '<Solution />')
     Invoke-Git $repository @('add', '.')
     Invoke-Git $repository @('commit', '-m', 'Fixture baseline')
     Invoke-Git $repository @('push', '-u', 'origin', 'main')
@@ -139,7 +140,9 @@ try {
                 (Invoke-Git $Repo @('remote', 'get-url', 'origin')) -ne $remote) { throw 'Invalid fixture remote.' }
         }
         $entry = @{ name = 'fixture'; kind = 'merge' }
-        Prepare-RolloutRepo $entry $temp
+        [IO.File]::WriteAllText($solution, '<Solution><Project Path="Fixture.csproj" /></Solution>')
+        $approved = @{ 'Fixture.slnx' = (Get-FileHash -LiteralPath $solution).Hash }
+        Prepare-RolloutRepo $entry $temp '' '' $approved
         if ((Get-Content -LiteralPath $fixtureMerge -Raw).Contains('build/version.json') -or
             -not (Get-Content -LiteralPath $fixtureMerge -Raw).Contains('build/version.props')) { throw 'Version intent is still ignored.' }
         Remove-Item -LiteralPath (Join-Path $repository 'build/version.props')
@@ -155,6 +158,9 @@ try {
         Push-RolloutRepo $entry $temp
         Push-RolloutRepo $entry $temp
         if ((Invoke-Git $repository @('rev-list', '--count', 'HEAD')) -ne '2') { throw 'Retry made an extra commit.' }
+        if ((Invoke-Git $repository @('show', 'HEAD:Fixture.slnx')) -notlike '*Fixture.csproj*') {
+            throw 'The approved solution change was not included in the release commit.'
+        }
     }
     Write-Host 'PowerShell syntax, dry runs, blocked execution, Merge gate cases, isolated NuGet configuration, probe solution parsing, and local prepare/push retries passed.'
 } finally {
