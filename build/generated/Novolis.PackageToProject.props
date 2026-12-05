@@ -38,7 +38,7 @@
       <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.AssetStudio\Novolis.AssetStudio.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.AssetStudio.Authoring">
-      <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.AssetStudio.Authoring\Novolis.AssetStudio.Authoring.csproj</ProjectPath>
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-visual\src\Novolis.AssetStudio.Authoring\Novolis.AssetStudio.Authoring.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.AssetStudio.Export">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.AssetStudio.Export\Novolis.AssetStudio.Export.csproj</ProjectPath>
@@ -153,6 +153,9 @@
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Audio.Voice.EdgeTts">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-audio\src\Novolis.Audio.Voice.EdgeTts\Novolis.Audio.Voice.EdgeTts.csproj</ProjectPath>
+    </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Audio.Voice.EdgeTts.Manuscript">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-audio\src\Novolis.Audio.Voice.EdgeTts.Manuscript\Novolis.Audio.Voice.EdgeTts.Manuscript.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Audio.Voice.Kokoro">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-audio\src\Novolis.Audio.Voice.Kokoro\Novolis.Audio.Voice.Kokoro.csproj</ProjectPath>
@@ -617,7 +620,7 @@
       <ProjectPath>$(NovolisLibraryRoot)\novolis-language\src\Novolis.Language.Text\Novolis.Language.Text.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Logging.Agent">
-      <ProjectPath>$(NovolisLibraryRoot)\novolis-logging\src\Novolis.Logging.Agent\Novolis.Logging.Agent.csproj</ProjectPath>
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-agent\src\Novolis.Logging.Agent\Novolis.Logging.Agent.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Logging.Contracts">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-logging\src\Novolis.Logging.Contracts\Novolis.Logging.Contracts.csproj</ProjectPath>

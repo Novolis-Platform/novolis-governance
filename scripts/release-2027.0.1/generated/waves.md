@@ -12,10 +12,9 @@
 - Wave 10: novolis-security
 - Wave 11: novolis-messaging
 - Wave 12: novolis-chat, novolis-transports, novolis-workflow-engine
-- Wave 13: novolis-agent, novolis-audio, novolis-maui
-- Wave 14: novolis-logging, novolis-manuscript
-- Wave 15: novolis-tools
-- Wave 16: novolis-avalonia
+- Wave 13: novolis-logging, novolis-manuscript, novolis-maui
+- Wave 14: novolis-agent, novolis-audio
+- Wave 15: novolis-avalonia, novolis-tools
 
 ## Non-publishers
 

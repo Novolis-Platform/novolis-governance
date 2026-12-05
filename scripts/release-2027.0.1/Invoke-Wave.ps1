@@ -59,7 +59,11 @@ switch ($Action) {
         }
     }
     Push {
-        foreach ($entry in $entries) { [void](Read-State (Get-StatePath $root "prepared-$($entry.name)")) }
+        foreach ($entry in $entries) {
+            $pushed = Get-StatePath $root "pushed-$($entry.name)"
+            if (Test-Path -LiteralPath $pushed) { continue }
+            [void](Read-State (Get-StatePath $root "prepared-$($entry.name)"))
+        }
         # Release-only repositories add a GitHub Release step. Push the ordinary library commits first.
         foreach ($entry in $entries | Sort-Object kind, name) { Push-RolloutRepo $entry $root $preflight.checkouts[$entry.name] }
         Write-Host 'Wait for CI separately. Run the Verify script once after CI completes.'

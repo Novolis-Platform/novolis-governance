@@ -180,6 +180,14 @@ function Prepare-RolloutRepo($Entry, [string]$Root, [string]$ExpectedBase, [stri
     $name = $Entry.name
     $repo = if ($Checkout) { $Checkout } else { Join-Path $Root $name }
     Assert-RolloutRepo $repo $name
+    $pushed = Get-StatePath $Root "pushed-$name"
+    if (Test-Path -LiteralPath $pushed) {
+        $pushedHead = (Read-State $pushed).commit
+        if ((Invoke-Git $repo @('rev-parse', 'HEAD')) -eq $pushedHead -and @(Get-ChangedFiles $repo).Count -eq 0) {
+            Write-Host "$name is already published at $pushedHead."
+            return
+        }
+    }
     $receipt = Get-StatePath $Root "prepared-$name"
     if (Test-Path -LiteralPath $receipt) {
         $record = Read-State $receipt
@@ -265,6 +273,14 @@ function Push-RolloutRepo($Entry, [string]$Root, [string]$Checkout) {
     $name = $Entry.name
     $repo = if ($Checkout) { $Checkout } else { Join-Path $Root $name }
     Assert-RolloutRepo $repo $name
+    $pushedPath = Get-StatePath $Root "pushed-$name"
+    if (Test-Path -LiteralPath $pushedPath) {
+        $pushedHead = (Read-State $pushedPath).commit
+        if ((Invoke-Git $repo @('rev-parse', 'HEAD')) -eq $pushedHead -and @(Get-ChangedFiles $repo).Count -eq 0) {
+            Write-Host "$name is already pushed at $pushedHead."
+            return
+        }
+    }
     $prepared = Read-State (Get-StatePath $Root "prepared-$name")
     $files = @($prepared.files.PSObject.Properties.Name | Sort-Object)
     $head = Invoke-Git $repo @('rev-parse', 'HEAD')

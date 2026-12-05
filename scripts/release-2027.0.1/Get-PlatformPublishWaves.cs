@@ -156,8 +156,15 @@ try
     edges = edges.Distinct().OrderBy(e => e.From, StringComparer.Ordinal).ThenBy(e => e.To, StringComparer.Ordinal)
         .ThenBy(e => e.Project, StringComparer.Ordinal).ThenBy(e => e.Framework, StringComparer.Ordinal)
         .ThenBy(e => e.Package, StringComparer.Ordinal).ToList();
+    foreach (var edge in edges)
+    {
+        var blocked = TerminalOrTestingEdge(edge.From, edge.To);
+        if (blocked is not null)
+            errors.Add($"{edge.Project} → {edge.Package}: {blocked}");
+    }
+    // Test projects stay in the manifest as ci-only evidence. They do not stretch the publish spine.
     var dependencies = scopes.Keys.ToDictionary(r => r,
-        r => edges.Where(e => e.From == r).Select(e => e.To).ToHashSet(comparer), comparer);
+        r => edges.Where(e => e.From == r && e.Scope == "pack-project").Select(e => e.To).ToHashSet(comparer), comparer);
     var verifiedPrefix = JsonSerializer.Deserialize<string[][]>(File.ReadAllText(Path.Combine(scripts, "verified-prefix.json")))
         ?? throw new InvalidOperationException("The verified wave prefix is missing.");
     var frozen = selected.Count == 0 ? verifiedPrefix : verifiedPrefix.Where(w => w.Any(selected.Contains)).ToArray();
@@ -224,6 +231,15 @@ static string ReadOptional(string path) => File.Exists(path) ? File.ReadAllText(
 static string Owner(string project) => project.Split('/')[0];
 static string WithinRepo(string project) => project[(project.IndexOf('/') + 1)..];
 static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
+
+static string? TerminalOrTestingEdge(string from, string to) => to switch
+{
+    "novolis-apps" or "novolis-lab" or "novolis-tools" or "novolis-utilities" =>
+        $"{from} must not depend on terminal {to}.",
+    "novolis-testing" when !StringComparer.OrdinalIgnoreCase.Equals(from, "novolis-testing") =>
+        $"{from} must not depend on novolis-testing.",
+    _ => null
+};
 
 static (string? Owner, string? Error) ResolveDependency(string project, string framework, string id, Dictionary<string, PublishedPackage> packages)
 {
@@ -380,6 +396,11 @@ static void SelfTest()
         || ResolveDependency("b/tests/Test.csproj", "net11.0", "Novolis.Two", packages) != ("a", null)
         || ResolveDependency("b/tests/Test.csproj", "net11.0", "Novolis.Unpublished", packages).Error is null)
         throw new InvalidOperationException("Repository collapse or unmatched package regression.");
+    if (TerminalOrTestingEdge("novolis-avalonia", "novolis-tools") is null
+        || TerminalOrTestingEdge("novolis-io", "novolis-testing") is null
+        || TerminalOrTestingEdge("novolis-testing", "novolis-math") is not null
+        || TerminalOrTestingEdge("novolis-audio", "novolis-manuscript") is not null)
+        throw new InvalidOperationException("Terminal or testing edge regression.");
     Console.WriteLine("Graph self-tests passed.");
 }
 

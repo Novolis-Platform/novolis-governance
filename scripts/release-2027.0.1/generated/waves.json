@@ -37,6 +37,14 @@
           "frameworks": [
             "net11.0"
           ]
+        },
+        {
+          "id": "Novolis.Logging.Agent",
+          "project": "novolis-agent/src/Novolis.Logging.Agent/Novolis.Logging.Agent.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
         }
       ]
     },
@@ -416,6 +424,14 @@
         {
           "id": "Novolis.Audio.Voice.EdgeTts",
           "project": "novolis-audio/src/Novolis.Audio.Voice.EdgeTts/Novolis.Audio.Voice.EdgeTts.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
+        {
+          "id": "Novolis.Audio.Voice.EdgeTts.Manuscript",
+          "project": "novolis-audio/src/Novolis.Audio.Voice.EdgeTts.Manuscript/Novolis.Audio.Voice.EdgeTts.Manuscript.csproj",
           "tool": false,
           "frameworks": [
             "net11.0"
@@ -1796,14 +1812,6 @@
       "reason": "",
       "solution": "Novolis.Logging.slnx",
       "packages": [
-        {
-          "id": "Novolis.Logging.Agent",
-          "project": "novolis-logging/src/Novolis.Logging.Agent/Novolis.Logging.Agent.csproj",
-          "tool": false,
-          "frameworks": [
-            "net11.0"
-          ]
-        },
         {
           "id": "Novolis.Logging.Contracts",
           "project": "novolis-logging/src/Novolis.Logging.Contracts/Novolis.Logging.Contracts.csproj",
@@ -3722,14 +3730,6 @@
           ]
         },
         {
-          "id": "Novolis.AssetStudio.Authoring",
-          "project": "novolis-tools/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
-          "tool": false,
-          "frameworks": [
-            "net11.0"
-          ]
-        },
-        {
           "id": "Novolis.AssetStudio.Export",
           "project": "novolis-tools/src/Novolis.AssetStudio.Export/Novolis.AssetStudio.Export.csproj",
           "tool": false,
@@ -4232,6 +4232,14 @@
       "reason": "",
       "solution": "Novolis.Visual.slnx",
       "packages": [
+        {
+          "id": "Novolis.AssetStudio.Authoring",
+          "project": "novolis-visual/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
         {
           "id": "Novolis.Visual.Adapters.Rendering",
           "project": "novolis-visual/src/Novolis.Visual.Adapters.Rendering/Novolis.Visual.Adapters.Rendering.csproj",
@@ -4828,22 +4836,28 @@
       "novolis-workflow-engine"
     ],
     [
-      "novolis-agent",
-      "novolis-audio",
+      "novolis-logging",
+      "novolis-manuscript",
       "novolis-maui"
     ],
     [
-      "novolis-logging",
-      "novolis-manuscript"
+      "novolis-agent",
+      "novolis-audio"
     ],
     [
+      "novolis-avalonia",
       "novolis-tools"
-    ],
-    [
-      "novolis-avalonia"
     ]
   ],
   "edges": [
+    {
+      "from": "novolis-agent",
+      "to": "novolis-logging",
+      "project": "novolis-agent/src/Novolis.Logging.Agent/Novolis.Logging.Agent.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.Logging.Transports",
+      "scope": "pack-project"
+    },
     {
       "from": "novolis-agent",
       "to": "novolis-transports",
@@ -4923,6 +4937,14 @@
       "framework": "net11.0",
       "package": "Novolis.CodeGen.Bindings",
       "scope": "ci-only-project"
+    },
+    {
+      "from": "novolis-audio",
+      "to": "novolis-manuscript",
+      "project": "novolis-audio/src/Novolis.Audio.Voice.EdgeTts.Manuscript/Novolis.Audio.Voice.EdgeTts.Manuscript.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.Manuscript.Export.Audio",
+      "scope": "pack-project"
     },
     {
       "from": "novolis-audio",
@@ -5902,14 +5924,6 @@
     },
     {
       "from": "novolis-avalonia",
-      "to": "novolis-tools",
-      "project": "novolis-avalonia/src/Novolis.Avalonia.AssetStudio/Novolis.Avalonia.AssetStudio.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.AssetStudio.Authoring",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-avalonia",
       "to": "novolis-transports",
       "project": "novolis-avalonia/src/Novolis.Avalonia.Agent.Protocol/Novolis.Avalonia.Agent.Protocol.csproj",
       "framework": "net11.0",
@@ -5954,6 +5968,14 @@
       "project": "novolis-avalonia/src/Novolis.Avalonia.Video/Novolis.Avalonia.Video.csproj",
       "framework": "net11.0",
       "package": "Novolis.Video.Rtc.Abstractions",
+      "scope": "pack-project"
+    },
+    {
+      "from": "novolis-avalonia",
+      "to": "novolis-visual",
+      "project": "novolis-avalonia/src/Novolis.Avalonia.AssetStudio/Novolis.Avalonia.AssetStudio.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.AssetStudio.Authoring",
       "scope": "pack-project"
     },
     {
@@ -6325,38 +6347,6 @@
       "scope": "pack-project"
     },
     {
-      "from": "novolis-io",
-      "to": "novolis-testing",
-      "project": "novolis-io/tests/Novolis.IO.Budget/Novolis.IO.Budget.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Testing.Budgets",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-logging",
-      "to": "novolis-agent",
-      "project": "novolis-logging/src/Novolis.Logging.Agent/Novolis.Logging.Agent.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Agent.Core",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-logging",
-      "to": "novolis-agent",
-      "project": "novolis-logging/src/Novolis.Logging.Agent/Novolis.Logging.Agent.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Agent.Surface",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-logging",
-      "to": "novolis-agent",
-      "project": "novolis-logging/tests/Novolis.Logging.Unit/Novolis.Logging.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Agent.Core",
-      "scope": "ci-only-project"
-    },
-    {
       "from": "novolis-logging",
       "to": "novolis-storage",
       "project": "novolis-logging/src/Novolis.Logging.Ndjson/Novolis.Logging.Ndjson.csproj",
@@ -6386,14 +6376,6 @@
       "project": "novolis-machinelearning/src/Novolis.MachineLearning.Dump/Novolis.MachineLearning.Dump.csproj",
       "framework": "net11.0",
       "package": "Novolis.CodeGen.Reflection.Dump",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-manuscript",
-      "to": "novolis-audio",
-      "project": "novolis-manuscript/src/Novolis.Manuscript.Export.Audio/Novolis.Manuscript.Export.Audio.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Audio.Voice.EdgeTts",
       "scope": "pack-project"
     },
     {
@@ -6723,22 +6705,6 @@
       "framework": "net11.0",
       "package": "Novolis.Security.SecureText",
       "scope": "pack-project"
-    },
-    {
-      "from": "novolis-messaging",
-      "to": "novolis-testing",
-      "project": "novolis-messaging/tests/Novolis.Messaging.Unit/Novolis.Messaging.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Testing.TUnit",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-messaging",
-      "to": "novolis-testing",
-      "project": "novolis-messaging/tests/Novolis.Messaging.Unit/Novolis.Messaging.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Testing.TestBases",
-      "scope": "ci-only-project"
     },
     {
       "from": "novolis-modeling",
@@ -7605,6 +7571,14 @@
       "scope": "ci-only-project"
     },
     {
+      "from": "novolis-testing",
+      "to": "novolis-io",
+      "project": "novolis-testing/tests/Novolis.IO.Budget/Novolis.IO.Budget.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.IO.Ndjson",
+      "scope": "ci-only-project"
+    },
+    {
       "from": "novolis-time",
       "to": "novolis-codegen",
       "project": "novolis-time/tools/GeneratePublicHolidays/GeneratePublicHolidays.csproj",
@@ -7650,6 +7624,14 @@
       "project": "novolis-tools/src/Novolis.Manuscript.Cli/Novolis.Manuscript.Cli.csproj",
       "framework": "net11.0",
       "package": "Novolis.Audio.Voice.AzureSpeech",
+      "scope": "pack-project"
+    },
+    {
+      "from": "novolis-tools",
+      "to": "novolis-audio",
+      "project": "novolis-tools/src/Novolis.Manuscript.Cli/Novolis.Manuscript.Cli.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.Audio.Voice.EdgeTts.Manuscript",
       "scope": "pack-project"
     },
     {
@@ -7863,41 +7845,9 @@
     {
       "from": "novolis-tools",
       "to": "novolis-visual",
-      "project": "novolis-tools/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
+      "project": "novolis-tools/src/Novolis.AssetStudio.Export/Novolis.AssetStudio.Export.csproj",
       "framework": "net11.0",
-      "package": "Novolis.Visual.Assets",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-tools",
-      "to": "novolis-visual",
-      "project": "novolis-tools/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Visual.Compile",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-tools",
-      "to": "novolis-visual",
-      "project": "novolis-tools/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Visual.Definitions",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-tools",
-      "to": "novolis-visual",
-      "project": "novolis-tools/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Visual.Evaluation",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-tools",
-      "to": "novolis-visual",
-      "project": "novolis-tools/src/Novolis.AssetStudio.Authoring/Novolis.AssetStudio.Authoring.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Visual.Materials",
+      "package": "Novolis.AssetStudio.Authoring",
       "scope": "pack-project"
     },
     {
@@ -7945,7 +7895,23 @@
       "to": "novolis-visual",
       "project": "novolis-tools/src/Novolis.AssetStudio.Import/Novolis.AssetStudio.Import.csproj",
       "framework": "net11.0",
+      "package": "Novolis.AssetStudio.Authoring",
+      "scope": "pack-project"
+    },
+    {
+      "from": "novolis-tools",
+      "to": "novolis-visual",
+      "project": "novolis-tools/src/Novolis.AssetStudio.Import/Novolis.AssetStudio.Import.csproj",
+      "framework": "net11.0",
       "package": "Novolis.Visual.Definitions",
+      "scope": "pack-project"
+    },
+    {
+      "from": "novolis-tools",
+      "to": "novolis-visual",
+      "project": "novolis-tools/src/Novolis.AssetStudio/Novolis.AssetStudio.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.AssetStudio.Authoring",
       "scope": "pack-project"
     },
     {
@@ -8019,6 +7985,14 @@
       "framework": "net11.0",
       "package": "Novolis.Visual.Definitions",
       "scope": "pack-project"
+    },
+    {
+      "from": "novolis-tools",
+      "to": "novolis-visual",
+      "project": "novolis-tools/tests/Novolis.AssetStudio.Unit/Novolis.AssetStudio.Unit.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.AssetStudio.Authoring",
+      "scope": "ci-only-project"
     },
     {
       "from": "novolis-tools",
