@@ -3153,6 +3153,14 @@
           "frameworks": [
             "net11.0"
           ]
+        },
+        {
+          "id": "Novolis.Security.WordLists",
+          "project": "novolis-security/src/Novolis.Security.WordLists/Novolis.Security.WordLists.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
         }
       ]
     },
