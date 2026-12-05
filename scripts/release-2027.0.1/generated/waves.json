@@ -796,6 +796,14 @@
           "frameworks": [
             "net11.0"
           ]
+        },
+        {
+          "id": "Novolis.Avalonia.Work",
+          "project": "novolis-avalonia/src/Novolis.Avalonia.Work/Novolis.Avalonia.Work.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
         }
       ]
     },
@@ -2716,13 +2724,6 @@
           ]
         }
       ]
-    },
-    {
-      "name": "novolis-reach",
-      "kind": "excluded",
-      "reason": "Retired library publisher; the product now ships from novolis-apps.",
-      "solution": null,
-      "packages": []
     },
     {
       "name": "novolis-registry",
@@ -6034,6 +6035,14 @@
       "framework": "net11.0",
       "package": "Novolis.Visual.Definitions",
       "scope": "ci-only-project"
+    },
+    {
+      "from": "novolis-avalonia",
+      "to": "novolis-workspaces",
+      "project": "novolis-avalonia/src/Novolis.Avalonia.Work/Novolis.Avalonia.Work.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.Work.Abstractions",
+      "scope": "pack-project"
     },
     {
       "from": "novolis-blazor",

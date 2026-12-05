@@ -2,4 +2,4 @@
 # Generated from waves.json; regenerate with New-PublishWaves.ps1.
 [CmdletBinding()]
 param([string]$WorkspaceRoot, [switch]$Execute)
-& (Join-Path $PSScriptRoot '../Invoke-Wave.ps1') -Action Verify -Wave 5 -ManifestHash '7A24A3E112C2DCEF4F60B22AF36D6B76C696FE33D4C65FC6536B105A07798B86' -WorkspaceRoot $WorkspaceRoot -Execute:$Execute
+& (Join-Path $PSScriptRoot '../Invoke-Wave.ps1') -Action Verify -Wave 5 -ManifestHash '0F6148AED18B01E92A705F32AD1509CAB63BE156A38CAE4069307E0E601DEEBE' -WorkspaceRoot $WorkspaceRoot -Execute:$Execute
