@@ -4373,7 +4373,7 @@
     {
       "name": "novolis-wirefish",
       "kind": "excluded",
-      "reason": "Redirect repository; the package now ships from novolis-transports.",
+      "reason": "Redirect repository; the package now ships from novolis-messaging.",
       "solution": null,
       "packages": []
     },

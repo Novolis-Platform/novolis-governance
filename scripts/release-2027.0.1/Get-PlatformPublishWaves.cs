@@ -62,7 +62,7 @@ try
             "novolis-install" => "Deployment/install repository; no Novolis package publishing workflow.",
             "novolis-template-dotnet" => "Repository skeleton with no pack solution; does not publish.",
             "novolis-reach" => "Retired library publisher; the product now ships from novolis-apps.",
-            "novolis-wirefish" => "Redirect repository; the package now ships from novolis-transports.",
+            "novolis-wirefish" => "Redirect repository; the package now ships from novolis-messaging.",
             _ => ""
         };
         if (kind == "excluded" && reason == "")

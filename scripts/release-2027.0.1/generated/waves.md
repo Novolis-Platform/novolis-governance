@@ -26,7 +26,7 @@
 - `novolis-template-dotnet`: excluded — Repository skeleton with no pack solution; does not publish.
 - `novolis-templates/src/Novolis.Templates/content/Novolis.Templates.GitHubSolution/build/version.json`: excluded — Version of generated template content, not a platform checkout.
 - `novolis-utilities`: consumer
-- `novolis-wirefish`: excluded — Redirect repository; the package now ships from novolis-transports.
+- `novolis-wirefish`: excluded — Redirect repository; the package now ships from novolis-messaging.
 
 ## Blockers
 
