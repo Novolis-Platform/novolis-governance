@@ -1759,6 +1759,13 @@
       ]
     },
     {
+      "name": "novolis-lab",
+      "kind": "consumer",
+      "reason": "",
+      "solution": null,
+      "packages": []
+    },
+    {
       "name": "novolis-language",
       "kind": "merge",
       "reason": "",

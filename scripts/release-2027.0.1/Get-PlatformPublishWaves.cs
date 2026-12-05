@@ -51,7 +51,7 @@ try
         var kind = name switch
         {
             "novolis-tools" or "novolis-analyzers" => "release",
-            "novolis-apps" or "novolis-utilities" or "novolis-mobile-experience" or "novolis-governance" => "consumer",
+            "novolis-apps" or "novolis-utilities" or "novolis-lab" or "novolis-mobile-experience" or "novolis-governance" => "consumer",
             "novolis-reach" or "novolis-wirefish" => "excluded",
             _ when merge.Contains(sharedMerge, StringComparison.Ordinal) => "merge",
             _ => "excluded"

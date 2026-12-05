@@ -22,6 +22,7 @@
 - `novolis-apps`: consumer
 - `novolis-governance`: consumer
 - `novolis-install`: excluded — Deployment/install repository; no Novolis package publishing workflow.
+- `novolis-lab`: consumer
 - `novolis-mobile-experience`: consumer
 - `novolis-template-dotnet`: excluded — Repository skeleton with no pack solution; does not publish.
 - `novolis-templates/src/Novolis.Templates/content/Novolis.Templates.GitHubSolution/build/version.json`: excluded — Version of generated template content, not a platform checkout.
