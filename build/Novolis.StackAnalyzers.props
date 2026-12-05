@@ -20,6 +20,9 @@
       AND !$(MSBuildProjectName.EndsWith('.Tests'))
       AND !$(MSBuildProjectName.Contains('.Unit.'))">true</_NovolisIsStackAnalyzedLibrary>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(NovolisStackAnalyzers)' != 'false' AND '$(_NovolisIsStackAnalyzedLibrary)' == 'true' AND Exists('$(_NovolisStackAnalyzerProject)')">
+    <NovolisStackAnalyzerAttached>true</NovolisStackAnalyzerAttached>
+  </PropertyGroup>
   <ItemGroup Condition="'$(NovolisStackAnalyzers)' != 'false' AND '$(_NovolisIsStackAnalyzedLibrary)' == 'true' AND Exists('$(_NovolisStackAnalyzerProject)')">
     <ProjectReference
       Include="$(_NovolisStackAnalyzerProject)"

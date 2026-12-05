@@ -16,4 +16,36 @@
   <!-- Meta-solution ProjectReference mode (no-op unless NovolisUseProjectReferences=true). -->
   <Import Project="$(MSBuildThisFileDirectory)Novolis.ProjectReferenceMode.targets"
           Condition="Exists('$(MSBuildThisFileDirectory)Novolis.ProjectReferenceMode.targets')" />
+
+  <!--
+    NOV2018: warn when a LibraryReference train is longer than 6.
+    Libraries that already attach StackBoundaries keep the full rule set.
+    Every other project gets the train warning only, so host composition
+    is not judged by the library layer rules.
+    Warning stays out of TreatWarningsAsErrors. Opt out: NovolisLibraryReferenceAnalyzers=false.
+  -->
+  <PropertyGroup>
+    <_NovolisTrainAnalyzerProject>$(MSBuildThisFileDirectory)..\..\novolis-analyzers\src\Novolis.Analyzers.StackBoundaries\Novolis.Analyzers.StackBoundaries.csproj</_NovolisTrainAnalyzerProject>
+    <_NovolisTrainAnalyzerAvailable Condition="Exists('$(_NovolisTrainAnalyzerProject)') AND !$(MSBuildProjectName.StartsWith('Novolis.Analyzers.'))">true</_NovolisTrainAnalyzerAvailable>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_NovolisTrainAnalyzerAvailable)' == 'true'">
+    <NovolisLibraryReferenceHopLimit Condition="'$(NovolisLibraryReferenceHopLimit)' == ''">6</NovolisLibraryReferenceHopLimit>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NOV2018</WarningsNotAsErrors>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_NovolisTrainAnalyzerAvailable)' == 'true'">
+    <CompilerVisibleProperty Include="MSBuildProjectFullPath" />
+    <CompilerVisibleProperty Include="NovolisAnalyzerScope" />
+    <CompilerVisibleProperty Include="NovolisLibraryReferenceHopLimit" />
+    <CompilerVisibleProperty Include="NovolisLibraryReferenceAnalyzers" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(_NovolisTrainAnalyzerAvailable)' == 'true' AND '$(NovolisStackAnalyzerAttached)' != 'true' AND '$(NovolisLibraryReferenceAnalyzers)' != 'false'">
+    <NovolisAnalyzerScope Condition="'$(NovolisAnalyzerScope)' == ''">train</NovolisAnalyzerScope>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_NovolisTrainAnalyzerAvailable)' == 'true' AND '$(NovolisStackAnalyzerAttached)' != 'true' AND '$(NovolisLibraryReferenceAnalyzers)' != 'false'">
+    <ProjectReference
+      Include="$(_NovolisTrainAnalyzerProject)"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+      PrivateAssets="all" />
+  </ItemGroup>
 </Project>
