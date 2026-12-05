@@ -1393,6 +1393,9 @@
     <NovolisPackageProject Include="Novolis.Transports.Tcp.Client">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-transports\src\Novolis.Transports.Tcp.Client\Novolis.Transports.Tcp.Client.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Transports.Tcp.Cryptography">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-transports\src\Novolis.Transports.Tcp.Cryptography\Novolis.Transports.Tcp.Cryptography.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Transports.Tcp.Server">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-transports\src\Novolis.Transports.Tcp.Server\Novolis.Transports.Tcp.Server.csproj</ProjectPath>
     </NovolisPackageProject>

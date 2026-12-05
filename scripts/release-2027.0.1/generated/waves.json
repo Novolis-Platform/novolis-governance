@@ -4097,6 +4097,14 @@
           ]
         },
         {
+          "id": "Novolis.Transports.Tcp.Cryptography",
+          "project": "novolis-transports/src/Novolis.Transports.Tcp.Cryptography/Novolis.Transports.Tcp.Cryptography.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
+        },
+        {
           "id": "Novolis.Transports.Tcp.Server",
           "project": "novolis-transports/src/Novolis.Transports.Tcp.Server/Novolis.Transports.Tcp.Server.csproj",
           "tool": false,
