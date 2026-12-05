@@ -158,7 +158,7 @@ try
         .ThenBy(e => e.Package, StringComparer.Ordinal).ToList();
     foreach (var edge in edges)
     {
-        var blocked = TerminalOrTestingEdge(edge.From, edge.To);
+        var blocked = TerminalOrTestingEdge(edge.From, edge.To, edge.Project);
         if (blocked is not null)
             errors.Add($"{edge.Project} → {edge.Package}: {blocked}");
     }
@@ -232,14 +232,20 @@ static string Owner(string project) => project.Split('/')[0];
 static string WithinRepo(string project) => project[(project.IndexOf('/') + 1)..];
 static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
 
-static string? TerminalOrTestingEdge(string from, string to) => to switch
+static string? TerminalOrTestingEdge(string from, string to, string project)
 {
-    "novolis-apps" or "novolis-lab" or "novolis-tools" or "novolis-utilities" =>
-        $"{from} must not depend on terminal {to}.",
-    "novolis-testing" when !StringComparer.OrdinalIgnoreCase.Equals(from, "novolis-testing") =>
-        $"{from} must not depend on novolis-testing.",
-    _ => null
-};
+    if (to is "novolis-apps" or "novolis-lab" or "novolis-tools" or "novolis-utilities")
+        return $"{from} must not depend on terminal {to}.";
+    var testProject = project.Contains("/tests/", StringComparison.OrdinalIgnoreCase);
+    if (StringComparer.OrdinalIgnoreCase.Equals(to, "novolis-testing")
+        && !StringComparer.OrdinalIgnoreCase.Equals(from, "novolis-testing")
+        && !testProject)
+        return $"{from} must not depend on novolis-testing.";
+    if (StringComparer.OrdinalIgnoreCase.Equals(from, "novolis-testing")
+        && !StringComparer.OrdinalIgnoreCase.Equals(to, "novolis-testing"))
+        return "novolis-testing must not depend on another Novolis repository.";
+    return null;
+}
 
 static (string? Owner, string? Error) ResolveDependency(string project, string framework, string id, Dictionary<string, PublishedPackage> packages)
 {
@@ -396,10 +402,11 @@ static void SelfTest()
         || ResolveDependency("b/tests/Test.csproj", "net11.0", "Novolis.Two", packages) != ("a", null)
         || ResolveDependency("b/tests/Test.csproj", "net11.0", "Novolis.Unpublished", packages).Error is null)
         throw new InvalidOperationException("Repository collapse or unmatched package regression.");
-    if (TerminalOrTestingEdge("novolis-avalonia", "novolis-tools") is null
-        || TerminalOrTestingEdge("novolis-io", "novolis-testing") is null
-        || TerminalOrTestingEdge("novolis-testing", "novolis-math") is not null
-        || TerminalOrTestingEdge("novolis-audio", "novolis-manuscript") is not null)
+    if (TerminalOrTestingEdge("novolis-avalonia", "novolis-tools", "novolis-avalonia/src/A.csproj") is null
+        || TerminalOrTestingEdge("novolis-io", "novolis-testing", "novolis-io/src/Novolis.IO.Ndjson/Novolis.IO.Ndjson.csproj") is null
+        || TerminalOrTestingEdge("novolis-io", "novolis-testing", "novolis-io/tests/Novolis.IO.Budget/Novolis.IO.Budget.csproj") is not null
+        || TerminalOrTestingEdge("novolis-testing", "novolis-math", "novolis-testing/src/Novolis.Testing.TUnit/Novolis.Testing.TUnit.csproj") is null
+        || TerminalOrTestingEdge("novolis-audio", "novolis-manuscript", "novolis-audio/src/A.csproj") is not null)
         throw new InvalidOperationException("Terminal or testing edge regression.");
     Console.WriteLine("Graph self-tests passed.");
 }

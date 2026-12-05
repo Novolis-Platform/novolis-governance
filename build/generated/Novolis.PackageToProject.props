@@ -1415,7 +1415,7 @@
       <ProjectPath>$(NovolisLibraryRoot)\novolis-transports\src\Novolis.Transports.Udp\Novolis.Transports.Udp.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Transports.WireFish">
-      <ProjectPath>$(NovolisLibraryRoot)\novolis-transports\src\Novolis.Transports.WireFish\Novolis.Transports.WireFish.csproj</ProjectPath>
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-messaging\src\Novolis.Transports.WireFish\Novolis.Transports.WireFish.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Video.Abstractions">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-video\src\Novolis.Video.Abstractions\Novolis.Video.Abstractions.csproj</ProjectPath>

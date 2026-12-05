@@ -2363,6 +2363,14 @@
           "frameworks": [
             "net11.0"
           ]
+        },
+        {
+          "id": "Novolis.Transports.WireFish",
+          "project": "novolis-messaging/src/Novolis.Transports.WireFish/Novolis.Transports.WireFish.csproj",
+          "tool": false,
+          "frameworks": [
+            "net11.0"
+          ]
         }
       ]
     },
@@ -4140,14 +4148,6 @@
         {
           "id": "Novolis.Transports.Udp",
           "project": "novolis-transports/src/Novolis.Transports.Udp/Novolis.Transports.Udp.csproj",
-          "tool": false,
-          "frameworks": [
-            "net11.0"
-          ]
-        },
-        {
-          "id": "Novolis.Transports.WireFish",
-          "project": "novolis-transports/src/Novolis.Transports.WireFish/Novolis.Transports.WireFish.csproj",
           "tool": false,
           "frameworks": [
             "net11.0"
@@ -6347,6 +6347,14 @@
       "scope": "pack-project"
     },
     {
+      "from": "novolis-io",
+      "to": "novolis-testing",
+      "project": "novolis-io/tests/Novolis.IO.Budget/Novolis.IO.Budget.csproj",
+      "framework": "net11.0",
+      "package": "Novolis.Testing.Budgets",
+      "scope": "ci-only-project"
+    },
+    {
       "from": "novolis-logging",
       "to": "novolis-storage",
       "project": "novolis-logging/src/Novolis.Logging.Ndjson/Novolis.Logging.Ndjson.csproj",
@@ -7555,30 +7563,6 @@
       "scope": "ci-only-project"
     },
     {
-      "from": "novolis-testing",
-      "to": "novolis-codegen",
-      "project": "novolis-testing/src/Novolis.Testing.TUnit/Novolis.Testing.TUnit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.CodeGen.Reflection.Dump",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-codegen",
-      "project": "novolis-testing/tests/Novolis.Testing.Unit/Novolis.Testing.Unit.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.CodeGen.Reflection.Dump",
-      "scope": "ci-only-project"
-    },
-    {
-      "from": "novolis-testing",
-      "to": "novolis-io",
-      "project": "novolis-testing/tests/Novolis.IO.Budget/Novolis.IO.Budget.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.IO.Ndjson",
-      "scope": "ci-only-project"
-    },
-    {
       "from": "novolis-time",
       "to": "novolis-codegen",
       "project": "novolis-time/tools/GeneratePublicHolidays/GeneratePublicHolidays.csproj",
@@ -8152,14 +8136,6 @@
       "project": "novolis-tools/src/Novolis.Xsd.Cli/Novolis.Xsd.Tool.csproj",
       "framework": "net11.0",
       "package": "Novolis.Xsd.Generator",
-      "scope": "pack-project"
-    },
-    {
-      "from": "novolis-transports",
-      "to": "novolis-messaging",
-      "project": "novolis-transports/src/Novolis.Transports.WireFish/Novolis.Transports.WireFish.csproj",
-      "framework": "net11.0",
-      "package": "Novolis.Messaging.Channels",
       "scope": "pack-project"
     },
     {
