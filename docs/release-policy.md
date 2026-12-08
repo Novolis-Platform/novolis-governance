@@ -132,11 +132,9 @@ packaging, Start Menu registration, an AppId, or an uninstall lifecycle.
 `dotnet tool install`; they never receive an installer or utility zip.
 
 - Changed tool hosts and their package libraries are validated in PR/merge CI.
-- Merge does not publish packages.
-- A published release pushes the packages to GitHub Packages and nuget.org, and attaches them to
-  the GitHub Release.
-- `novolis-analyzers` uses that same release publish. Library repositories publish
-  GitHub Packages and nuget.org from `merge.yml`.
+- Merge publishes `PackAsTool` packages to GitHub Packages and nuget.org from `merge.yml`, the same path library repositories use.
+- A published release packs and publishes again, and attaches the packages to the GitHub Release.
+- `novolis-analyzers` still publishes from a GitHub Release, not from merge.
 - Command names and package IDs must remain stable across host moves.
 
 Release tag: `vYEAR.MAJOR.MINOR.BUILD` from `build/version.json` plus `github.run_number`.
