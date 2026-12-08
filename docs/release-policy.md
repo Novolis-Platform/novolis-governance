@@ -30,16 +30,18 @@ Cross-repo references: floating **`2027.0.*`** (`YEAR.MAJOR.*`) in `Directory.Pa
 | Registry | Who | Trigger | Version |
 |----------|-----|---------|---------|
 | GitHub Packages and nuget.org | Libraries | Push to `main` (`merge.yml`) | `YEAR.MAJOR.RELEASE.{run}` |
-| GitHub Packages and nuget.org | `novolis-tools`, `novolis-analyzers` | GitHub Release published (`release.yml`) | `YEAR.MAJOR.RELEASE.{run}` |
+| GitHub Packages and nuget.org | `novolis-analyzers` | GitHub Release published (`release.yml`) | `YEAR.MAJOR.RELEASE.{run}` |
+| GitHub Packages | `novolis-tools` | Push to `main` (`merge.yml`) | `YEAR.MAJOR.RELEASE.{run}` |
+| nuget.org | `novolis-tools` | `release.yml` (the file named by that repo's trust policy), after a packing merge or a GitHub Release | `YEAR.MAJOR.RELEASE.{run}` |
 
-Library `merge.yml` pushes the same pack to GitHub Packages and nuget.org. Library `release.yml` does not push nuget.org. `novolis-tools` and `novolis-analyzers` push both feeds from `release.yml`. nuget.org trust is one policy per repository, owned by the NuGet organization **Novolis**, named for the repository, matching GitHub owner `Novolis-Platform` and package glob `Novolis.*`. `NuGet/login` (user `Novolis`) runs in that repository's own workflow. A reusable workflow's `job_workflow_ref` names `novolis-workflows`, which does not match the policy.
+Library `merge.yml` pushes the same pack to GitHub Packages and nuget.org. Library `release.yml` does not push nuget.org. nuget.org trust is one policy per repository, owned by the NuGet organization **Novolis**, named for the repository, matching GitHub owner `Novolis-Platform` and package glob `Novolis.*`. `NuGet/login` (user `Novolis`) runs in that repository's own workflow file. For libraries that file is `merge.yml`. For `novolis-tools` it is `release.yml`. A reusable workflow's `job_workflow_ref` names `novolis-workflows`, which does not match the policy.
 
 ## Workflows
 
 | File | Trigger | Purpose |
 |------|---------|---------|
 | `pull-request.yml` | PR to `main` | Build + test (cancels superseded PR runs) |
-| `merge.yml` | Push to `main` | Libraries: build + test; pack/publish to GitHub Packages and nuget.org when the package surface changes. Tools and analyzers: build + test only |
+| `merge.yml` | Push to `main` | Libraries: build + test; pack/publish to GitHub Packages and nuget.org when the package surface changes. Tools: the same pack and GitHub Packages push; nuget.org follows from `release.yml`. Analyzers: build + test only |
 | `release.yml` | Release published | Pack, push to GitHub Packages, and attach the packages to the GitHub Release. Tools and analyzers also push nuget.org. Library releases do not. App and utility hosts stay on their own release workflows |
 
 ### Executable repositories
@@ -132,9 +134,9 @@ packaging, Start Menu registration, an AppId, or an uninstall lifecycle.
 `dotnet tool install`; they never receive an installer or utility zip.
 
 - Changed tool hosts and their package libraries are validated in PR/merge CI.
-- Merge publishes `PackAsTool` packages to GitHub Packages and nuget.org from `merge.yml`, the same path library repositories use.
-- A published release packs and publishes again, and attaches the packages to the GitHub Release.
-- `novolis-analyzers` still publishes from a GitHub Release, not from merge.
+- Merge packs and pushes GitHub Packages from `merge.yml`.
+- nuget.org trust for this repo names `release.yml`, so `NuGet/login` runs in that file. A successful merge that packed packages starts that push. A published release packs again, pushes both feeds, and attaches the packages to the GitHub Release.
+- `novolis-analyzers` still publishes both feeds only from a GitHub Release.
 - Command names and package IDs must remain stable across host moves.
 
 Release tag: `vYEAR.MAJOR.MINOR.BUILD` from `build/version.json` plus `github.run_number`.
