@@ -10,6 +10,8 @@ Cross-repo interchange contracts for Draft Studio (and later converters). **No C
 | `novolis.cad.shape` | `.cadshapejson` | [`novolis.cad.shape.schema.json`](../schemas/cad/novolis.cad.shape.schema.json) | Shared appearance / material metadata (no geometry) |
 | `novolis.cad.phys` | `.cadphys.json` | [`novolis.cad.phys.schema.json`](../schemas/cad/novolis.cad.phys.schema.json) | Extension: triangle meshes + colliders (sidecar or inline) |
 
+The Calypso examples are schema fixtures only. Books owns vessel design. Completed plans describe historical implementations.
+
 Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calypso-toolkit-example.cadjson`, `ncs-house.cadlayers.json`, `calypso-ship.cadlayers.json`).
 
 ## Shared conventions
@@ -109,9 +111,9 @@ CadBlueprint companion (walls / interiors / exteriors / openings + HTML sheets):
 
 ## Consumers
 
-- **Ship Designer** (`novolis-apps/src/ShipDesigner`) — freighter authoring home: Open/Save `.cadjson`, hatches, airtight validate, Calypso seed import
+- **CAD Studio** (`novolis-apps/src/CadStudio`) opens generated CAD documents for local design studies.
 - **Novolis CAD Studio** (`novolis-apps/src/CadStudio`) — product shell: Draft 2D/3D + Model + Stage/Render + explicit Ship mode; Cad + Scene agent attach when enabled
 - **Draft Studio** — Cad-only author of `.cadjson`; optional Export Phys for `.cadphys.json`
-- **CalypsoCad** (dogfood) — generates Calypso Rev G walls/spaces; headless PNG / regenerate; exterior solids authored in Ship Designer survive regenerate
+- **CalypsoCad** (dogfood) — consumes a selected Books vessel manifest; headless PNG / regenerate; manual exterior edits remain local studies
 - Future DXF / glTF / STEP converters — schemas keep layers, ACI-friendly `colorIndex`, NURBS, and mesh normals/UVs
 - Future **`.archijson`** (deferred) — building semantics will reference layer catalogs and project into `.cadjson`

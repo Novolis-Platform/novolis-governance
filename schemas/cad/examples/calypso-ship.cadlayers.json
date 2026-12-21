@@ -1,7 +1,7 @@
 {
   "format": "novolis.cad.layers",
   "schemaVersion": 1,
-  "name": "Calypso ship layers",
+  "name": "Schema fixture only - Calypso ship layers",
   "standard": "custom",
   "standardVersion": "1",
   "generator": { "name": "Novolis.Governance", "version": "2026.1.0" },

@@ -1,7 +1,7 @@
 {
   "format": "novolis.cad",
   "schemaVersion": 1,
-  "name": "Calypso toolkit example (opening + hollow void)",
+  "name": "Schema fixture only - Calypso toolkit example (opening + hollow void)",
   "generator": { "name": "CalypsoCad", "version": "2026.1.0" },
   "unitScaleMeters": 1,
   "linearUnit": "meter",
