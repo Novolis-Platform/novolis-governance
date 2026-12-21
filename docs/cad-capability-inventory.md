@@ -15,7 +15,7 @@ CalypsoCad remains the freighter generator + CLI + thin host.
 | Inherit / Visible / Hidden | `Novolis.Cad.Visibility` | Extracted from Calypso |
 | Orthographic / section drawing | `Novolis.Cad.Drawing` | Extracted from Calypso |
 | Model generator contract | `Novolis.Cad.Generation` | New (`ICadModelGenerator`) |
-| Fluent Workplane authoring + compact query | `Novolis.Cad.Query` | CadQuery-like C# API over `.cadjson` |
+| Fluent Workplane authoring + compact query | `Novolis.Cad.Query` | Typed C# API over `.cadjson` with STL/PNG/SVG export |
 | Document session / commands / editor UI | `Novolis.Avalonia.Cad` | Exists (`CadDocumentSession`, `CadSessionService`, `CadEditorSurface`) |
 | Generic CAD Studio host | `novolis-apps/CadStudio` | Exists |
 | Calypso lock / steel / fab / acceptance | `novolis-lab/.../CalypsoCad` | Domain-only |
