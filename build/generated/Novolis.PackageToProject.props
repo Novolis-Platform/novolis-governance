@@ -310,6 +310,9 @@
     <NovolisPackageProject Include="Novolis.Cad.Blueprint">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Blueprint\Novolis.Cad.Blueprint.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Cad.Cli">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.Cad.Cli\Novolis.Cad.Cli.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Cad.Drawing">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Drawing\Novolis.Cad.Drawing.csproj</ProjectPath>
     </NovolisPackageProject>
@@ -327,6 +330,9 @@
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Cad.Primitives">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Primitives\Novolis.Cad.Primitives.csproj</ProjectPath>
+    </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Cad.Query">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Query\Novolis.Cad.Query.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Cad.SceneBridge">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.SceneBridge\Novolis.Cad.SceneBridge.csproj</ProjectPath>
