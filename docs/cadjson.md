@@ -131,7 +131,7 @@ Optional `layersDocument` points at a `.cadlayers.json` catalog. Document `layer
 ```text
 .cadlayers.json ──(name / catalogId)──► .cadjson
 .cadshapejson   ──(shapeId / sides)──► .cadjson
-.cadjson  →  Novolis.Cad.Evaluation (CadModelEvaluator / CadPhysExporter)  →  .cadphys.json
+.cadjson  →  Novolis.Cad.Evaluation (CadModelEvaluator / CadPhysExporter)  →  .cadphys.json (primitive colliders for intact box/sphere/cylinder; triangleMesh for cuts and stored meshes)
 .cadjson  →  Novolis.Cad.SceneBridge.ToSceneDocument / SaveNov3dJson  →  .nov3djson (Novolis.Modeling.Scene)
 .cadjson  →  (parametric tessellate in app)  →  SceneBuilder / CompiledScene
 .cadjson  →  CadBlueprintProjector  →  .cadblueprint.json  →  smart HTML sheets (optional)
