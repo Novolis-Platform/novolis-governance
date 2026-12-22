@@ -12,7 +12,7 @@ Cross-repo interchange contracts for Draft Studio (and later converters). **No C
 
 The Calypso examples are schema fixtures only. Books owns vessel design. Completed plans describe historical implementations.
 
-Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calypso-toolkit-example.cadjson`, `ncs-house.cadlayers.json`, `calypso-ship.cadlayers.json`).
+Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calypso-toolkit-example.cadjson`, `classification.cadjson`, `classification-sailboat.cadjson`, `classification-car.cadjson`, `classification-house.cadjson`, `classification-apartment.cadjson`, `ncs-house.cadlayers.json`, `calypso-ship.cadlayers.json`).
 
 ## Shared conventions
 
@@ -32,13 +32,39 @@ Sketch and solids stay **analytic** in `.cadjson` (lines, circles, boxes, **NURB
 
 ### Walls and spaces (two-sided interiors)
 
-- **`wall`** — directed baseline (`a`/`b` or `points`), `thickness`, `height`, `deck`. Optional `sides.a` / `sides.b` each carry a `shapeId`.
+- **`wall`** — directed baseline (`a`/`b` or `points`), `thickness`, `height`. Optional `sides.a` / `sides.b` each carry a `shapeId`. Optional ship `deck` stacks plan geometry; generic CAD stores world Y.
   - **Side A** = left of the directed baseline looking along `a→b` with world up `+Y` (right-hand rule). **Side B** = opposite.
   - Interior cameras pick the face whose outward normal points into the active space.
   - Fallback: entity `shapeId` / `color` / `material` when a side is omitted.
-- **`space`** — closed footprint `points[]`, `deck`, clear `height`, optional `floorShapeId` / `ceilingShapeId`. Used for zone fills and interior eye placement (centroid + eye height).
+- **`space`** — closed footprint `points[]`, clear `height`, optional `floorShapeId` / `ceilingShapeId`. Used for zone fills and interior eye placement (centroid + eye height). Optional ship `deck` stacks plan geometry; generic CAD stores world Y.
 
 Document `properties` conventions for multi-deck ships: `deckSpacingMeters`, `shipLoaMeters`, `beamMeters`, `heightMeters`.
+
+### Layers, spaces, and tags (include / exclude)
+
+Hierarchy (`parentId`) is one grouping. Drawings and 3D renders also include or exclude on three independent axes:
+
+| Axis | cadjson |
+| --- | --- |
+| **Layer** | `layers[]` + entity `layerId` |
+| **Space** | `kind: "space"` entities; other entities set `spaceIds[]` |
+| **Tag** | entity `tags[]` |
+
+`CadClassificationQuery.Select` combines axes with AND. Within an axis, include lists are OR. An empty include list leaves that axis open.
+
+A space may be split across layers when a view needs one layer at a time. Entities that bound two spaces list both ids in `spaceIds`.
+
+The CAD engine selects any combination of these axes. The same query isolates a stairwell, a sailboat cabin, a car cabin, a house storey, or an apartment unit, with open and closed openings, on every layer or on one layer. `DrawingRequest.Classification` applies the filter to smart drawings. `CadSceneBridgeOptions.Classification` applies it to 3D tessellation. `novolis-cad select`, `draw`, `export`, and `blueprint` take the same `--space` / `--layer` / `--tag` filters.
+
+Examples:
+
+- [`classification.cadjson`](../schemas/cad/examples/classification.cadjson) — stairwell split across `L-1` / `L0` / `L1`
+- [`classification-sailboat.cadjson`](../schemas/cad/examples/classification-sailboat.cadjson) — `CABIN` with companionway and forehatch
+- [`classification-car.cadjson`](../schemas/cad/examples/classification-car.cadjson) — `CABIN` with driver and passenger doors
+- [`classification-house.cadjson`](../schemas/cad/examples/classification-house.cadjson) — two-storey house stair and rooms
+- [`classification-apartment.cadjson`](../schemas/cad/examples/classification-apartment.cadjson) — `UNIT-A` across `L1` / `L2`
+
+Ship documents map these axes locally in `novolis-ship`: layers are decks, spaces are compartments, and tags mark frames, girders, and hatches.
 
 ### Engineering toolkit primitives (openings, ops, instances)
 
@@ -52,8 +78,8 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
   - `instance`: `prototypeId` + `transform`.
   - `arrayInstance`: linear (`counts`×`spacing`) or radial (`axis` + `stepRadians` + `counts[0]`).
   - `realization`: `instances` (shared mesh), `separateCopies` (distinct meshes), or `fusedSolid` (one compound mesh).
-- **`opening`** — door/hatch/window/ramp/iris placed as a 2D footprint (`footprint[]` polygon in XZ) on a `deck`.
-  - Required: `openingType`, `deck`, `height`, `footprint`.
+- **`opening`** — door/hatch/window/ramp/iris placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional ship `deck` when the footprint is stored on the plan.
+  - Required: `openingType`, `height`, `footprint`.
   - Optional: `hostWallId`, `connectsSides` (`["A","B"]`), and `swing` (door-specific).
   - Ship pressure fields (in `properties`): `pressureClass`, `clearWidth`, `clearHeight`, `sillHeight`, `airtightWhenClosed`, `leafState` (`Closed`|`Open`), plus vacuum-assisted hatch fields `sealAssist` (`None`|`PressureAssist`), `hingeBias` (`Neutral`|`OpensInboard`), `sealFace` (`Neutral`|`Outboard`|`Inboard`). Libraries: `Novolis.Ship.Primitives` (`TagVacuumAssistedHatch`).
 - **`pressureVolume`** — sealed gas volume membership. Ship `properties`: `atmosphereClass`, `pressureKPa`, `memberSpaceIds[]`, `hullEntityIds[]`.

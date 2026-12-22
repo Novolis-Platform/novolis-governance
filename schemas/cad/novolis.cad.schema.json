@@ -182,6 +182,16 @@
         "name": { "type": "string" },
         "layerId": { "$ref": "#/$defs/uuid" },
         "parentId": { "$ref": "#/$defs/uuid" },
+        "spaceIds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/uuid" },
+          "description": "Spaces this entity belongs to or bounds. An entity may belong to more than one space."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Orthogonal labels used for include/exclude independently of layers, spaces, and hierarchy."
+        },
         "kind": { "type": "string" },
         "hooks": {
           "type": "array",
@@ -477,7 +487,7 @@
         { "$ref": "#/$defs/entityBase" },
         {
           "type": "object",
-          "required": ["kind", "thickness", "height", "deck"],
+          "required": ["kind", "thickness", "height"],
           "properties": {
             "kind": { "const": "wall" },
             "a": {
@@ -498,7 +508,7 @@
             "height": { "type": "number", "exclusiveMinimum": 0 },
             "deck": {
               "type": "integer",
-              "description": "Deck index for Calypso-style stacks (−1, 0, +1, …)"
+              "description": "Optional ship stacking index (−1, 0, +1, …). Generic CAD uses layers and world Y."
             },
             "sides": { "$ref": "#/$defs/wallSides" }
           }
@@ -510,7 +520,7 @@
         { "$ref": "#/$defs/entityBase" },
         {
           "type": "object",
-          "required": ["kind", "points", "deck", "height"],
+          "required": ["kind", "points", "height"],
           "properties": {
             "kind": { "const": "space" },
             "points": {
@@ -521,7 +531,7 @@
             },
             "deck": {
               "type": "integer",
-              "description": "Deck index (−1, 0, +1, …)"
+              "description": "Optional ship stacking index (−1, 0, +1, …). Generic CAD uses layers and world Y."
             },
             "height": {
               "type": "number",
@@ -622,11 +632,11 @@
         { "$ref": "#/$defs/entityBase" },
         {
           "type": "object",
-          "required": ["kind", "openingType", "deck", "height", "footprint"],
+          "required": ["kind", "openingType", "height", "footprint"],
           "properties": {
             "kind": { "const": "opening" },
             "openingType": { "type": "string", "enum": ["door", "hatch", "window", "ramp", "iris"] },
-            "deck": { "type": "integer", "description": "Deck the host wall lives on." },
+            "deck": { "type": "integer", "description": "Optional ship stacking index for the host wall. Generic CAD uses layers and world Y." },
             "height": { "type": "number", "exclusiveMinimum": 0, "description": "Opening clear height (meters)." },
             "footprint": {
               "type": "array",
