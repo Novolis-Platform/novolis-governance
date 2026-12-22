@@ -146,6 +146,10 @@
         "layerId": { "$ref": "#/$defs/uuid" },
         "layerName": { "type": "string" },
         "sourceEntityId": { "$ref": "#/$defs/uuid" },
+        "leaves": {
+          "type": "array",
+          "description": "Door, French-door, or ramp leaves with hinge, latch, and swing degrees."
+        },
         "properties": { "$ref": "#/$defs/propertiesBag" }
       }
     },

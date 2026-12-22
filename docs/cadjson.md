@@ -19,7 +19,7 @@ Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calyps
 - UTF-8 JSON, **camelCase**, indented
 - `format` + `schemaVersion` (both start at `1`)
 - Right-handed, **+Y up**, planar sketch on **XZ** (`y = 0`)
-- SI meters (`linearUnit: "meter"`, `unitScaleMeters`); angles in **radians**
+- SI meters (`linearUnit: "meter"`, `unitScaleMeters`); document `angleUnit` is **radians**. Leaf `swing.minDegrees` / `maxDegrees` / `degrees` are **degrees**.
 - Vectors as `number[3]` = `[x, y, z]`; quaternions `[x, y, z, w]`
 - Stable UUID entity / layer / shape / mesh ids
 - Open `properties` bags for round-trip / app data
@@ -80,7 +80,8 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
   - `realization`: `instances` (shared mesh), `separateCopies` (distinct meshes), or `fusedSolid` (one compound mesh).
 - **`opening`** — door/hatch/window/ramp/iris placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional ship `deck` when the footprint is stored on the plan.
   - Required: `openingType`, `height`, `footprint`.
-  - Optional: `hostWallId`, `connectsSides` (`["A","B"]`), and `swing` (door-specific).
+  - Optional: `hostWallId`, `connectsSides` (`["A","B"]`), legacy `swing` (radians), and `leaves[]`.
+  - A **door** is the opening assembly. Each **leaf** is a moving panel with `hinge`, `latch`, `hand` (`left`|`right`|`bottom`), `face` (`in`|`out`), and **swing**: hinge `axis`, travel `direction`, and allowed degrees (`0` closed). Classic doors use one vertical-hinge leaf. French doors use two opposite leaves. A Bradley-style rear ramp is one bottom-hinged leaf about the sill.
   - Ship pressure fields (in `properties`): `pressureClass`, `clearWidth`, `clearHeight`, `sillHeight`, `airtightWhenClosed`, `leafState` (`Closed`|`Open`), plus vacuum-assisted hatch fields `sealAssist` (`None`|`PressureAssist`), `hingeBias` (`Neutral`|`OpensInboard`), `sealFace` (`Neutral`|`Outboard`|`Inboard`). Libraries: `Novolis.Ship.Primitives` (`TagVacuumAssistedHatch`).
 - **`pressureVolume`** — sealed gas volume membership. Ship `properties`: `atmosphereClass`, `pressureKPa`, `memberSpaceIds[]`, `hullEntityIds[]`.
 - **`airlock`** — outer/inner hatch pair + vestibule. Ship `properties`: `vestibuleSpaceId`, `outerOpeningId`, `innerOpeningId`.
@@ -129,6 +130,7 @@ Optional `layersDocument` points at a `.cadlayers.json` catalog. Document `layer
 .cadjson  →  Novolis.Cad.SceneBridge.ToSceneDocument / SaveNov3dJson  →  .nov3djson (Novolis.Modeling.Scene)
 .cadjson  →  (parametric tessellate in app)  →  SceneBuilder / CompiledScene
 .cadjson  →  CadBlueprintProjector  →  .cadblueprint.json  →  smart HTML sheets (optional)
+.cadjson  ↔  STL / OBJ / tessellated STEP / DXF
 ```
 
 CadBlueprint companion (walls / interiors / exteriors / openings + HTML sheets): [smart-blueprint.md](./smart-blueprint.md). Mesh scene graph schema: [`schemas/3d/novolis.scene.schema.json`](../schemas/3d/novolis.scene.schema.json) (`Novolis.Modeling.Scene` in novolis-modeling).
@@ -141,5 +143,6 @@ CadBlueprint companion (walls / interiors / exteriors / openings + HTML sheets):
 - **Novolis CAD Studio** (`novolis-apps/src/CadStudio`) — product shell: Draft 2D/3D + Model + Stage/Render + explicit Ship mode; Cad + Scene agent attach when enabled
 - **Draft Studio** — Cad-only author of `.cadjson`; optional Export Phys for `.cadphys.json`
 - **CalypsoCad** (dogfood) — consumes a selected Books vessel manifest; headless PNG / regenerate; manual exterior edits remain local studies
-- Future DXF / glTF / STEP converters — schemas keep layers, ACI-friendly `colorIndex`, NURBS, and mesh normals/UVs
+- DXF, STL, OBJ, and tessellated STEP convert through `.cadjson`. Analytic STEP B-rep stays out of scope until a kernel tessellates it.
+- Future glTF converters — schemas keep layers, ACI-friendly `colorIndex`, NURBS, and mesh normals/UVs
 - Future **`.archijson`** (deferred) — building semantics will reference layer catalogs and project into `.cadjson`

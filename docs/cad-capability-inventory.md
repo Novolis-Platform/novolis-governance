@@ -7,7 +7,7 @@ CalypsoCad remains the freighter generator + CLI + thin host.
 
 | Capability | Package / host | Status |
 | --- | --- | --- |
-| CadDocument / CadEntity / .cadjson | `Novolis.Cad.Primitives` | Exists |
+| CadDocument / CadEntity / .cadjson | `Novolis.Cad.Primitives` | Exists; openings carry door/leaf/swing |
 | Scene bridge / .nov3djson | `Novolis.Cad.SceneBridge` | Exists |
 | Mesh evaluation / phys export | `Novolis.Cad.Evaluation` | Exists |
 | Building-oriented blueprint export | `Novolis.Cad.Blueprint` | Export package (JSON + validate + smart HTML) |
@@ -15,7 +15,8 @@ CalypsoCad remains the freighter generator + CLI + thin host.
 | Inherit / Visible / Hidden | `Novolis.Cad.Visibility` | Extracted from Calypso |
 | Orthographic / section drawing | `Novolis.Cad.Drawing` | Extracted from Calypso |
 | Model generator contract | `Novolis.Cad.Generation` | New (`ICadModelGenerator`) |
-| Fluent Workplane authoring + compact query | `Novolis.Cad.Query` | Typed C# API over `.cadjson` with STL/PNG/SVG export |
+| Fluent Workplane authoring + compact query | `Novolis.Cad.Query` | Typed C# API over `.cadjson` with STL/OBJ/STEP/PNG/SVG export |
+| DXF import and export | `Novolis.Cad.Dxf` | Architectural DXF ↔ walls, spaces, openings, tessellated solids |
 | Document session / commands / editor UI | `Novolis.Avalonia.Cad` | Exists (`CadDocumentSession`, `CadSessionService`, `CadEditorSurface`) |
 | Generic CAD Studio host | `novolis-apps/CadStudio` | Exists |
 | Calypso lock / steel / fab / acceptance | `novolis-lab/.../CalypsoCad` | Domain-only |

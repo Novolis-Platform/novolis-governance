@@ -627,6 +627,35 @@
         }
       ]
     },
+    "leaf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hinge", "latch", "width", "height", "swing"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "name": { "type": "string" },
+        "hinge": { "$ref": "#/$defs/vec3" },
+        "latch": { "$ref": "#/$defs/vec3", "description": "Closed free-edge point, or the closed top of a ramp leaf." },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "thickness": { "type": "number", "exclusiveMinimum": 0 },
+        "hand": { "type": "string", "enum": ["left", "right", "bottom"] },
+        "face": { "type": "string", "enum": ["in", "out"] },
+        "swing": { "$ref": "#/$defs/leafSwing" }
+      }
+    },
+    "leafSwing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis", "direction", "minDegrees", "maxDegrees"],
+      "properties": {
+        "axis": { "$ref": "#/$defs/vec3", "description": "Hinge axis. Classic and French doors use +Y. A rear ramp uses a horizontal sill axis." },
+        "direction": { "$ref": "#/$defs/vec3", "description": "Direction the free edge travels when the leaf opens." },
+        "minDegrees": { "type": "number", "description": "Smallest allowed leaf angle in degrees. 0 is closed." },
+        "maxDegrees": { "type": "number", "description": "Largest allowed leaf angle in degrees." },
+        "degrees": { "type": "number", "description": "Current leaf angle in degrees." }
+      }
+    },
     "entityOpening": {
       "allOf": [
         { "$ref": "#/$defs/entityBase" },
@@ -659,6 +688,11 @@
                 "direction": { "$ref": "#/$defs/vec3", "description": "Swing direction normal/axis (producer-defined)." }
               },
               "required": ["startAngle", "endAngle", "direction"]
+            },
+            "leaves": {
+              "type": "array",
+              "description": "Moving panels of a door, French door, hatch, or ramp. Each leaf carries its own swing.",
+              "items": { "$ref": "#/$defs/leaf" }
             }
           }
         }
