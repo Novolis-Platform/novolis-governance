@@ -101,6 +101,13 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
 - **`optimize`** / **`bridge`** — mesh modifier stack nodes (`inputId`).
 - **`material`** / **`light`** / **`camera`** — Preview appearance nodes on the shared tree.
 - **`mesh`** — stored triangle mesh (`meshVertices`, `meshIndices`).
+- **`sketch`** — history sketch on a plane or named face (`center`/`planePoint`, `normal`, `axis`, `memberIds`, optional closed `points`). Child lines, circles, rects, relations, and driving dimensions parent to the sketch.
+- **`sketchrelation`** — coincident, horizontal, vertical, parallel, perpendicular, equal, or concentric between sketch members.
+- **`dimension`** — annotation or driving (`mode: driving`) size. Driving dimensions solve the parent sketch.
+- **`extrude`** — boss or cut from `sourceId` sketch. `height` is depth. `operation` is `blind`, `throughAll`, or `midPlane`. A cut consumes `targetId`.
+- **`revolve`** — boss or cut around `axis` through `center`. `height` is degrees.
+- **`hole`** — circular cut on `targetId` at `center` along `normal`. `radius` is half the diameter. `mode: through` ignores depth; `blind` uses `height`.
+- **`fillet`** / **`chamfer`** — dress-up on `targetId`. Fillet uses `radius`; chamfer uses `thickness`. Analytic boxes rebuild rounded or chamfered edges; other solids keep the parent mesh until a later kernel pass.
 - **`space.flags`** (optional cache) — derivation results for enclosure/hollowness:
   - `enclosed` (boolean), `hollow` (boolean).
   - Intended for persistence so apps can render “enclosed yet hollow” compartments without re-running full topology analysis.

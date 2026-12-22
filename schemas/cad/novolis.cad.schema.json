@@ -247,7 +247,15 @@
         { "$ref": "#/$defs/entityMaterial" },
         { "$ref": "#/$defs/entityLight" },
         { "$ref": "#/$defs/entityCamera" },
-        { "$ref": "#/$defs/entityMesh" }
+        { "$ref": "#/$defs/entityMesh" },
+        { "$ref": "#/$defs/entitySketch" },
+        { "$ref": "#/$defs/entitySketchRelation" },
+        { "$ref": "#/$defs/entityDimension" },
+        { "$ref": "#/$defs/entityExtrude" },
+        { "$ref": "#/$defs/entityRevolve" },
+        { "$ref": "#/$defs/entityHole" },
+        { "$ref": "#/$defs/entityFillet" },
+        { "$ref": "#/$defs/entityChamfer" }
       ]
     },
     "entityGroup": {
@@ -955,6 +963,147 @@
             "kind": { "const": "mesh" },
             "meshVertices": { "type": "array", "items": { "$ref": "#/$defs/vec3" } },
             "meshIndices": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+          }
+        }
+      ]
+    },
+    "entitySketch": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "sketch" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "planePoint": { "$ref": "#/$defs/vec3" },
+            "normal": { "$ref": "#/$defs/vec3" },
+            "axis": { "$ref": "#/$defs/vec3" },
+            "mode": { "type": "string", "enum": ["plane", "face"] },
+            "sourceId": { "$ref": "#/$defs/uuid" },
+            "memberIds": { "type": "array", "items": { "$ref": "#/$defs/uuid" } },
+            "points": { "type": "array", "items": { "$ref": "#/$defs/vec3" } },
+            "closed": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "entitySketchRelation": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "mode"],
+          "properties": {
+            "kind": { "const": "sketchrelation" },
+            "mode": { "type": "string", "enum": ["coincident", "horizontal", "vertical", "parallel", "perpendicular", "equal", "concentric"] },
+            "memberIds": { "type": "array", "items": { "$ref": "#/$defs/uuid" } },
+            "targetId": { "$ref": "#/$defs/uuid" }
+          }
+        }
+      ]
+    },
+    "entityDimension": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "dimension" },
+            "a": { "$ref": "#/$defs/vec3" },
+            "b": { "$ref": "#/$defs/vec3" },
+            "height": { "type": "number" },
+            "value": { "type": "number" },
+            "radius": { "type": "number" },
+            "mode": { "type": "string", "enum": ["annotation", "driving"] },
+            "sourceId": { "$ref": "#/$defs/uuid" }
+          }
+        }
+      ]
+    },
+    "entityExtrude": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "sourceId", "height"],
+          "properties": {
+            "kind": { "const": "extrude" },
+            "sourceId": { "$ref": "#/$defs/uuid" },
+            "targetId": { "$ref": "#/$defs/uuid" },
+            "leftId": { "$ref": "#/$defs/uuid" },
+            "height": { "type": "number", "exclusiveMinimum": 0 },
+            "mode": { "type": "string", "enum": ["boss", "cut"] },
+            "operation": { "type": "string", "enum": ["blind", "throughAll", "midPlane"] }
+          }
+        }
+      ]
+    },
+    "entityRevolve": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "sourceId"],
+          "properties": {
+            "kind": { "const": "revolve" },
+            "sourceId": { "$ref": "#/$defs/uuid" },
+            "targetId": { "$ref": "#/$defs/uuid" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "axis": { "$ref": "#/$defs/vec3" },
+            "height": { "type": "number" },
+            "endAngle": { "type": "number" },
+            "mode": { "type": "string", "enum": ["boss", "cut"] }
+          }
+        }
+      ]
+    },
+    "entityHole": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "targetId", "radius"],
+          "properties": {
+            "kind": { "const": "hole" },
+            "targetId": { "$ref": "#/$defs/uuid" },
+            "leftId": { "$ref": "#/$defs/uuid" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "normal": { "$ref": "#/$defs/vec3" },
+            "radius": { "type": "number", "exclusiveMinimum": 0 },
+            "height": { "type": "number", "minimum": 0 },
+            "mode": { "type": "string", "enum": ["through", "blind"] }
+          }
+        }
+      ]
+    },
+    "entityFillet": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "targetId", "radius"],
+          "properties": {
+            "kind": { "const": "fillet" },
+            "targetId": { "$ref": "#/$defs/uuid" },
+            "sourceId": { "$ref": "#/$defs/uuid" },
+            "radius": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "entityChamfer": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "targetId", "thickness"],
+          "properties": {
+            "kind": { "const": "chamfer" },
+            "targetId": { "$ref": "#/$defs/uuid" },
+            "sourceId": { "$ref": "#/$defs/uuid" },
+            "thickness": { "type": "number", "exclusiveMinimum": 0 }
           }
         }
       ]
