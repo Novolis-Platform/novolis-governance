@@ -95,7 +95,12 @@
         },
         "albedo": { "$ref": "#/$defs/rgb" },
         "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
-        "metalness": { "type": "number", "minimum": 0, "maximum": 1 }
+        "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "density": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Density in kg/m³ for mass, weight, and buoyancy"
+        }
       }
     },
     "extensions": {

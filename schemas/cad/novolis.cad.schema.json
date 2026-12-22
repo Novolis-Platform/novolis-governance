@@ -205,7 +205,7 @@
         "style": { "$ref": "#/$defs/style" },
         "material": {
           "type": "string",
-          "description": "Local override; wins over shape extensions.material when set"
+          "description": "Local override; wins over shape extensions.material when set. Named densities (steel, aluminum, oak, …) resolve in CadMaterials. Override with properties.density in kg/m³."
         },
         "color": {
           "$ref": "#/$defs/rgb",

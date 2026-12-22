@@ -107,6 +107,10 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
 
 Workspaces over one document: **CAD** (exact solids), **Modeling** (mesh modifiers), **Preview** (look). Same hierarchy; different tools and selection modes.
 
+### Mass, density, and BOM
+
+Entity `material` is a name such as `steel`, `aluminum`, `oak`, or `concrete`. `CadMaterials` maps those names to kg/m³. `properties.density` overrides the named value. `CadMassProperties.Measure` reports mesh volume, area, mass, weight, centroid, and buoyancy in a chosen fluid. `CadMassProperties.Bom` writes one row per remaining solid. Space floor plates are omitted from a document rollup unless a space is named.
+
 ### Shape resolution
 
 Prefer `shapeId` (and wall `sides`) for shared looks so `.cadjson` stays lean.
