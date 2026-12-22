@@ -108,6 +108,7 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
 - **`revolve`** — boss or cut around `axis` through `center`. `height` is degrees.
 - **`hole`** — circular cut on `targetId` at `center` along `normal`. `radius` is half the diameter. `mode: through` ignores depth; `blind` uses `height`.
 - **`fillet`** / **`chamfer`** — dress-up on `targetId`. Fillet uses `radius`; chamfer uses `thickness`. Analytic boxes rebuild rounded or chamfered edges; other solids keep the parent mesh until a later kernel pass.
+- **`mannequin`** — painter scale reference, default 1.80 m, not a solid. `center` is the floor point, `height` is stature, `rotationY` is yaw in degrees, `mode` is `stand|sit|crouch|reach`, and `joints` stores clamped human angles (`leftKnee`, `rightElbow`, `leftHipPitch`, …). Preview and scene export draw the capsule figure. Phys, mass, BOM, and collider validation skip it.
 - **`space.flags`** (optional cache) — derivation results for enclosure/hollowness:
   - `enclosed` (boolean), `hollow` (boolean).
   - Intended for persistence so apps can render “enclosed yet hollow” compartments without re-running full topology analysis.

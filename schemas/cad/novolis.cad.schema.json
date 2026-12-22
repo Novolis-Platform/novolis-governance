@@ -255,7 +255,8 @@
         { "$ref": "#/$defs/entityRevolve" },
         { "$ref": "#/$defs/entityHole" },
         { "$ref": "#/$defs/entityFillet" },
-        { "$ref": "#/$defs/entityChamfer" }
+        { "$ref": "#/$defs/entityChamfer" },
+        { "$ref": "#/$defs/entityMannequin" }
       ]
     },
     "entityGroup": {
@@ -1104,6 +1105,27 @@
             "targetId": { "$ref": "#/$defs/uuid" },
             "sourceId": { "$ref": "#/$defs/uuid" },
             "thickness": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "entityMannequin": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "mannequin" },
+            "center": { "$ref": "#/$defs/vec3" },
+            "height": { "type": "number", "exclusiveMinimum": 0 },
+            "rotationY": { "type": "number" },
+            "mode": { "type": "string", "enum": ["stand", "sit", "crouch", "reach"] },
+            "joints": {
+              "type": "object",
+              "additionalProperties": { "type": "number" },
+              "description": "Clamped joint angles in degrees. Keys use simplified names such as leftKnee, rightElbow, leftHipPitch."
+            }
           }
         }
       ]
