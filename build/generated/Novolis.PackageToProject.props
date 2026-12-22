@@ -67,6 +67,9 @@
     <NovolisPackageProject Include="Novolis.Astro.Routing">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-astro\src\Novolis.Astro.Routing\Novolis.Astro.Routing.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Astro.Tool">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-tools\src\Novolis.Astro.Tool\Novolis.Astro.Tool.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Audio">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-audio\src\Novolis.Audio\Novolis.Audio.csproj</ProjectPath>
     </NovolisPackageProject>
