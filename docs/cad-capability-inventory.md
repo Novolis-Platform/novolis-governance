@@ -7,7 +7,7 @@ CalypsoCad remains the freighter generator + CLI + thin host.
 
 | Capability | Package / host | Status |
 | --- | --- | --- |
-| CadDocument / CadEntity / .cadjson | `Novolis.Cad.Primitives` | Exists; openings carry door/leaf/swing |
+| CadDocument / CadEntity / .cadjson | `Novolis.Cad.Primitives` | Exists; openings carry door/leaf/swing; elevators carry travel percent |
 | Scene bridge / .nov3djson | `Novolis.Cad.SceneBridge` | Exists |
 | Mesh evaluation / phys export | `Novolis.Cad.Evaluation` | Exists |
 | Building-oriented blueprint export | `Novolis.Cad.Blueprint` | Export package (JSON + validate + smart HTML) |

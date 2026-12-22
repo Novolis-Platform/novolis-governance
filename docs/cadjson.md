@@ -78,10 +78,11 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
   - `instance`: `prototypeId` + `transform`.
   - `arrayInstance`: linear (`counts`×`spacing`) or radial (`axis` + `stepRadians` + `counts[0]`).
   - `realization`: `instances` (shared mesh), `separateCopies` (distinct meshes), or `fusedSolid` (one compound mesh).
-- **`opening`** — door/hatch/window/ramp/iris placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional ship `deck` when the footprint is stored on the plan.
+- **`opening`** — door/hatch/window/ramp/iris/sliding placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional ship `deck` when the footprint is stored on the plan.
   - Required: `openingType`, `height`, `footprint`.
   - Optional: `hostWallId`, `connectsSides` (`["A","B"]`), legacy `swing` (radians), and `leaves[]`.
-  - A **door** is the opening assembly. Each **leaf** is a moving panel with `hinge`, `latch`, `hand` (`left`|`right`|`bottom`), `face` (`in`|`out`), and **swing**: hinge `axis`, travel `direction`, and allowed degrees (`0` closed). Classic doors use one vertical-hinge leaf. French doors use two opposite leaves. A Bradley-style rear ramp is one bottom-hinged leaf about the sill.
+  - A **door** is the opening assembly. Each **leaf** is a moving panel with `hinge`, `latch`, `hand` (`left`|`right`|`bottom`), `face` (`in`|`out`), and **swing**. Swing `mode` is `swing` (axis, direction, degrees, `0` closed) or `slide` (`travelMeters` and `percent`, `0` closed). Classic doors use one vertical-hinge leaf. French doors use two opposite leaves. A Bradley-style rear ramp is one bottom-hinged leaf about the sill. A single slider is one leaf. A double slider is two leaves that park opposite.
+- **`elevator`** — shaft `footprint` plus a car. **`travel`** holds `min`, `max`, and `percent` (`0` at the lowest stop, `100` at the highest).
   - Ship pressure fields (in `properties`): `pressureClass`, `clearWidth`, `clearHeight`, `sillHeight`, `airtightWhenClosed`, `leafState` (`Closed`|`Open`), plus vacuum-assisted hatch fields `sealAssist` (`None`|`PressureAssist`), `hingeBias` (`Neutral`|`OpensInboard`), `sealFace` (`Neutral`|`Outboard`|`Inboard`). Libraries: `Novolis.Ship.Primitives` (`TagVacuumAssistedHatch`).
 - **`pressureVolume`** — sealed gas volume membership. Ship `properties`: `atmosphereClass`, `pressureKPa`, `memberSpaceIds[]`, `hullEntityIds[]`.
 - **`airlock`** — outer/inner hatch pair + vestibule. Ship `properties`: `vestibuleSpaceId`, `outerOpeningId`, `innerOpeningId`.

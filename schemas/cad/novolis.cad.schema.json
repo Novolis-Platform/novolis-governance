@@ -233,6 +233,7 @@
         { "$ref": "#/$defs/entityInstance" },
         { "$ref": "#/$defs/entityArrayInstance" },
         { "$ref": "#/$defs/entityOpening" },
+        { "$ref": "#/$defs/entityElevator" },
         { "$ref": "#/$defs/entityPressureVolume" },
         { "$ref": "#/$defs/entityAirlock" },
         { "$ref": "#/$defs/entityBoolean" },
@@ -649,11 +650,27 @@
       "additionalProperties": false,
       "required": ["axis", "direction", "minDegrees", "maxDegrees"],
       "properties": {
+        "mode": { "type": "string", "enum": ["swing", "slide"], "description": "Swing rotates about the hinge. Slide translates along direction." },
         "axis": { "$ref": "#/$defs/vec3", "description": "Hinge axis. Classic and French doors use +Y. A rear ramp uses a horizontal sill axis." },
-        "direction": { "$ref": "#/$defs/vec3", "description": "Direction the free edge travels when the leaf opens." },
+        "direction": { "$ref": "#/$defs/vec3", "description": "Direction the free edge travels when the leaf opens, or the slide direction." },
         "minDegrees": { "type": "number", "description": "Smallest allowed leaf angle in degrees. 0 is closed." },
         "maxDegrees": { "type": "number", "description": "Largest allowed leaf angle in degrees." },
-        "degrees": { "type": "number", "description": "Current leaf angle in degrees." }
+        "degrees": { "type": "number", "description": "Current leaf angle in degrees." },
+        "travelMeters": { "type": "number", "exclusiveMinimum": 0, "description": "Slide distance in meters at 100 percent." },
+        "minPercent": { "type": "number", "description": "Smallest allowed slide percent. 0 is closed." },
+        "maxPercent": { "type": "number", "description": "Largest allowed slide percent." },
+        "percent": { "type": "number", "description": "Current slide percent." }
+      }
+    },
+    "travel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "axis": { "$ref": "#/$defs/vec3", "description": "Travel axis. Elevators use +Y." },
+        "min": { "type": "number", "description": "Lowest allowed position in meters." },
+        "max": { "type": "number", "description": "Highest allowed position in meters." },
+        "percent": { "type": "number", "minimum": 0, "maximum": 100, "description": "Current position as a percent of the limited range. 0 is min, 100 is max." }
       }
     },
     "entityOpening": {
@@ -664,7 +681,7 @@
           "required": ["kind", "openingType", "height", "footprint"],
           "properties": {
             "kind": { "const": "opening" },
-            "openingType": { "type": "string", "enum": ["door", "hatch", "window", "ramp", "iris"] },
+            "openingType": { "type": "string", "enum": ["door", "hatch", "window", "ramp", "iris", "sliding"] },
             "deck": { "type": "integer", "description": "Optional ship stacking index for the host wall. Generic CAD uses layers and world Y." },
             "height": { "type": "number", "exclusiveMinimum": 0, "description": "Opening clear height (meters)." },
             "footprint": {
@@ -691,9 +708,30 @@
             },
             "leaves": {
               "type": "array",
-              "description": "Moving panels of a door, French door, hatch, or ramp. Each leaf carries its own swing.",
+              "description": "Moving panels of a door, French door, sliding door, hatch, or ramp. Each leaf carries its own swing.",
               "items": { "$ref": "#/$defs/leaf" }
             }
+          }
+        }
+      ]
+    },
+    "entityElevator": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "footprint", "travel"],
+          "properties": {
+            "kind": { "const": "elevator" },
+            "height": { "type": "number", "exclusiveMinimum": 0, "description": "Car height in meters." },
+            "footprint": {
+              "type": "array",
+              "minItems": 3,
+              "items": { "$ref": "#/$defs/vec3" },
+              "description": "Shaft footprint."
+            },
+            "center": { "$ref": "#/$defs/vec3" },
+            "travel": { "$ref": "#/$defs/travel" }
           }
         }
       ]
