@@ -6,9 +6,8 @@
 .DESCRIPTION
   Runs:
     Remote (unless -SkipRemote):
-      1. gpr-package-overview.ps1 (report; soft)
-      2. gpr-find-junk-versions.ps1
-      3. gpr-find-broken-deps.ps1 (only with -CheckBrokenDeps; slow)
+      1. gpr-remote-health.cs (one inventory pass: overview counts + junk versions)
+      2. gpr-find-broken-deps.ps1 (only with -CheckBrokenDeps; slow)
     Local (unless -SkipLocal):
       4. find-build-line-floats.ps1
       5. find-local-nuget-feeds.ps1
@@ -69,19 +68,16 @@ function Invoke-Check {
 $scripts = $PSScriptRoot
 
 if (-not $SkipRemote) {
-    # Overview exits 1 when issues exist; still useful as a report — capture but treat junk as the hard fail.
     Write-Host ''
-    Write-Host '=== gpr-package-overview ===' -ForegroundColor Cyan
-    & (Join-Path $scripts 'gpr-package-overview.ps1') -Org $Org
+    Write-Host '=== gpr-remote-health ===' -ForegroundColor Cyan
+    & dotnet run --file (Join-Path $scripts 'gpr-remote-health.cs') -- --org $Org
     if ($LASTEXITCODE -ne 0) {
-        Write-Host 'Overview reported issues (see table above).' -ForegroundColor Yellow
+        $failed.Add("gpr-remote-health (exit $LASTEXITCODE)")
+        Write-Host 'FAIL: gpr-remote-health' -ForegroundColor Red
     }
     else {
-        Write-Host 'PASS: gpr-package-overview' -ForegroundColor Green
+        Write-Host 'PASS: gpr-remote-health' -ForegroundColor Green
     }
-
-    # Hashtable splat — string arrays would bind "-Org" as the Org *value*.
-    Invoke-Check -Name 'gpr-find-junk-versions' -ScriptPath (Join-Path $scripts 'gpr-find-junk-versions.ps1') -ArgumentTable @{ Org = $Org }
 
     if ($CheckBrokenDeps) {
         Invoke-Check -Name 'gpr-find-broken-deps' -ScriptPath (Join-Path $scripts 'gpr-find-broken-deps.ps1') -ArgumentTable @{ Org = $Org }

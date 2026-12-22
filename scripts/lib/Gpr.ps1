@@ -13,6 +13,25 @@ function Assert-GhCli {
     }
 }
 
+function Invoke-NovolisGhApi {
+    param(
+        [Parameter(Mandatory)]
+        [string]$Endpoint,
+        [Parameter(Mandatory)]
+        [string]$Action
+    )
+
+    $output = & gh api --cache 30m $Endpoint 2>&1
+    $text = ($output | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) {
+        if ($text -match 'rate limit|HTTP 403|HTTP 429') {
+            throw "GitHub API rate limit while trying to $Action. Stop GPR scans and wait for the reset. $text"
+        }
+        throw "Failed to ${Action}: $text"
+    }
+    return $text
+}
+
 function Get-NovolisGprPackages {
     param(
         [Parameter(Mandatory)]
@@ -23,10 +42,7 @@ function Get-NovolisGprPackages {
     $all = [System.Collections.Generic.List[object]]::new()
     $page = 1
     do {
-        $raw = gh api "orgs/$Org/packages?package_type=nuget&per_page=100&page=$page"
-        if ($LASTEXITCODE -ne 0) {
-            throw "Failed to list packages for org $Org (page $page)."
-        }
+        $raw = Invoke-NovolisGhApi "orgs/$Org/packages?package_type=nuget&per_page=100&page=$page" "list packages for org $Org (page $page)"
         $packages = $raw | ConvertFrom-Json
         if (-not $packages -or @($packages).Count -eq 0) { break }
         foreach ($pkg in @($packages)) {
@@ -50,10 +66,8 @@ function Get-NovolisGprPackageVersions {
     $all = [System.Collections.Generic.List[object]]::new()
     $page = 1
     do {
-        $raw = gh api "orgs/$Org/packages/nuget/$PackageName/versions?per_page=100&page=$page" 2>$null
-        if ($LASTEXITCODE -ne 0) {
-            throw "Failed to list versions for $PackageName (page $page)."
-        }
+        $encoded = [uri]::EscapeDataString($PackageName)
+        $raw = Invoke-NovolisGhApi "orgs/$Org/packages/nuget/$encoded/versions?per_page=100&page=$page" "list versions for $PackageName (page $page)"
         $versions = $raw | ConvertFrom-Json
         if (-not $versions -or @($versions).Count -eq 0) { break }
         foreach ($v in @($versions)) {

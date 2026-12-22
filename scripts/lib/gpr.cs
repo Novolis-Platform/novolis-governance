@@ -3,6 +3,8 @@ using System.Text.Json;
 
 static class NovolisGpr
 {
+    private const string InventoryCache = "30m";
+
     public static void AssertGh()
     {
         if (RunGh("auth", "status") != 0)
@@ -11,10 +13,32 @@ static class NovolisGpr
 
     public static string AuthToken()
     {
-        var (code, stdout, _) = CaptureGh("auth", "token");
+        var (code, stdout, stderr) = CaptureGh("auth", "token");
         if (code != 0 || string.IsNullOrWhiteSpace(stdout))
-            throw new InvalidOperationException("gh auth token failed. Run: gh auth login");
+            throw new InvalidOperationException($"gh auth token failed. Run: gh auth login. {stderr}".Trim());
         return stdout.Trim();
+    }
+
+    public static (int Remaining, long ResetUnix) ReadRateLimit()
+    {
+        var (code, stdout, stderr) = CaptureGh("api", "rate_limit", "--jq", "{remaining:.resources.core.remaining,reset:.resources.core.reset}");
+        if (code != 0)
+            ThrowGhFailure("rate_limit", stderr, stdout);
+        using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(stdout) ? "{}" : stdout);
+        var remaining = doc.RootElement.TryGetProperty("remaining", out var rem) ? rem.GetInt32() : 0;
+        var reset = doc.RootElement.TryGetProperty("reset", out var rst) ? rst.GetInt64() : 0;
+        return (remaining, reset);
+    }
+
+    public static void EnsureQuota(int minimumRemaining)
+    {
+        var (remaining, reset) = ReadRateLimit();
+        if (remaining >= minimumRemaining)
+            return;
+
+        var resetAt = DateTimeOffset.FromUnixTimeSeconds(reset).UtcDateTime;
+        throw new InvalidOperationException(
+            $"GitHub REST quota remaining is {remaining}, need {minimumRemaining}. Reset at {resetAt:yyyy-MM-dd HH:mm:ss} UTC. Do not retry until then.");
     }
 
     public static List<JsonElement> ListPackages(string org)
@@ -22,9 +46,10 @@ static class NovolisGpr
         var all = new List<JsonElement>();
         for (var page = 1; ; page++)
         {
-            var (code, stdout, stderr) = CaptureGh("api", $"orgs/{org}/packages?package_type=nuget&per_page=100&page={page}");
+            var endpoint = $"orgs/{org}/packages?package_type=nuget&per_page=100&page={page}";
+            var (code, stdout, stderr) = CaptureGh("api", "--cache", InventoryCache, endpoint);
             if (code != 0)
-                throw new InvalidOperationException($"Failed to list packages for org {org} (page {page}): {stderr}");
+                ThrowGhFailure($"list packages for org {org} (page {page})", stderr, stdout);
             using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(stdout) ? "[]" : stdout);
             var batch = doc.RootElement.EnumerateArray().Select(e => e.Clone()).ToList();
             if (batch.Count == 0)
@@ -40,11 +65,13 @@ static class NovolisGpr
     public static List<JsonElement> ListVersions(string org, string packageName)
     {
         var all = new List<JsonElement>();
+        var encoded = Uri.EscapeDataString(packageName);
         for (var page = 1; ; page++)
         {
-            var (code, stdout, _) = CaptureGh("api", $"orgs/{org}/packages/nuget/{packageName}/versions?per_page=100&page={page}");
+            var endpoint = $"orgs/{org}/packages/nuget/{encoded}/versions?per_page=100&page={page}";
+            var (code, stdout, stderr) = CaptureGh("api", "--cache", InventoryCache, endpoint);
             if (code != 0)
-                throw new InvalidOperationException($"Failed to list versions for {packageName} (page {page}).");
+                ThrowGhFailure($"list versions for {packageName} (page {page})", stderr, stdout);
             using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(stdout) ? "[]" : stdout);
             var batch = doc.RootElement.EnumerateArray().Select(e => e.Clone()).ToList();
             if (batch.Count == 0)
@@ -105,5 +132,20 @@ static class NovolisGpr
         p.StandardError.ReadToEnd();
         p.WaitForExit();
         return p.ExitCode;
+    }
+
+    private static void ThrowGhFailure(string action, string stderr, string stdout)
+    {
+        var detail = string.IsNullOrWhiteSpace(stderr) ? stdout : stderr;
+        detail = detail.Trim();
+        if (detail.Contains("rate limit", StringComparison.OrdinalIgnoreCase)
+            || detail.Contains("HTTP 403", StringComparison.OrdinalIgnoreCase)
+            || detail.Contains("HTTP 429", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(
+                $"GitHub API rate limit while trying to {action}. Stop GPR scans and wait for the reset. {detail}");
+        }
+
+        throw new InvalidOperationException($"Failed to {action}: {detail}");
     }
 }

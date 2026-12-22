@@ -40,7 +40,7 @@ if (-not (gh auth status 2>&1 | Out-String).Contains('read:packages')) {
 $page = 1
 $all = [System.Collections.Generic.List[object]]::new()
 do {
-    $json = gh api "orgs/$Org/packages?package_type=nuget&per_page=100&page=$page"
+    $json = gh api --cache 30m "orgs/$Org/packages?package_type=nuget&per_page=100&page=$page"
     $packages = $json | ConvertFrom-Json
     if (-not $packages -or @($packages).Count -eq 0) { break }
     foreach ($pkg in $packages) {

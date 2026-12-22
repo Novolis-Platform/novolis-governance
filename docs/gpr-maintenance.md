@@ -5,8 +5,8 @@ Operational runbook for keeping the Novolis org NuGet feed healthy. Floats (`202
 ## Quick overview
 
 ```powershell
-# Full health check (GPR + local checkout)
-pwsh -File novolis-governance/scripts/gpr-health-check.ps1
+# Full health check (one GPR inventory pass + local checkout)
+pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1
 
 # Local-only (floats, local feeds, stale ids, ProjectReference leaks, project-ref mode)
 pwsh -File novolis-governance/scripts/gpr-health-check.ps1 -SkipRemote
@@ -18,13 +18,14 @@ pwsh -File novolis-governance/scripts/gpr-health-check.ps1 -CheckBrokenDeps
 dotnet run --file d:\novolis\novolis-governance\scripts\gpr-package-overview.cs
 ```
 
-Requires `gh` authenticated with `read:packages` (delete needs `delete:packages` / org admin).
+Requires `gh` authenticated with `read:packages` (delete needs `delete:packages` / org admin). Inventory reads use `gh api --cache 30m`. Do not run overview and junk finder back to back without that cache: each full scan lists every package version.
 
 ## Scripts
 
 | Script | Purpose | Exit |
 |--------|---------|------|
-| [`gpr-health-check.ps1`](../scripts/gpr-health-check.ps1) | One-shot: overview + junk + floats + local feeds + stale ids + nuget-only + project-ref mode | 1 if any hard check fails |
+| [`gpr-health-check.ps1`](../scripts/gpr-health-check.ps1) | One-shot: one GPR inventory pass + floats + local feeds + stale ids + nuget-only + project-ref mode | 1 if any hard check fails |
+| [`gpr-remote-health.cs`](../scripts/gpr-remote-health.cs) | One package list and one versions list per package; overview counts plus junk hard fail | 1 if unlinked, junk-latest, or junk versions |
 | [`gpr-package-overview.ps1`](../scripts/gpr-package-overview.ps1) | Package inventory (latest, versions, linked repo, visibility) | 1 if unlinked or junk present |
 | [`gpr-find-junk-versions.ps1`](../scripts/gpr-find-junk-versions.ps1) | List throwaway versions that poison `2027.0.*` | 1 if any found |
 | [`gpr-remove-junk-versions.ps1`](../scripts/gpr-remove-junk-versions.ps1) | Delete junk versions (`-WhatIf` first) | 1 on API failure |
