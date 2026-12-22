@@ -109,7 +109,7 @@ Workspaces over one document: **CAD** (exact solids), **Modeling** (mesh modifie
 
 ### Mass, density, and BOM
 
-Entity `material` is a name such as `steel`, `aluminum`, `oak`, or `concrete`. `CadMaterials` maps those names to kg/m³. `properties.density` overrides the named value. `CadMassProperties.Measure` reports mesh volume, area, mass, weight, centroid, and buoyancy in a chosen fluid. `CadMassProperties.Bom` writes one row per remaining solid. Space floor plates are omitted from a document rollup unless a space is named.
+Entity `material` is a name such as `steel`, `aluminum`, `oak`, or `concrete`. `CadMaterials` maps those names to kg/m³. `properties.density` overrides the named value. `CadMassProperties.Measure` reports mesh volume, area, mass, weight, centroid, and buoyancy in a chosen fluid. `CadMassProperties.Bom` writes one row per remaining solid. Space floor plates are omitted from a document rollup unless a space is named. `CadGeometryValidator.Validate` treats those remaining solids as colliders and reports missing meshes, empty volume, open or inverted winding, and pairwise intersections. Face contact is allowed. An opening may occupy its host wall.
 
 ### Shape resolution
 
