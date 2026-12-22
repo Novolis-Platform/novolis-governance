@@ -32,6 +32,17 @@ Payload, user data, cache, crash logs, and credentials must use separate roots. 
 
 Local debugging follows the same data rules even when a platform is not in `ship`.
 
+## Linux (`linux-tar`)
+
+| Rule | Requirement |
+|------|-------------|
+| Elevation | Per-user only. The installer refuses to run as root |
+| Install root | `~/.local/share/novolis/programs/<app-key>` |
+| Shortcuts | Per-user applications-menu entry under `~/.local/share/applications` |
+| Upgrades | Re-running the installer replaces the program directory |
+| Uninstall | `uninstall.sh` removes the program directory, menu entry, and icon |
+| User data | Uninstall preserves documents, workspaces, saves, settings, and credentials |
+
 ## Android (`android-apk`)
 
 | Rule | Requirement |
