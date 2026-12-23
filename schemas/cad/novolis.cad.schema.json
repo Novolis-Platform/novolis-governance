@@ -211,6 +211,10 @@
           "$ref": "#/$defs/rgb",
           "description": "Local override; wins over shape extensions.appearance when set"
         },
+        "source": {
+          "type": "string",
+          "description": "Relative .cadjson path for an insert placement. Resolve copies that unit into the parent."
+        },
         "properties": { "$ref": "#/$defs/propertiesBag" }
       }
     },
@@ -231,6 +235,7 @@
         { "$ref": "#/$defs/entityWall" },
         { "$ref": "#/$defs/entitySpace" },
         { "$ref": "#/$defs/entityInstance" },
+        { "$ref": "#/$defs/entityInsert" },
         { "$ref": "#/$defs/entityArrayInstance" },
         { "$ref": "#/$defs/entityOpening" },
         { "$ref": "#/$defs/entityElevator" },
@@ -602,6 +607,24 @@
           "properties": {
             "kind": { "const": "instance" },
             "prototypeId": { "$ref": "#/$defs/uuid" },
+            "transform": { "$ref": "#/$defs/transform" }
+          }
+        }
+      ]
+    },
+    "entityInsert": {
+      "allOf": [
+        { "$ref": "#/$defs/entityBase" },
+        {
+          "type": "object",
+          "required": ["kind", "source", "transform"],
+          "properties": {
+            "kind": { "const": "insert" },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Relative path to a self-contained .cadjson unit. Resolve copies that unit into the parent in raw form."
+            },
             "transform": { "$ref": "#/$defs/transform" }
           }
         }

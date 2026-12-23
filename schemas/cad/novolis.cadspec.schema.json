@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://novolis.dev/schemas/cad/novolis.cadspec.schema.json",
+  "title": "novolis.cadspec",
+  "description": "Bounds and inventory for a novolis.cad document. A cadspec states envelopes, levels, spaces, openings, and stations. It does not generate geometry. File extension: .cadspec.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "name", "document"],
+  "properties": {
+    "format": { "const": "novolis.cadspec" },
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "document": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative path to the .cadjson document, resolved from the spec directory."
+    },
+    "units": { "const": "meter" },
+    "coordinateSystem": { "$ref": "#/$defs/coordinateSystem" },
+    "toleranceM": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Default comparison tolerance in metres. Default 0.002."
+    },
+    "notes": { "type": "string" },
+    "envelopes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/envelope" }
+    },
+    "levels": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/level" }
+    },
+    "spaces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/space" }
+    },
+    "openings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/opening" }
+    },
+    "stations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/station" }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handedness", "upAxis", "forwardAxis"],
+      "properties": {
+        "handedness": { "enum": ["right", "left"] },
+        "upAxis": { "enum": ["x", "y", "z"] },
+        "forwardAxis": { "enum": ["x", "y", "z"] }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mode", "min", "max"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "mode": {
+          "enum": ["inside", "match"],
+          "description": "inside: measured AABB must lie within min/max. match: measured AABB must equal min/max within tolerance."
+        },
+        "scope": {
+          "enum": ["all", "entities"],
+          "description": "all measures every entity with geometry. entities measures the named list. Default entities when entities is present, otherwise all."
+        },
+        "entities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "CAD entity names to measure."
+        },
+        "min": { "$ref": "#/$defs/vec3" },
+        "max": { "$ref": "#/$defs/vec3" },
+        "toleranceM": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "elevationM"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "index": {
+          "type": "integer",
+          "description": "Optional CAD deck index. When present, spaces on that deck must sit on a declared elevation."
+        },
+        "elevationM": { "type": "number" }
+      }
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "level": {
+          "type": "integer",
+          "description": "CAD deck index. Required when the same space id appears on more than one level."
+        },
+        "heightM": { "type": "number", "exclusiveMinimum": 0 },
+        "min": { "$ref": "#/$defs/vec3" },
+        "max": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "level": { "type": "integer" },
+        "connects": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "clearWidthM": { "type": "number", "exclusiveMinimum": 0 },
+        "clearHeightM": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "station": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "entity", "axis", "positionM"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "entity": {
+          "type": "string",
+          "minLength": 1,
+          "description": "CAD entity name whose AABB midpoint on axis must equal positionM."
+        },
+        "axis": { "enum": ["x", "y", "z"] },
+        "positionM": { "type": "number" },
+        "toleranceM": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

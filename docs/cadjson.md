@@ -9,6 +9,7 @@ Cross-repo interchange contracts for Draft Studio (and later converters). **No C
 | `novolis.cad.layers` | `.cadlayers.json` | [`novolis.cad.layers.schema.json`](../schemas/cad/novolis.cad.layers.schema.json) | Reusable layer catalog (NCS / ISO 13567 / custom) |
 | `novolis.cad.shape` | `.cadshapejson` | [`novolis.cad.shape.schema.json`](../schemas/cad/novolis.cad.shape.schema.json) | Shared appearance / material metadata (no geometry) |
 | `novolis.cad.phys` | `.cadphys.json` | [`novolis.cad.phys.schema.json`](../schemas/cad/novolis.cad.phys.schema.json) | Extension: triangle meshes + colliders (sidecar or inline) |
+| `novolis.cadspec` | `.cadspec` | [`novolis.cadspec.schema.json`](../schemas/cad/novolis.cadspec.schema.json) | Bounds and inventory for a `.cadjson`. Envelopes, levels, spaces, openings, and stations. Does not generate geometry. |
 
 The Calypso examples are schema fixtures only. Books owns vessel design. Completed plans describe historical implementations.
 
@@ -25,6 +26,10 @@ Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calyps
 - Open `properties` bags for round-trip / app data
 
 **Do not** store `CompiledScene`, BVH, or GPU buffers in these files.
+
+### Cadspec bounds
+
+A `.cadspec` states the allowed envelope and required inventory for one `.cadjson`. `CadSpec.Check` / `novolis-cad cadspec` fail when measured geometry leaves those bounds. `inside` requires the AABB to lie within min/max. `match` requires equality within tolerance. Scope `all` measures every entity with geometry. Scope `entities` measures the named list. Spaces key by name and optional deck. Openings key by name and may state connects and clear size. Stations compare a named entity AABB midpoint on one axis. Emit writes measurements from the current document; design limits and stations still need to be stated.
 
 ## Authoring vs appearance vs tessellation
 
@@ -78,6 +83,11 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
   - `instance`: `prototypeId` + `transform`.
   - `arrayInstance`: linear (`counts`×`spacing`) or radial (`axis` + `stepRadians` + `counts[0]`).
   - `realization`: `instances` (shared mesh), `separateCopies` (distinct meshes), or `fusedSolid` (one compound mesh).
+- **`insert`** — placement of a self-contained unit file.
+  - Required: `source` (relative `.cadjson` path) and `transform` (`center`, optional yaw `rotationY` in radians). Scale stays 1.
+  - The unit file is an ordinary cadjson with its own origin. Resolve copies its entities into the parent, remaps ids, prefixes names, and applies the placement. Nested inserts resolve first.
+  - The published document is still one `.cadjson`. Consumers do not chase the relative file after resolve.
+  - `novolis-cad insert` writes the placement. `novolis-cad resolve` flattens it. `import --merge` copies a unit in immediately.
 - **`opening`** — door/hatch/window/ramp/iris/sliding placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional ship `deck` when the footprint is stored on the plan.
   - Required: `openingType`, `height`, `footprint`.
   - Optional: `hostWallId`, `connectsSides` (`["A","B"]`), legacy `swing` (radians), and `leaves[]`.
