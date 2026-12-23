@@ -15,7 +15,8 @@ CalypsoCad remains the freighter generator + CLI + thin host.
 | Inherit / Visible / Hidden | `Novolis.Cad.Visibility` | Extracted from Calypso |
 | Orthographic / section drawing | `Novolis.Cad.Drawing` | Extracted from Calypso |
 | Model generator contract | `Novolis.Cad.Generation` | New (`ICadModelGenerator`) |
-| Fluent Workplane authoring + compact query | `Novolis.Cad.Query` | Typed C# API over `.cadjson` with STL/OBJ/STEP/PNG/SVG export |
+| Fluent Workplane authoring + compact query | `Novolis.Cad.Query` | Typed C# API over `.cadjson` with STL/OBJ/STEP/PNG/SVG export, walkthrough, and Cycles stills |
+| Headless Cycles workers | `Novolis.Cad.Rendering` | Blender 5 photoreal stills and sequences; hosts launch C# `CadCycles.Render` |
 | DXF import and export | `Novolis.Cad.Dxf` | Architectural DXF ↔ walls, spaces, openings, tessellated solids |
 | Document session / commands / editor UI | `Novolis.Avalonia.Cad` | Exists (`CadDocumentSession`, `CadSessionService`, `CadEditorSurface`) |
 | Generic CAD Studio host | `novolis-apps/CadStudio` | Exists |
@@ -27,6 +28,7 @@ CalypsoCad remains the freighter generator + CLI + thin host.
 - **CalypsoCad** — thin composition: Avalonia.Cad services + Calypso `ICadModelGenerator` + Calypso overlays/CLI.
 - Interactive editing targets `CadEditorSurface` / `CadModelRenderer`.
 - Calypso Silk headless exporters remain Calypso tooling, not the generic viewport kernel.
+- Calypso Cycles stills (`--cycles`) are photoreal evidence. Silk curated stills remain the visual-gate contract.
 
 ## Gaps filled by this refactor
 

@@ -272,8 +272,8 @@ novolis-documents    →  one-column PDF writing. Math.Measure only. never Avalo
 ```
 
 ```text
-novolis-cad          →  Math only (Cad.Primitives, Cad.Blueprint, Cad.Evaluation, Cad.SceneBridge, Cad.Query)
-                         Avalonia-free .cadjson interchange + Cad→3D bridge + fluent query
+novolis-cad          →  Math only (Cad.Primitives, Cad.Blueprint, Cad.Evaluation, Cad.SceneBridge, Cad.Query, Cad.Rendering)
+                         Avalonia-free .cadjson interchange + Cad→3D bridge + fluent query + Cycles workers
                          Must not host mesh scene graphs (those are Novolis.Modeling.*)
 novolis-avalonia     →  Novolis.Avalonia.* UI controls and shells only
                          including Novolis.Avalonia.Modeling / Cad / Ship.Design
