@@ -44,6 +44,7 @@
       "items": { "$ref": "#/$defs/entity" }
     },
     "camera": { "$ref": "#/$defs/camera" },
+    "states": { "$ref": "#/$defs/documentStates" },
     "properties": { "$ref": "#/$defs/propertiesBag" }
   },
   "$defs": {
@@ -1152,6 +1153,48 @@
           }
         }
       ]
+    },
+    "documentStates": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Named CAD configurations and authored limits. Live pose still lives on leaves, travel, intensity, visibility, and mannequin joints.",
+      "properties": {
+        "current": { "type": "string" },
+        "named": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/namedState" }
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "limits": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stateLimit" }
+        }
+      }
+    },
+    "namedState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "values"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "values": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "stateLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
     }
   }
 }
