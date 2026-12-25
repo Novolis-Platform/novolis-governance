@@ -17,7 +17,9 @@ Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calyps
 
 ## Shared conventions
 
-- UTF-8 JSON, **camelCase**, indented
+- UTF-8 JSON, **camelCase**, indented objects, LF line endings
+- Number arrays (`meshVertices`, `meshIndices`, `points`, `color`, recipe bags, and other `number[]` fields) are written compactly on one line. Readers accept either compact or expanded arrays.
+- Omitted numeric defaults mean `0`. Omitted `visible` means `true`. `visible: false` is stored.
 - `format` + `schemaVersion` (both start at `1`)
 - Right-handed, **+Y up**, planar sketch on **XZ** (`y = 0`)
 - SI meters (`linearUnit: "meter"`, `unitScaleMeters`); document `angleUnit` is **radians**. Leaf `swing.minDegrees` / `maxDegrees` / `degrees` are **degrees**.
