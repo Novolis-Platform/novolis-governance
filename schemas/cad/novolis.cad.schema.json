@@ -522,9 +522,13 @@
             },
             "thickness": { "type": "number", "exclusiveMinimum": 0 },
             "height": { "type": "number", "exclusiveMinimum": 0 },
+            "level": {
+              "type": "integer",
+              "description": "Optional stacking index (−1, 0, +1, …). Save writes this key. Generic CAD also uses layers and world Y."
+            },
             "deck": {
               "type": "integer",
-              "description": "Optional ship stacking index (−1, 0, +1, …). Generic CAD uses layers and world Y."
+              "description": "Previous stacking-index key. Load accepts it; save writes level."
             },
             "sides": { "$ref": "#/$defs/wallSides" }
           }
@@ -545,9 +549,13 @@
               "items": { "$ref": "#/$defs/vec3" },
               "description": "Closed footprint (last point need not repeat first)"
             },
+            "level": {
+              "type": "integer",
+              "description": "Optional stacking index (−1, 0, +1, …). Save writes this key. Generic CAD also uses layers and world Y."
+            },
             "deck": {
               "type": "integer",
-              "description": "Optional ship stacking index (−1, 0, +1, …). Generic CAD uses layers and world Y."
+              "description": "Previous stacking-index key. Load accepts it; save writes level."
             },
             "height": {
               "type": "number",
@@ -715,7 +723,8 @@
           "properties": {
             "kind": { "const": "opening" },
             "openingType": { "type": "string", "enum": ["door", "hatch", "window", "ramp", "iris", "sliding"] },
-            "deck": { "type": "integer", "description": "Optional ship stacking index for the host wall. Generic CAD uses layers and world Y." },
+            "level": { "type": "integer", "description": "Optional stacking index for the host wall. Save writes this key. Generic CAD also uses layers and world Y." },
+            "deck": { "type": "integer", "description": "Previous stacking-index key. Load accepts it; save writes level." },
             "height": { "type": "number", "exclusiveMinimum": 0, "description": "Opening clear height (meters)." },
             "footprint": {
               "type": "array",

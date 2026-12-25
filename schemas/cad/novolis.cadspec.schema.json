@@ -93,7 +93,7 @@
         "id": { "type": "string", "minLength": 1 },
         "index": {
           "type": "integer",
-          "description": "Optional CAD deck index. When present, spaces on that deck must sit on a declared elevation."
+          "description": "Optional CAD level index. When present, spaces on that level must sit on a declared elevation."
         },
         "elevationM": { "type": "number" }
       }
@@ -106,7 +106,7 @@
         "id": { "type": "string", "minLength": 1 },
         "level": {
           "type": "integer",
-          "description": "CAD deck index. Required when the same space id appears on more than one level."
+          "description": "CAD level index. Required when the same space id appears on more than one level."
         },
         "heightM": { "type": "number", "exclusiveMinimum": 0 },
         "min": { "$ref": "#/$defs/vec3" },

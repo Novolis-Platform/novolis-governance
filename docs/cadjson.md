@@ -31,7 +31,7 @@ Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calyps
 
 ### Cadspec bounds
 
-A `.cadspec` states the allowed envelope and required inventory for one `.cadjson`. `CadSpec.Check` / `novolis-cad cadspec` fail when measured geometry leaves those bounds. `inside` requires the AABB to lie within min/max. `match` requires equality within tolerance. Scope `all` measures every entity with geometry. Scope `entities` measures the named list. Spaces key by name and optional deck. Openings key by name and may state connects and clear size. Stations compare a named entity AABB midpoint on one axis. Emit writes measurements from the current document; design limits and stations still need to be stated.
+A `.cadspec` states the allowed envelope and required inventory for one `.cadjson`. `CadSpec.Check` / `novolis-cad cadspec` fail when measured geometry leaves those bounds. `inside` requires the AABB to lie within min/max. `match` requires equality within tolerance. Scope `all` measures every entity with geometry. Scope `entities` measures the named list. Spaces key by name and optional level. Openings key by name and may state connects and clear size. Stations compare a named entity AABB midpoint on one axis. Emit writes measurements from the current document; design limits and stations still need to be stated.
 
 ## Authoring vs appearance vs tessellation
 
@@ -39,17 +39,17 @@ Sketch and solids stay **analytic** in `.cadjson` (lines, circles, boxes, **NURB
 
 ### Walls and spaces (two-sided interiors)
 
-- **`wall`** — directed baseline (`a`/`b` or `points`), `thickness`, `height`. Optional `sides.a` / `sides.b` each carry a `shapeId`. Optional ship `deck` stacks plan geometry; generic CAD stores world Y.
+- **`wall`** — directed baseline (`a`/`b` or `points`), `thickness`, `height`. Optional `sides.a` / `sides.b` each carry a `shapeId`. Optional `level` stacks plan geometry; generic CAD stores world Y. Load also accepts the previous key `deck`.
   - **Side A** = left of the directed baseline looking along `a→b` with world up `+Y` (right-hand rule). **Side B** = opposite.
   - Interior cameras pick the face whose outward normal points into the active space.
   - Fallback: entity `shapeId` / `color` / `material` when a side is omitted.
-- **`space`** — closed footprint `points[]`, clear `height`, optional `floorShapeId` / `ceilingShapeId`. Used for zone fills and interior eye placement (centroid + eye height). Optional ship `deck` stacks plan geometry; generic CAD stores world Y.
+- **`space`** — closed footprint `points[]`, clear `height`, optional `floorShapeId` / `ceilingShapeId`. Used for zone fills and interior eye placement (centroid + eye height). Optional `level` stacks plan geometry; generic CAD stores world Y. Load also accepts the previous key `deck`.
 
 Document `properties` conventions for multi-deck ships: `deckSpacingMeters`, `shipLoaMeters`, `beamMeters`, `heightMeters`.
 
 ### Layers, spaces, and tags (include / exclude)
 
-Hierarchy (`parentId`) is one grouping. Drawings and 3D renders also include or exclude on three independent axes:
+Hierarchy (`parentId`, and optional `properties.semanticRegistry` assemblies/parts) is one grouping. Drawings and 3D renders also include or exclude on three independent axes:
 
 | Axis | cadjson |
 | --- | --- |
@@ -90,7 +90,7 @@ These additions keep `.cadjson` forward-compatible: apps may *store* the operati
   - The unit file is an ordinary cadjson with its own origin. Resolve copies its entities into the parent, remaps ids, prefixes names, and applies the placement. Nested inserts resolve first.
   - The published document is still one `.cadjson`. Consumers do not chase the relative file after resolve.
   - `novolis-cad insert` writes the placement. `novolis-cad resolve` flattens it. `import --merge` copies a unit in immediately.
-- **`opening`** — door/hatch/window/ramp/iris/sliding placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional ship `deck` when the footprint is stored on the plan.
+- **`opening`** — door/hatch/window/ramp/iris/sliding placed as a footprint (`footprint[]` polygon). Elevation comes from the footprint Y, or from optional `level` when the footprint is stored on the plan. Load also accepts the previous key `deck`.
   - Required: `openingType`, `height`, `footprint`.
   - Optional: `hostWallId`, `connectsSides` (`["A","B"]`), legacy `swing` (radians), and `leaves[]`.
   - A **door** is the opening assembly. Each **leaf** is a moving panel with `hinge`, `latch`, `hand` (`left`|`right`|`bottom`), `face` (`in`|`out`), and **swing**. Swing `mode` is `swing` (axis, direction, degrees, `0` closed) or `slide` (`travelMeters` and `percent`, `0` closed). Classic doors use one vertical-hinge leaf. French doors use two opposite leaves. A Bradley-style rear ramp is one bottom-hinged leaf about the sill. A single slider is one leaf. A double slider is two leaves that park opposite.
