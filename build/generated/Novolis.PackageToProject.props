@@ -337,6 +337,9 @@
     <NovolisPackageProject Include="Novolis.Cad.Query">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Query\Novolis.Cad.Query.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Cad.Raylib">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Raylib\Novolis.Cad.Raylib.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Cad.Rendering">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Rendering\Novolis.Cad.Rendering.csproj</ProjectPath>
     </NovolisPackageProject>
@@ -730,6 +733,9 @@
     <NovolisPackageProject Include="Novolis.Markup.Markdown.Rendering">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-markup\src\Novolis.Markup.Markdown.Rendering\Novolis.Markup.Markdown.Rendering.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Markup.Markdown.Site">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-markup\src\Novolis.Markup.Markdown.Site\Novolis.Markup.Markdown.Site.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Markup.Mermaid">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-markup\src\Novolis.Markup.Mermaid\Novolis.Markup.Mermaid.csproj</ProjectPath>
     </NovolisPackageProject>
@@ -936,6 +942,9 @@
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Raylib.Runtime">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-raylib\src\Novolis.Raylib.Runtime\Novolis.Raylib.Runtime.csproj</ProjectPath>
+    </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Raylib.Scene">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-raylib\src\Novolis.Raylib.Scene\Novolis.Raylib.Scene.csproj</ProjectPath>
     </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Raylib.Testing">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-raylib\src\Novolis.Raylib.Testing\Novolis.Raylib.Testing.csproj</ProjectPath>

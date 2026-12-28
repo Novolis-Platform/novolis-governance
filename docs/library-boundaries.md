@@ -186,7 +186,7 @@ Separate repo and dependency island. Owns **CPU framebuffer production** (ray tr
 
 ### `novolis-raylib`
 
-Separate repo and dependency island. Owns host loop, draw, input bindings, GPU types (e.g. `Camera3D`).
+Separate repo and dependency island. Owns host loop, draw, input bindings, GPU types (e.g. `Camera3D`), and `Novolis.Raylib.Scene` for CAD-agnostic GPU meshes, lights, camera moves, stills, and video.
 
 | Rule | Detail |
 |------|--------|
