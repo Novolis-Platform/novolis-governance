@@ -10,6 +10,7 @@ Cross-repo interchange contracts for Draft Studio (and later converters). **No C
 | `novolis.cad.shape` | `.cadshapejson` | [`novolis.cad.shape.schema.json`](../schemas/cad/novolis.cad.shape.schema.json) | Shared appearance / material metadata (no geometry) |
 | `novolis.cad.phys` | `.cadphys.json` | [`novolis.cad.phys.schema.json`](../schemas/cad/novolis.cad.phys.schema.json) | Extension: triangle meshes + colliders (sidecar or inline) |
 | `novolis.cadspec` | `.cadspec` | [`novolis.cadspec.schema.json`](../schemas/cad/novolis.cadspec.schema.json) | Bounds and inventory for a `.cadjson`. Envelopes, levels, spaces, openings, and stations. Does not generate geometry. |
+| `novolis.cad.atlas` | `.cadatlas.json` | [`novolis.cad.atlas.schema.json`](../schemas/cad/novolis.cad.atlas.schema.json) | Drawing-set companion: isolated sheet subjects, crops, bands, PNG and SVG pairs. Does not generate geometry. See [cad-atlas.md](./cad-atlas.md). |
 
 The Calypso examples are schema fixtures only. Books owns vessel design. Completed plans describe historical implementations.
 
@@ -26,6 +27,7 @@ Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calyps
 - Vectors as `number[3]` = `[x, y, z]`; quaternions `[x, y, z, w]`
 - Stable UUID entity / layer / shape / mesh ids
 - Open `properties` bags for round-trip / app data
+- Optional first-class `selections`: named working sets of entity ids. Readers also accept `properties.selections`.
 
 **Do not** store `CompiledScene`, BVH, or GPU buffers in these files.
 
@@ -156,6 +158,7 @@ Optional `layersDocument` points at a `.cadlayers.json` catalog. Document `layer
 .cadjson  →  Novolis.Cad.SceneBridge.ToSceneDocument / SaveNov3dJson  →  .nov3djson (Novolis.Modeling.Scene)
 .cadjson  →  (parametric tessellate in app)  →  SceneBuilder / CompiledScene
 .cadjson  →  CadBlueprintProjector  →  .cadblueprint.json  →  smart HTML sheets (optional)
+.cadjson  +  .cadatlas.json  →  Novolis.Cad.Atlas  →  PNG and SVG sheet pairs
 .cadjson  ↔  STL / OBJ / tessellated STEP / DXF
 ```
 

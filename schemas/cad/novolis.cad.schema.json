@@ -45,6 +45,14 @@
     },
     "camera": { "$ref": "#/$defs/camera" },
     "states": { "$ref": "#/$defs/documentStates" },
+    "selections": {
+      "type": "object",
+      "description": "Named working sets. Each key is a selection name; each value is the entity ids in that set. Readers also accept the older properties.selections bag.",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/uuid" }
+      }
+    },
     "properties": { "$ref": "#/$defs/propertiesBag" }
   },
   "$defs": {

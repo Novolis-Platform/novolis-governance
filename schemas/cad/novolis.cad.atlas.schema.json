@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://novolis.dev/schemas/cad/novolis.cad.atlas.schema.json",
+  "title": "novolis.cad.atlas",
+  "description": "Drawing-set companion for a novolis.cad document. An atlas declares isolated sheet subjects, crops, bands, and PNG plus SVG outputs. It does not generate geometry. File extension: .cadatlas.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "name", "document"],
+  "properties": {
+    "format": { "const": "novolis.cad.atlas" },
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "document": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative path to the .cadjson document, resolved from the atlas directory."
+    },
+    "spec": {
+      "type": "string",
+      "description": "Optional relative path to a .cadspec bounds file."
+    },
+    "title": { "type": "string" },
+    "stationOriginM": {
+      "type": "number",
+      "description": "Optional origin used to convert a model axis position into a station readout."
+    },
+    "stationAxis": { "enum": ["x", "y", "z"], "default": "z" },
+    "omitProperties": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Skip entities that carry any of these property keys."
+    },
+    "includeMeshes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Named mesh entities to include even when they are absent from the collider set."
+    },
+    "palette": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/paletteRule" }
+    },
+    "defaultColor": { "type": "integer", "minimum": 0 },
+    "shadeNoiseRgb": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "When a shaded ISO uses this RGB, apply deterministic cell noise so a flat finish reads as a patterned surface."
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "enum": ["png", "svg"] },
+      "default": ["png", "svg"]
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "text"],
+        "properties": {
+          "name": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "callouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entity", "text"],
+        "properties": {
+          "entity": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "alwaysLabelSpaces": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Space names labeled on every deck plan, in addition to spaces on the band level."
+    },
+    "stationTicks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "number" },
+        "to": { "type": "number" },
+        "step": { "type": "number", "exclusiveMinimum": 0 },
+        "caption": { "type": "string" }
+      }
+    },
+    "sheets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sheet" }
+    },
+    "expand": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/expand" }
+    },
+    "steps": {
+      "type": "array",
+      "description": "Optional ordered mix of sheets and expanders. When present, this order is the drawing register.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sheet": { "$ref": "#/$defs/sheet" },
+          "expand": { "$ref": "#/$defs/expand" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "paletteRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "namePrefix": { "type": "string" },
+        "nameContains": { "type": "string" },
+        "nameEquals": { "type": "string" },
+        "rgb": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["rgb"]
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "namePrefix": { "type": "array", "items": { "type": "string" } },
+        "nameContains": { "type": "array", "items": { "type": "string" } },
+        "nameSuffix": { "type": "array", "items": { "type": "string" } },
+        "nameEquals": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "layers": { "type": "array", "items": { "type": "string" } },
+        "spaces": { "type": "array", "items": { "type": "string" } },
+        "assemblies": { "type": "array", "items": { "type": "string" } },
+        "entityIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+        "hasProperty": { "type": "array", "items": { "type": "string" } },
+        "level": { "type": "integer" },
+        "any": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/filter" }
+        }
+      }
+    },
+    "crop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": { "$ref": "#/$defs/vec3" },
+        "max": { "$ref": "#/$defs/vec3" },
+        "entity": { "type": "string" },
+        "padMin": { "$ref": "#/$defs/vec3" },
+        "padMax": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "band": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "axis": { "enum": ["x", "y", "z"] },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "floor": { "type": "number" },
+        "height": { "type": "number" }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "axis": { "enum": ["x", "y", "z"] },
+        "offset": { "type": "number" },
+        "station": { "type": "number" }
+      }
+    },
+    "sheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group", "title", "subject"],
+      "properties": {
+        "id": { "type": "string" },
+        "group": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "subject": {
+          "enum": ["all", "space", "assembly", "selection", "entities", "classification"]
+        },
+        "selection": { "type": "string" },
+        "space": { "type": "string" },
+        "assembly": { "type": "string" },
+        "entities": { "type": "array", "items": { "type": "string" } },
+        "include": { "$ref": "#/$defs/filter" },
+        "exclude": { "$ref": "#/$defs/filter" },
+        "omitProperties": { "type": "array", "items": { "type": "string" } },
+        "crop": { "$ref": "#/$defs/crop" },
+        "cropRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "match": { "$ref": "#/$defs/filter" },
+              "crop": { "$ref": "#/$defs/crop" },
+              "padMin": { "$ref": "#/$defs/vec3" },
+              "padMax": { "$ref": "#/$defs/vec3" },
+              "maxX": { "type": "number" },
+              "minX": { "type": "number" }
+            }
+          }
+        },
+        "band": { "$ref": "#/$defs/band" },
+        "section": { "$ref": "#/$defs/section" },
+        "layout": { "enum": ["standard", "deck", "station", "equipment", "iso", "passage"] },
+        "note": { "type": "string" },
+        "whenProperty": { "type": "string" },
+        "module": { "$ref": "#/$defs/module" },
+        "passage": { "$ref": "#/$defs/passage" },
+        "hold": { "$ref": "#/$defs/hold" },
+        "requireCount": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "requireNames": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lidNamePrefixes": { "type": "array", "items": { "type": "string" } },
+        "lidPadMin": { "$ref": "#/$defs/vec3" },
+        "lidPadMax": { "$ref": "#/$defs/vec3" },
+        "doorNameSuffix": { "type": "string" },
+        "rotorNameSuffix": { "type": "string" },
+        "openingProperty": { "type": "string" },
+        "frameNamePrefix": { "type": "string" },
+        "framePad": { "$ref": "#/$defs/vec3" },
+        "cropNamePrefix": { "type": "array", "items": { "type": "string" } },
+        "cropNameContains": { "type": "array", "items": { "type": "string" } },
+        "requireNameContains": { "type": "string" },
+        "requireNamePrefix": { "type": "string" },
+        "requireNamePrefixCount": { "type": "integer" }
+      }
+    },
+    "passage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sheetNamePrefix": { "type": "string" },
+        "sheetExcludeContains": { "type": "string" },
+        "padMin": { "$ref": "#/$defs/vec3" },
+        "padMax": { "$ref": "#/$defs/vec3" },
+        "side": { "type": "boolean" },
+        "xMin": { "type": "number" },
+        "xMax": { "type": "number" },
+        "excludeNamePrefix": { "type": "array", "items": { "type": "string" } },
+        "excludeNameContains": { "type": "array", "items": { "type": "string" } },
+        "excludeNameSuffix": { "type": "array", "items": { "type": "string" } },
+        "faceTopMaxX": { "type": "number" },
+        "faceTopMinX": { "type": "number" },
+        "requireProperty": { "type": "string" },
+        "postNameContains": { "type": "string" },
+        "postNameSuffix": { "type": "string" },
+        "postCount": { "type": "integer" }
+      }
+    },
+    "hold": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "omitProperties": { "type": "array", "items": { "type": "string" } },
+        "excludeNamePrefix": { "type": "array", "items": { "type": "string" } },
+        "cropNamePrefix": { "type": "string" },
+        "crop": { "$ref": "#/$defs/crop" }
+      }
+    },
+    "expand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["selections", "assemblies", "stations", "bands"] },
+        "group": { "type": "string" },
+        "defaultGroup": { "type": "string" },
+        "defaultNote": { "type": "string" },
+        "groupIfTitleContains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["contains", "group"],
+            "properties": {
+              "contains": { "type": "string" },
+              "group": { "type": "string" }
+            }
+          }
+        },
+        "omitProperties": { "type": "array", "items": { "type": "string" } },
+        "property": { "type": "string" },
+        "values": { "type": "array", "items": { "type": "string" } },
+        "originM": { "type": "number" },
+        "axis": { "enum": ["x", "y", "z"] },
+        "bands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "floor"],
+            "properties": {
+              "title": { "type": "string" },
+              "floor": { "type": "number" },
+              "height": { "type": "number" },
+              "level": { "type": "integer" }
+            }
+          }
+        },
+        "recipes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/recipe" }
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "whenNameSuffix": { "type": "array", "items": { "type": "string" } },
+        "whenHasNamePrefix": { "type": "array", "items": { "type": "string" } },
+        "whenHasNameContains": { "type": "array", "items": { "type": "string" } },
+        "group": { "type": "string" },
+        "layout": { "enum": ["standard", "deck", "station", "equipment", "iso", "passage"] },
+        "module": { "$ref": "#/$defs/module" },
+        "passage": { "$ref": "#/$defs/passage" },
+        "hold": { "$ref": "#/$defs/hold" },
+        "also": { "$ref": "#/$defs/sheet" }
+      }
+    }
+  }
+}

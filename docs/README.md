@@ -15,6 +15,7 @@ Published docs: [https://novolis-platform.github.io/.github/novolis-governance/]
 | [avalonia-composition-grain.md](avalonia-composition-grain.md) | avalonia-composition-grain |
 | [bootstrap-gate-assessment.md](bootstrap-gate-assessment.md) | bootstrap-gate-assessment |
 | [cadjson.md](cadjson.md) | cadjson |
+| [cad-atlas.md](cad-atlas.md) | Cad atlas companion (`novolis.cad.atlas`) — drawing-set sheets as PNG and SVG |
 | [smart-blueprint.md](smart-blueprint.md) | CadBlueprint companion (`novolis.cad.blueprint`) — walls/interiors/exteriors/openings + smart HTML sheets |
 | [contribution-policy.md](contribution-policy.md) | contribution-policy |
 | [coverage-report.md](coverage-report.md) | coverage-report |

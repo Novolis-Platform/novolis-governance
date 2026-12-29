@@ -310,6 +310,9 @@
     <NovolisPackageProject Include="Novolis.Blazor.Mermaid">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-blazor\src\Novolis.Blazor.Mermaid\Novolis.Blazor.Mermaid.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Cad.Atlas">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Atlas\Novolis.Cad.Atlas.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Cad.Blueprint">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-cad\src\Novolis.Cad.Blueprint\Novolis.Cad.Blueprint.csproj</ProjectPath>
     </NovolisPackageProject>
