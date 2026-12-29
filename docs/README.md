@@ -33,6 +33,7 @@ Published docs: [https://novolis-platform.github.io/.github/novolis-governance/]
 | [gpr-maintenance.md](gpr-maintenance.md) | gpr-maintenance |
 | [inertial-frame-stack-spec.md](inertial-frame-stack-spec.md) | inertial-frame-stack-spec |
 | [library-boundaries.md](library-boundaries.md) | library-boundaries |
+| [scene-studio-boundaries.md](scene-studio-boundaries.md) | CAD Studio, Asset Studio, 4D Studio, and Ship document ownership |
 | [library-vs-cli.md](library-vs-cli.md) | library-vs-cli |
 | [local-nuget-development.md](local-nuget-development.md) | local-nuget-development |
 | [maintainer-guide.md](maintainer-guide.md) | maintainer-guide |
