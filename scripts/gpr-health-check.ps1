@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   Runs:
-    Remote (unless -SkipRemote):
+    Remote (only with -Remote or -CheckBrokenDeps; skipped by default):
       1. gpr-remote-health.cs (one inventory pass: overview counts + junk versions)
       2. gpr-find-broken-deps.ps1 (only with -CheckBrokenDeps; slow)
     Local (unless -SkipLocal):
@@ -20,8 +20,12 @@
 .PARAMETER Org
   GitHub organization (default Novolis-Platform).
 
+.PARAMETER Remote
+  Run GitHub Packages inventory. Requires at least 1000 REST requests remaining.
+  Default is local-only so a routine check cannot exhaust the shared hourly quota.
+
 .PARAMETER SkipRemote
-  Skip GitHub Packages API checks (local Directory.Packages / csproj only).
+  Skip GitHub Packages API checks (local Directory.Packages / csproj only). Default.
 
 .PARAMETER SkipLocal
   Skip local checkout scans (GPR only).
@@ -33,10 +37,12 @@
 .EXAMPLE
   pwsh -File novolis-governance/scripts/gpr-health-check.ps1
   pwsh -File novolis-governance/scripts/gpr-health-check.ps1 -SkipRemote
+  pwsh -File novolis-governance/scripts/gpr-health-check.ps1 -Remote
   pwsh -File novolis-governance/scripts/gpr-health-check.ps1 -CheckBrokenDeps
 #>
 param(
     [string]$Org = 'Novolis-Platform',
+    [switch]$Remote,
     [switch]$SkipRemote,
     [switch]$SkipLocal,
     [switch]$CheckBrokenDeps
@@ -67,7 +73,9 @@ function Invoke-Check {
 
 $scripts = $PSScriptRoot
 
-if (-not $SkipRemote) {
+$runRemote = ($Remote -or $CheckBrokenDeps) -and -not $SkipRemote
+
+if ($runRemote) {
     Write-Host ''
     Write-Host '=== gpr-remote-health ===' -ForegroundColor Cyan
     & dotnet run --file (Join-Path $scripts 'gpr-remote-health.cs') -- --org $Org

@@ -44,8 +44,8 @@ exception must be added deliberately to that script and documented here.
 ## GPR maintenance
 
 ```powershell
-pwsh -File D:\novolis\novolis-governance\scripts\gpr-health-check.ps1
 pwsh -File D:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemote
+pwsh -File D:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -Remote
 ```
 
 Covers: junk versions, build-line floats, local folder feeds, stale package ids

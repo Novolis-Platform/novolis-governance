@@ -24,7 +24,7 @@ for (var i = 0; i < args.Length; i++)
 }
 
 NovolisGpr.AssertGh();
-NovolisGpr.EnsureQuota(700);
+NovolisGpr.EnsureQuota(1000);
 var token = NovolisGpr.AuthToken();
 Console.WriteLine($"Loading package inventory for {org}...");
 var packages = NovolisGpr.ListPackages(org);

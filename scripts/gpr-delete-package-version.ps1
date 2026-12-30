@@ -49,6 +49,7 @@ if ($WhatIf) {
     exit 0
 }
 
+Assert-NovolisGhQuota -MinimumRemaining 250
 gh api --method DELETE "orgs/$Org/packages/nuget/$Package/versions/$($v.id)"
 if ($LASTEXITCODE -ne 0) {
     throw "Failed to delete $label"

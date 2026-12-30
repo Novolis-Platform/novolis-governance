@@ -4,6 +4,10 @@ using System.Text.Json;
 static class NovolisGpr
 {
     private const string InventoryCache = "30m";
+    private const int CoreFloor = 250;
+    private static int _cachedRemaining = -1;
+    private static long _cachedReset;
+    private static DateTime _cachedAtUtc = DateTime.MinValue;
 
     public static void AssertGh()
     {
@@ -21,12 +25,18 @@ static class NovolisGpr
 
     public static (int Remaining, long ResetUnix) ReadRateLimit()
     {
+        if (_cachedRemaining >= 0 && (DateTime.UtcNow - _cachedAtUtc) < TimeSpan.FromSeconds(15))
+            return (_cachedRemaining, _cachedReset);
+
         var (code, stdout, stderr) = CaptureGh("api", "rate_limit", "--jq", "{remaining:.resources.core.remaining,reset:.resources.core.reset}");
         if (code != 0)
             ThrowGhFailure("rate_limit", stderr, stdout);
         using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(stdout) ? "{}" : stdout);
         var remaining = doc.RootElement.TryGetProperty("remaining", out var rem) ? rem.GetInt32() : 0;
         var reset = doc.RootElement.TryGetProperty("reset", out var rst) ? rst.GetInt64() : 0;
+        _cachedRemaining = remaining;
+        _cachedReset = reset;
+        _cachedAtUtc = DateTime.UtcNow;
         return (remaining, reset);
     }
 
@@ -100,6 +110,7 @@ static class NovolisGpr
 
     public static (int Exit, string Stdout, string Stderr) CaptureGh(params string[] arguments)
     {
+        GuardSpend(arguments);
         var psi = new ProcessStartInfo("gh")
         {
             RedirectStandardOutput = true,
@@ -113,11 +124,14 @@ static class NovolisGpr
         var stdout = p.StandardOutput.ReadToEnd();
         var stderr = p.StandardError.ReadToEnd();
         p.WaitForExit();
+        if (!IsQuotaFree(arguments) && _cachedRemaining > 0)
+            _cachedRemaining--;
         return (p.ExitCode, stdout, stderr);
     }
 
     public static int RunGh(params string[] arguments)
     {
+        GuardSpend(arguments);
         var psi = new ProcessStartInfo("gh")
         {
             RedirectStandardOutput = true,
@@ -131,7 +145,26 @@ static class NovolisGpr
         p.StandardOutput.ReadToEnd();
         p.StandardError.ReadToEnd();
         p.WaitForExit();
+        if (!IsQuotaFree(arguments) && _cachedRemaining > 0)
+            _cachedRemaining--;
         return p.ExitCode;
+    }
+
+    private static void GuardSpend(string[] arguments)
+    {
+        if (IsQuotaFree(arguments))
+            return;
+        EnsureQuota(CoreFloor);
+    }
+
+    private static bool IsQuotaFree(string[] arguments)
+    {
+        if (arguments.Length == 0)
+            return false;
+        if (string.Equals(arguments[0], "auth", StringComparison.OrdinalIgnoreCase))
+            return true;
+        return string.Equals(arguments[0], "api", StringComparison.OrdinalIgnoreCase)
+            && arguments.Any(a => string.Equals(a, "rate_limit", StringComparison.OrdinalIgnoreCase));
     }
 
     private static void ThrowGhFailure(string action, string stderr, string stdout)

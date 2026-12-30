@@ -13,6 +13,23 @@ function Assert-GhCli {
     }
 }
 
+function Assert-NovolisGhQuota {
+    param([int]$MinimumRemaining = 250)
+
+    $raw = & gh api rate_limit --jq '{remaining:.resources.core.remaining,reset:.resources.core.reset}' 2>&1
+    $text = ($raw | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not read GitHub quota before a spending call. $text"
+    }
+    $quota = $text | ConvertFrom-Json
+    $remaining = [int]$quota.remaining
+    if ($remaining -ge $MinimumRemaining) {
+        return
+    }
+    $resetAt = [DateTimeOffset]::FromUnixTimeSeconds([int64]$quota.reset).UtcDateTime
+    throw "GitHub REST quota remaining is $remaining, need $MinimumRemaining. Reset at $($resetAt.ToString('yyyy-MM-dd HH:mm:ss')) UTC. Do not retry until then."
+}
+
 function Invoke-NovolisGhApi {
     param(
         [Parameter(Mandatory)]
@@ -21,6 +38,7 @@ function Invoke-NovolisGhApi {
         [string]$Action
     )
 
+    Assert-NovolisGhQuota
     $output = & gh api --cache 30m $Endpoint 2>&1
     $text = ($output | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) {
@@ -39,6 +57,7 @@ function Get-NovolisGprPackages {
     )
 
     Assert-GhCli
+    Assert-NovolisGhQuota -MinimumRemaining 1000
     $all = [System.Collections.Generic.List[object]]::new()
     $page = 1
     do {

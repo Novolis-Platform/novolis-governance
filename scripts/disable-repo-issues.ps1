@@ -14,6 +14,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'lib\Gpr.ps1')
+Assert-NovolisGhQuota -MinimumRemaining 250
 $issueBody = @"
 Cross-repo Novolis work is tracked in the governance work ledger:
 
@@ -34,12 +36,14 @@ foreach ($repo in $repos) {
     if ($DryRun -or -not $PSCmdlet.ShouldProcess($full, 'Disable issues and discussions')) {
         Write-Host "  (dry-run) would disable has_issues/has_discussions"
     } else {
+        Assert-NovolisGhQuota -MinimumRemaining 250
         gh api -X PATCH "repos/$full" -f has_issues=false -f has_discussions=false | Out-Null
         Write-Host "  disabled issues + discussions"
     }
 
     $openIssues = @()
     try {
+        Assert-NovolisGhQuota -MinimumRemaining 250
         $openIssues = gh api "repos/$full/issues?state=open&per_page=100" --paginate |
             ConvertFrom-Json |
             Where-Object { -not $_.pull_request }

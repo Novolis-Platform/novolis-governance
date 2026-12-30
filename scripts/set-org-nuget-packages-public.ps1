@@ -37,9 +37,13 @@ if (-not (gh auth status 2>&1 | Out-String).Contains('read:packages')) {
     Write-Host 'Tip: gh auth refresh -h github.com -s read:packages' -ForegroundColor Yellow
 }
 
+. (Join-Path $PSScriptRoot 'lib\Gpr.ps1')
+Assert-NovolisGhQuota -MinimumRemaining 250
+
 $page = 1
 $all = [System.Collections.Generic.List[object]]::new()
 do {
+    Assert-NovolisGhQuota -MinimumRemaining 250
     $json = gh api --cache 30m "orgs/$Org/packages?package_type=nuget&per_page=100&page=$page"
     $packages = $json | ConvertFrom-Json
     if (-not $packages -or @($packages).Count -eq 0) { break }
