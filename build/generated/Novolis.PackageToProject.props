@@ -268,6 +268,9 @@
     <NovolisPackageProject Include="Novolis.Avalonia.Raylib">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-avalonia\src\Novolis.Avalonia.Raylib\Novolis.Avalonia.Raylib.csproj</ProjectPath>
     </NovolisPackageProject>
+    <NovolisPackageProject Include="Novolis.Avalonia.Render">
+      <ProjectPath>$(NovolisLibraryRoot)\novolis-avalonia\src\Novolis.Avalonia.Render\Novolis.Avalonia.Render.csproj</ProjectPath>
+    </NovolisPackageProject>
     <NovolisPackageProject Include="Novolis.Avalonia.Rendering">
       <ProjectPath>$(NovolisLibraryRoot)\novolis-avalonia\src\Novolis.Avalonia.Rendering\Novolis.Avalonia.Rendering.csproj</ProjectPath>
     </NovolisPackageProject>
