@@ -1,28 +1,34 @@
 # Scene studio boundaries
 
-Product contract for CAD Studio, Asset Studio, 4D Studio, and Ship. New mesh DCC, scene staging, and shader-graph work lands in the host that owns that document.
+Product contract for CAD Studio, Asset Studio, 4D Studio, and Ship. Model geometry stays in CAD Studio. Staging and rendering land in 4D Studio. Shader graphs land in Asset Studio.
 
 ## Authorities
 
 | Host | Owns | Document | Does not own |
 | --- | --- | --- | --- |
-| CAD Studio | Sketch, features, assemblies, isolate, drawings, cadspec, Draft 3D mesh preview | `.cadjson` | Shader graphs, look assignment, mesh DCC, scene timeline, vessel lock |
-| Asset Studio | Material and coating recipes, layers, exposed parameters, look preview | `.novmaterial.json` | Scenes, CAD features, cameras, animation, asset assemblies |
-| 4D Studio | Scene authoring: CAD links, native meshes, look instances, lights, cameras, later time | `.nov3djson` | B-rep history, shader compilation, ship lock |
+| CAD Studio | Sketch, features, assemblies, isolate, drawings, cadspec, Draft 3D mesh preview | `.cadjson` | Shader graphs, look assignment, mesh DCC, stage animation, vessel lock |
+| Asset Studio | Material and coating recipes, layers, exposed parameters, look preview | `.novmaterial.json` | Stages, CAD features, cameras, animation, asset assemblies |
+| 4D Studio | Stage authoring: linked models, stage cameras, stage lights, environment, look instances, animation, render | `.stagejson` | B-rep history, mesh modelling, shader compilation, ship lock |
 | Ship | Vessel arrangement and lock | `.shipjson` | Generic CAD or DCC as the source of truth |
 
 Ship stays on `.shipjson`. CAD Studio may still open Ship as an explicit projection. This contract does not split Ship Designer into its own app.
 
 ## Combination
 
-The scene is the combination document. 4D Studio authors `.nov3djson` and combines:
+The stage is the combination document. 4D Studio authors `.stagejson` and combines:
 
-- CAD tessellation linked from `.cadjson` through `Novolis.Cad.SceneBridge`
-- Native meshes, generators, and modifiers from `Novolis.Modeling.Scene`
+- Linked `.cadjson` models tessellated through `Novolis.Cad.SceneBridge`
+- Stage cameras (CAD cameras stay in the `.cadjson`)
+- Stage lights, sun, ambient, and skybox
+- Model fixture lamps that belong to the linked CAD
 - Look instances: Visual recipe id plus exposed parameter overrides
-- Lights, cameras, and later scene tracks
+- Animation: placement, paths, light intensity, and model state such as hatch open
 
-CAD Studio may keep a read-only or refreshable shaded publication preview of the current CAD document. Draft 3D and CAD stills are the mesh preview: they shade a simple mesh from the stock albedo already stored on each part. Shell plates, the inner mould, and visual finish stay in the tree and draw when isolated. Hull-hidden, isolate, and slice views stay on that same mesh preview. Decals, hull artwork, PBR, and other dressing belong in 4D Studio.
+A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one object. Refresh models retessellates and keeps placement, looks, lights, and animation.
+
+CAD Studio keeps Plan, Draft 3D, and Simulation for the open model. Draft 3D and CAD stills are the mesh preview: they shade a simple mesh from the stock albedo already stored on each part. Shell plates, the inner mould, and visual finish stay in the tree and draw when isolated. Hull-hidden, isolate, and slice views stay on that same mesh preview. Decals, hull artwork, PBR, dressing, staging, and shot rendering belong in 4D Studio.
+
+`.nov3djson` remains the tessellated mesh-graph dump from CAD export. 4D Studio can open that dump and treat it as a stage.
 
 ## Looks
 
@@ -34,14 +40,15 @@ CAD Studio shows the assigned stock or coating name as read-only text. 4D Studio
 
 | Handoff | From | To | Rule |
 | --- | --- | --- | --- |
-| Tessellate / link | `.cadjson` | `.nov3djson` | SceneBridge stays one-way. Scene stores source path, content stamp, and entity ids. |
-| Refresh CAD link | CAD Studio save | 4D Studio | Retessellate linked nodes. Keep scene placement, looks, lights, and native meshes. |
-| Assign look | Asset Studio recipe | Scene mesh | Store recipe id plus instance overrides. Resolve at preview and render. |
+| Link model | `.cadjson` | `.stagejson` | SceneBridge stays one-way. The stage stores source path, content stamp, entity ids, placement, and instance state. CAD cameras are not imported. |
+| Refresh models | CAD Studio save | 4D Studio | Retessellate linked models. Keep stage placement, looks, lights, cameras, and animation. |
+| Model state | Stage animation | Linked model | Hatch open, slide, travel, and lamp intensity are instance overrides. The `.cadjson` stays the authored model. |
+| Assign look | Asset Studio recipe | Stage mesh | Store recipe id plus instance overrides. Resolve at preview and render. |
 | Edit look | 4D Attributes | Asset Studio | Override exposed parameters. Graph surgery opens Asset Studio. |
-| Bake for export | Scene plus recipes | STL / glTF / stills | Lower looks through Visual adapters. Record exact versus baked. |
-| Ship projection | `.shipjson` | CAD or scene | Explicit import. Ship lock remains authoritative. |
+| Bake for export | Stage plus recipes | STL / glTF / stills | Lower looks through Visual adapters. Record exact versus baked. |
+| Ship projection | `.shipjson` | CAD or stage | Explicit import. Ship lock remains authoritative. |
 
-Scene mesh edits never rewrite fillets or hole diameters. CAD feature edits stay in CAD Studio.
+Stage work never rewrites fillets or hole diameters. CAD feature edits stay in CAD Studio.
 
 ## Shared
 
@@ -52,7 +59,7 @@ Scene mesh edits never rewrite fillets or hole diameters. CAD feature edits stay
 
 ## Keep
 
-- `Novolis.Cad.SceneBridge` as the CAD-to-scene tessellation authority
+- `Novolis.Cad.SceneBridge` as the CAD-to-mesh tessellation authority
 - `Novolis.Modeling.Scene` as the renderer-neutral combination document
 - `VisualRecipe` as the canonical look; stack, graph, and inspector stay projections of one recipe
 - Shared studio chrome so the hosts still feel like one Novolis 3D family

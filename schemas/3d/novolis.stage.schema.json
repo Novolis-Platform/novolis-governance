@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://novolis.dev/schemas/3d/novolis.stage.schema.json",
+  "title": "novolis.stage",
+  "description": "4D Studio combination document. File extension: .stagejson. Linked CAD models, stage cameras, stage lights, environment, and animation.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["format", "schemaVersion", "name", "unitScaleMeters", "nodes"],
+  "properties": {
+    "format": { "const": "novolis.stage" },
+    "schemaVersion": { "type": "integer", "minimum": 3 },
+    "name": { "type": "string", "minLength": 1 },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "path", "groupId"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "groupId": { "type": "string", "format": "uuid" },
+          "stamp": { "type": "integer" },
+          "entityIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+          "states": { "type": "object", "additionalProperties": { "type": "number" } }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "skybox": { "type": "string" },
+        "skyColor": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+        "sunDirection": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+        "sunIntensity": { "type": "number" },
+        "ambientColor": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+        "ambientIntensity": { "type": "number" }
+      }
+    },
+    "tracks": { "type": "array" },
+    "duration": { "type": "number" }
+  }
+}

@@ -168,7 +168,7 @@ Optional `layersDocument` points at a `.cadlayers.json` catalog. Document `layer
 .cadjson  ↔  STL / OBJ / tessellated STEP / DXF
 ```
 
-CadBlueprint companion (walls / interiors / exteriors / openings + HTML sheets): [smart-blueprint.md](./smart-blueprint.md). Mesh scene graph schema: [`schemas/3d/novolis.scene.schema.json`](../schemas/3d/novolis.scene.schema.json) (`Novolis.Modeling.Scene` in novolis-modeling).
+CadBlueprint companion (walls / interiors / exteriors / openings + HTML sheets): [smart-blueprint.md](./smart-blueprint.md). Mesh scene graph schema: [`schemas/3d/novolis.scene.schema.json`](../schemas/3d/novolis.scene.schema.json) (`Novolis.Modeling.Scene` in novolis-modeling). 4D Studio stages linked models in [`schemas/3d/novolis.stage.schema.json`](../schemas/3d/novolis.stage.schema.json) (`.stagejson`).
 
 **CAD Studio 3D:** authoring stays `.cadjson`; Model/Stage/render work on the bridged `.nov3djson`. Scene→Cad round-trip is out of scope for v1. Dual Agent Surfaces: Cad `:18775` / Scene `:18785` (same `Execute` catalogs as the UI).
 
