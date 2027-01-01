@@ -8,23 +8,23 @@ Operational runbook for keeping the Novolis org NuGet feed healthy. Floats (`202
 # Local-only default (floats, local feeds, stale ids, ProjectReference leaks, project-ref mode)
 pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemote
 
-# Full health check (one GPR inventory pass + local checkout). Needs >= 1000 REST remaining.
+# Full health check (one GPR inventory pass + local checkout). Needs >= 3500 REST remaining.
 pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -Remote
 
 # Also verify latest nuspecs do not require missing Novolis dependency versions (slow)
 pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -CheckBrokenDeps
 
-# Inventory table (latest version, repo link, junk flags). Needs >= 1000 REST remaining.
+# Inventory table (latest version, repo link, junk flags). Needs >= 3500 REST remaining.
 dotnet run --file d:\novolis\novolis-governance\scripts\gpr-package-overview.cs
 ```
 
-Requires `gh` authenticated with `read:packages` (delete needs `delete:packages` / org admin). Inventory reads use `gh api --cache 30m`. Scripts refuse to start a full scan below 1000 REST remaining and refuse any GitHub call below 250 remaining. Do not run overview and junk finder back to back without that cache: each full scan lists every package version.
+Requires `gh` authenticated with `read:packages` (delete needs `delete:packages` / org admin). Inventory reads use `gh api --cache 30m`. Scripts refuse to start a full scan below 3500 REST remaining and refuse any GitHub call below 2000 remaining. Do not run overview and junk finder back to back without that cache: each full scan lists every package version.
 
 ## Scripts
 
 | Script | Purpose | Exit |
 |--------|---------|------|
-| [`gpr-health-check.ps1`](../scripts/gpr-health-check.ps1) | Local policy by default. `-Remote` adds one GPR inventory pass when REST remaining is at least 1000 | 1 if any hard check fails |
+| [`gpr-health-check.ps1`](../scripts/gpr-health-check.ps1) | Local policy by default. `-Remote` adds one GPR inventory pass when REST remaining is at least 3500 | 1 if any hard check fails |
 | [`gpr-remote-health.cs`](../scripts/gpr-remote-health.cs) | One package list and one versions list per package; overview counts plus junk hard fail | 1 if unlinked, junk-latest, or junk versions |
 | [`gpr-package-overview.ps1`](../scripts/gpr-package-overview.ps1) | Package inventory (latest, versions, linked repo, visibility) | 1 if unlinked or junk present |
 | [`gpr-find-junk-versions.ps1`](../scripts/gpr-find-junk-versions.ps1) | List throwaway versions that poison `2027.0.*` | 1 if any found |

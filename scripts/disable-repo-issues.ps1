@@ -15,7 +15,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'lib\Gpr.ps1')
-Assert-NovolisGhQuota -MinimumRemaining 250
+Assert-NovolisGhQuota -MinimumRemaining 2000
 $issueBody = @"
 Cross-repo Novolis work is tracked in the governance work ledger:
 
@@ -25,9 +25,18 @@ This repository no longer accepts Issues or Discussions. Prefer a work item unde
 "@
 
 Write-Host "Listing repositories for $Org…"
-$repos = gh api "orgs/$Org/repos?per_page=100" --paginate |
-    ConvertFrom-Json |
-    Where-Object { $_.name -ne $KeepRepo -and -not $_.archived }
+$repos = [System.Collections.Generic.List[object]]::new()
+$repoPage = 1
+do {
+    Assert-NovolisGhQuota -MinimumRemaining 2000
+    $repoBatch = @(gh api --cache 30m "orgs/$Org/repos?per_page=100&page=$repoPage" | ConvertFrom-Json)
+    foreach ($repo in $repoBatch) {
+        if ($repo.name -ne $KeepRepo -and -not $repo.archived) {
+            $repos.Add($repo)
+        }
+    }
+    $repoPage++
+} while ($repoBatch.Count -eq 100)
 
 foreach ($repo in $repos) {
     $full = "$Org/$($repo.name)"
@@ -36,17 +45,24 @@ foreach ($repo in $repos) {
     if ($DryRun -or -not $PSCmdlet.ShouldProcess($full, 'Disable issues and discussions')) {
         Write-Host "  (dry-run) would disable has_issues/has_discussions"
     } else {
-        Assert-NovolisGhQuota -MinimumRemaining 250
+        Assert-NovolisGhQuota -MinimumRemaining 2000
         gh api -X PATCH "repos/$full" -f has_issues=false -f has_discussions=false | Out-Null
         Write-Host "  disabled issues + discussions"
     }
 
-    $openIssues = @()
     try {
-        Assert-NovolisGhQuota -MinimumRemaining 250
-        $openIssues = gh api "repos/$full/issues?state=open&per_page=100" --paginate |
-            ConvertFrom-Json |
-            Where-Object { -not $_.pull_request }
+        $openIssues = [System.Collections.Generic.List[object]]::new()
+        $issuePage = 1
+        do {
+            Assert-NovolisGhQuota -MinimumRemaining 2000
+            $issueBatch = @(gh api "repos/$full/issues?state=open&per_page=100&page=$issuePage" | ConvertFrom-Json)
+            foreach ($issue in $issueBatch) {
+                if (-not $issue.pull_request) {
+                    $openIssues.Add($issue)
+                }
+            }
+            $issuePage++
+        } while ($issueBatch.Count -eq 100)
     } catch {
         Write-Warning "  could not list issues: $($_.Exception.Message)"
         continue

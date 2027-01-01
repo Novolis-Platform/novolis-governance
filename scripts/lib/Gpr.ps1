@@ -14,7 +14,7 @@ function Assert-GhCli {
 }
 
 function Assert-NovolisGhQuota {
-    param([int]$MinimumRemaining = 250)
+    param([int]$MinimumRemaining = 2000)
 
     $raw = & gh api rate_limit --jq '{remaining:.resources.core.remaining,reset:.resources.core.reset}' 2>&1
     $text = ($raw | Out-String).Trim()
@@ -57,7 +57,7 @@ function Get-NovolisGprPackages {
     )
 
     Assert-GhCli
-    Assert-NovolisGhQuota -MinimumRemaining 1000
+    Assert-NovolisGhQuota -MinimumRemaining 3500
     $all = [System.Collections.Generic.List[object]]::new()
     $page = 1
     do {

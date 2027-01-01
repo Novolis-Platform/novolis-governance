@@ -16,7 +16,7 @@ var org = NovolisArg(args, "--org", "-Org") ?? "Novolis-Platform";
 var unlinkedOnly = HasFlag(args, "--unlinked-only", "-UnlinkedOnly");
 var junkLatestOnly = HasFlag(args, "--junk-latest-only", "-JunkLatestOnly");
 NovolisGpr.AssertGh();
-NovolisGpr.EnsureQuota(1000);
+NovolisGpr.EnsureQuota(3500);
 var packages = NovolisGpr.ListPackages(org);
 var rows = new List<Row>();
 

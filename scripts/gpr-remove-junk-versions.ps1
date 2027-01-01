@@ -64,7 +64,7 @@ foreach ($pkg in $packages) {
         }
 
         Write-Host "DELETE $label"
-        Assert-NovolisGhQuota -MinimumRemaining 250
+        Assert-NovolisGhQuota -MinimumRemaining 2000
         gh api -X DELETE "orgs/$Org/packages/nuget/$($pkg.name)/versions/$($v.id)"
         if ($LASTEXITCODE -ne 0) {
             Write-Host "FAILED $label" -ForegroundColor Red

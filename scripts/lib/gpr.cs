@@ -4,7 +4,7 @@ using System.Text.Json;
 static class NovolisGpr
 {
     private const string InventoryCache = "30m";
-    private const int CoreFloor = 250;
+    private const int CoreFloor = 2000;
     private static int _cachedRemaining = -1;
     private static long _cachedReset;
     private static DateTime _cachedAtUtc = DateTime.MinValue;

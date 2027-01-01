@@ -23,7 +23,7 @@ for (var i = 0; i < args.Length; i++)
 
 NovolisGpr.AssertGh();
 // One package list (~6 pages) plus one versions page per package. Leave headroom.
-NovolisGpr.EnsureQuota(1000);
+NovolisGpr.EnsureQuota(3500);
 
 var packages = NovolisGpr.ListPackages(org);
 var unlinked = 0;

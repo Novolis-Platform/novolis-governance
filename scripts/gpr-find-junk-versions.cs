@@ -20,7 +20,7 @@ for (var i = 0; i < args.Length; i++)
 }
 
 NovolisGpr.AssertGh();
-NovolisGpr.EnsureQuota(1000);
+NovolisGpr.EnsureQuota(3500);
 
 var hits = new List<(string Package, string Version, string Repository, string? Created)>();
 foreach (var pkg in NovolisGpr.ListPackages(org))

@@ -21,7 +21,7 @@
   GitHub organization (default Novolis-Platform).
 
 .PARAMETER Remote
-  Run GitHub Packages inventory. Requires at least 1000 REST requests remaining.
+  Run GitHub Packages inventory. Requires at least 3500 REST requests remaining.
   Default is local-only so a routine check cannot exhaust the shared hourly quota.
 
 .PARAMETER SkipRemote

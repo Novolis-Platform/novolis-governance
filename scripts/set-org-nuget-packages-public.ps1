@@ -38,12 +38,12 @@ if (-not (gh auth status 2>&1 | Out-String).Contains('read:packages')) {
 }
 
 . (Join-Path $PSScriptRoot 'lib\Gpr.ps1')
-Assert-NovolisGhQuota -MinimumRemaining 250
+Assert-NovolisGhQuota -MinimumRemaining 2000
 
 $page = 1
 $all = [System.Collections.Generic.List[object]]::new()
 do {
-    Assert-NovolisGhQuota -MinimumRemaining 250
+    Assert-NovolisGhQuota -MinimumRemaining 2000
     $json = gh api --cache 30m "orgs/$Org/packages?package_type=nuget&per_page=100&page=$page"
     $packages = $json | ConvertFrom-Json
     if (-not $packages -or @($packages).Count -eq 0) { break }
