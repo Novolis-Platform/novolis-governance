@@ -24,7 +24,7 @@ shown use the live `d:\novolis` workspace; all entry points also accept
 ```powershell
 pwsh -File d:\novolis\novolis-governance\scripts\release-2027.0.1\Test-RolloutTooling.ps1
 pwsh -File d:\novolis\novolis-governance\scripts\release-2027.0.1\New-PublishWaves.ps1 -Check
-pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemote
+dotnet run --file d:\novolis\novolis-governance\scripts\verify-nuget-only.cs
 ```
 
 `New-PublishWaves.ps1` without switches computes and displays the map without

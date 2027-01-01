@@ -60,7 +60,7 @@ dotnet build path/to/Consumer.csproj -p:NovolisUseProjectReferences=true -p:Novo
 ```powershell
 dotnet run --project d:\novolis\novolis-tools\src\Novolis.Solution.Tool\Novolis.Solution.Tool.csproj --no-launch-profile -- verify --root d:\novolis
 dotnet run --file d:\novolis\novolis-governance\scripts\verify-nuget-only.cs
-pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemote
+pwsh -File d:\novolis\novolis-governance\scripts\verify-project-ref-mode.ps1 -SkipBuild
 ```
 
 `novolis-solution verify` checks map completeness and LibraryReference copy-drift.

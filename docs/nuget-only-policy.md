@@ -44,13 +44,12 @@ exception must be added deliberately to that script and documented here.
 ## GPR maintenance
 
 ```powershell
-pwsh -File D:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemote
-pwsh -File D:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -Remote
+dotnet run --file D:\novolis\novolis-governance\scripts\verify-nuget-only.cs
+pwsh -File D:\novolis\novolis-governance\scripts\verify-project-ref-mode.ps1 -SkipBuild
 ```
 
-Covers: junk versions, build-line floats, local folder feeds, stale package ids
-(`Host.NAudio` → `Output.NAudio`, …), committed cross-repo `ProjectReference` leaks, and ProjectReference-mode map health.
-Optional: `-CheckBrokenDeps` for latest-nuspec → missing dependency versions.
+Covers: committed cross-repo `ProjectReference` leaks and ProjectReference-mode map health.
+Feed junk, missing versions, and latest-nuspec dependency checks use the targeted scripts in the GPR runbook.
 
 Full runbook: [gpr-maintenance.md](gpr-maintenance.md).
 

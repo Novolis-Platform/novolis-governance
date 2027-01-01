@@ -5,14 +5,15 @@ Operational runbook for keeping the Novolis org NuGet feed healthy. Floats (`202
 ## Quick overview
 
 ```powershell
-# Local-only default (floats, local feeds, stale ids, ProjectReference leaks, project-ref mode)
-pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -SkipRemote
+# Local policy (floats, local feeds, stale ids, ProjectReference leaks, project-ref mode)
+dotnet run --file d:\novolis\novolis-governance\scripts\verify-nuget-only.cs
+pwsh -File d:\novolis\novolis-governance\scripts\verify-project-ref-mode.ps1 -SkipBuild
 
-# Full health check (one GPR inventory pass + local checkout). Needs >= 3500 REST remaining.
-pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -Remote
+# One GPR inventory pass. Needs >= 3500 REST remaining.
+dotnet run --file d:\novolis\novolis-governance\scripts\gpr-remote-health.cs
 
-# Also verify latest nuspecs do not require missing Novolis dependency versions (slow)
-pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -CheckBrokenDeps
+# Verify latest nuspecs do not require missing Novolis dependency versions (slow)
+pwsh -File d:\novolis\novolis-governance\scripts\gpr-find-broken-deps.ps1
 
 # Inventory table (latest version, repo link, junk flags). Needs >= 3500 REST remaining.
 dotnet run --file d:\novolis\novolis-governance\scripts\gpr-package-overview.cs
@@ -24,7 +25,6 @@ Requires `gh` authenticated with `read:packages` (delete needs `delete:packages`
 
 | Script | Purpose | Exit |
 |--------|---------|------|
-| [`gpr-health-check.ps1`](../scripts/gpr-health-check.ps1) | Local policy by default. `-Remote` adds one GPR inventory pass when REST remaining is at least 3500 | 1 if any hard check fails |
 | [`gpr-remote-health.cs`](../scripts/gpr-remote-health.cs) | One package list and one versions list per package; overview counts plus junk hard fail | 1 if unlinked, junk-latest, or junk versions |
 | [`gpr-package-overview.ps1`](../scripts/gpr-package-overview.ps1) | Package inventory (latest, versions, linked repo, visibility) | 1 if unlinked or junk present |
 | [`gpr-find-junk-versions.ps1`](../scripts/gpr-find-junk-versions.ps1) | List throwaway versions that poison `2027.0.*` | 1 if any found |
@@ -86,7 +86,7 @@ Under a platform float `2027.0.*`, `2026.1.99` sorts **above** `2026.1.10.36` an
 6. Re-check:
 
    ```powershell
-   pwsh -File d:\novolis\novolis-governance\scripts\gpr-health-check.ps1 -Remote
+   dotnet run --file d:\novolis\novolis-governance\scripts\gpr-remote-health.cs
    ```
 
 ## Floating versions

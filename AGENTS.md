@@ -13,11 +13,10 @@ Portable agent instructions (ACS-aligned). Editor-specific rules may also exist 
 ## Verification
 
 ```powershell
-pwsh -File scripts/gpr-health-check.ps1 -SkipRemote
+dotnet run --file scripts/verify-nuget-only.cs
+pwsh -File scripts/verify-project-ref-mode.ps1 -SkipBuild
 pwsh -File scripts/get-test-gap-report.ps1 -FailOnGaps:`$false
 pwsh -File scripts/get-coverage-report.ps1 -ListRepos
-pwsh -File scripts/verify-nuget-only.ps1
-pwsh -File scripts/verify-project-ref-mode.ps1 -SkipBuild
 pwsh -File scripts/Verify-AcsRepo.ps1
 ```
 
