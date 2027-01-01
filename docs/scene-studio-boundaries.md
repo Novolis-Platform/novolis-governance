@@ -27,7 +27,7 @@ The stage is the combination document. 4D Studio authors `.stage.json` and combi
 
 The scene is the rendered still or video. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. A rail camera keeps its follow motion while the cut looks elsewhere.
 
-A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one object. Refresh models retessellates and keeps placement, looks, lights, and animation.
+A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one placed object. Sub-parts stay selectable and read-only. Hatch and lamp values are scene states on that instance, and the timeline can change them. Refresh models retessellates and keeps placement, looks, lights, animation, and instance state.
 
 CAD Studio keeps Plan, Draft 3D, and Simulation for the open model. Draft 3D and CAD stills are the mesh preview: they shade a simple mesh from the stock albedo already stored on each part. Shell plates, the inner mould, and visual finish stay in the tree and draw when isolated. Hull-hidden, isolate, and slice views stay on that same mesh preview. Decals, hull artwork, PBR, dressing, staging, and shot rendering belong in 4D Studio.
 
@@ -45,7 +45,7 @@ CAD Studio shows the assigned stock or coating name as read-only text. 4D Studio
 | --- | --- | --- | --- |
 | Link model | `.cadjson` | `.stage.json` | SceneBridge stays one-way. The stage stores source path, content stamp, entity ids, placement, and instance state. CAD cameras are not imported. |
 | Refresh models | CAD Studio save | 4D Studio | Retessellate linked models. Keep stage placement, looks, lights, cameras, and animation. |
-| Model state | Stage animation | Linked model | Hatch open, slide, travel, and lamp intensity are instance overrides. The `.cadjson` stays the authored model. |
+| Model state | Stage animation | Linked model | Sub-parts stay selectable. Hatch open, slide, travel, and lamp intensity are scene instance overrides. The timeline can key those states. The `.cadjson` stays the authored model. |
 | Assign look | Asset Studio recipe | Stage mesh | Store recipe id plus instance overrides. Resolve at preview and render. |
 | Edit look | 4D Attributes | Asset Studio | Override exposed parameters. Graph surgery opens Asset Studio. |
 | Bake for export | Stage plus recipes | STL / glTF / stills | Lower looks through Visual adapters. Record exact versus baked. |
