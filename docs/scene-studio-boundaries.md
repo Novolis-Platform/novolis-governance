@@ -1,6 +1,6 @@
 # Scene studio boundaries
 
-Product contract for CAD Studio, Asset Studio, 4D Studio, and Ship. Model geometry stays in CAD Studio. Staging and rendering land in 4D Studio. Shader graphs land in Asset Studio.
+Product contract for CAD Studio, Asset Studio, 4D Studio, and Ship. Model geometry stays in CAD Studio. 4D Studio expresses a scene via a stage; the scene is the still or video. Shader graphs land in Asset Studio.
 
 ## Authorities
 
@@ -8,7 +8,7 @@ Product contract for CAD Studio, Asset Studio, 4D Studio, and Ship. Model geomet
 | --- | --- | --- | --- |
 | CAD Studio | Sketch, features, assemblies, isolate, drawings, cadspec, Draft 3D mesh preview | `.cadjson` | Shader graphs, look assignment, mesh DCC, stage animation, vessel lock |
 | Asset Studio | Material and coating recipes, layers, exposed parameters, look preview | `.novmaterial.json` | Stages, CAD features, cameras, animation, asset assemblies |
-| 4D Studio | Stage authoring: linked models, stage cameras, stage lights, environment, look instances, animation, render | `.stagejson` | B-rep history, mesh modelling, shader compilation, ship lock |
+| 4D Studio | Express a scene via a stage: linked models, stage cameras, stage lights, environment, look instances, animation, shot list, render | `.stagejson` | B-rep history, mesh modelling, shader compilation, ship lock |
 | Ship | Vessel arrangement and lock | `.shipjson` | Generic CAD or DCC as the source of truth |
 
 Ship stays on `.shipjson`. CAD Studio may still open Ship as an explicit projection. This contract does not split Ship Designer into its own app.
@@ -23,6 +23,9 @@ The stage is the combination document. 4D Studio authors `.stagejson` and combin
 - Model fixture lamps that belong to the linked CAD
 - Look instances: Visual recipe id plus exposed parameter overrides
 - Animation: placement, paths, light intensity, and model state such as hatch open
+- Scene program: camera cuts, multicam layouts, and cameras that keep moving on a path rail
+
+The scene is the rendered still or video. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. A rail camera keeps its follow motion while the cut looks elsewhere.
 
 A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one object. Refresh models retessellates and keeps placement, looks, lights, and animation.
 

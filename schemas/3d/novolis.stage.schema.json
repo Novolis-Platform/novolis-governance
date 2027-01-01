@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://novolis.dev/schemas/3d/novolis.stage.schema.json",
   "title": "novolis.stage",
-  "description": "4D Studio combination document. File extension: .stagejson. Linked CAD models, stage cameras, stage lights, environment, and animation.",
+  "description": "4D Studio stage document. File extension: .stagejson. The stage expresses the rendered scene: linked CAD models, stage cameras, stage lights, environment, animation, and the shot list.",
   "type": "object",
   "additionalProperties": true,
   "required": ["format", "schemaVersion", "name", "unitScaleMeters", "nodes"],
   "properties": {
     "format": { "const": "novolis.stage" },
-    "schemaVersion": { "type": "integer", "minimum": 3 },
+    "schemaVersion": { "type": "integer", "minimum": 4 },
     "name": { "type": "string", "minLength": 1 },
     "models": {
       "type": "array",
@@ -38,6 +38,23 @@
       }
     },
     "tracks": { "type": "array" },
-    "duration": { "type": "number" }
+    "duration": { "type": "number" },
+    "program": {
+      "type": "object",
+      "properties": {
+        "shots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["time", "cameraIds"],
+            "properties": {
+              "time": { "type": "number" },
+              "cameraIds": { "type": "array", "items": { "type": "string", "format": "uuid" } },
+              "layout": { "type": "string", "enum": ["single", "stack", "grid"] }
+            }
+          }
+        }
+      }
+    }
   }
 }
