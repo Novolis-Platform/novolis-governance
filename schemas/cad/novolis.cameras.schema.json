@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://novolis.dev/schemas/cad/novolis.cameras.schema.json",
+  "title": "novolis.cameras",
+  "description": "Named still cameras for one CAD model. File extension: <model-name>.cameras.json. Companion to novolis.cad. Cameras are publication setup, not CAD geometry, layers, or levels.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["format", "schemaVersion", "cameras"],
+  "properties": {
+    "format": { "const": "novolis.cameras" },
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "model": { "type": "string" },
+    "linearUnit": { "type": "string" },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "yaw": { "type": "number" },
+        "pitch": { "type": "number" },
+        "distance": { "type": "number" },
+        "target": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "cameras": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/camera" }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "eye", "target"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "eye": { "$ref": "#/$defs/vec3" },
+        "target": { "$ref": "#/$defs/vec3" },
+        "up": { "$ref": "#/$defs/vec3" },
+        "fovDeg": {
+          "type": "number",
+          "exclusiveMinimum": 1,
+          "exclusiveMaximum": 179,
+          "description": "Horizontal field of view in degrees."
+        },
+        "lensMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Focal length in millimetres on a 36 mm horizontal sensor. Used when fovDeg is omitted."
+        },
+        "sensorWidthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "aspect": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Frame width divided by height. Omitted means the render preset owns the frame."
+        },
+        "near": { "type": "number", "exclusiveMinimum": 0 },
+        "far": { "type": "number", "exclusiveMinimum": 0 },
+        "fillWatts": { "type": "number" },
+        "group": {
+          "type": "string",
+          "description": "Optional job tag used to select a subset of cameras."
+        }
+      }
+    }
+  }
+}

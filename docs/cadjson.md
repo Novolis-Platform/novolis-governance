@@ -11,6 +11,7 @@ Cross-repo interchange contracts for Draft Studio (and later converters). **No C
 | `novolis.cad.phys` | `.cadphys.json` | [`novolis.cad.phys.schema.json`](../schemas/cad/novolis.cad.phys.schema.json) | Extension: triangle meshes + colliders (sidecar or inline) |
 | `novolis.cadspec` | `.cadspec` | [`novolis.cadspec.schema.json`](../schemas/cad/novolis.cadspec.schema.json) | Bounds and inventory for a `.cadjson`. Envelopes, levels, spaces, openings, and stations. Does not generate geometry. |
 | `novolis.cad.atlas` | `.cadatlas.json` | [`novolis.cad.atlas.schema.json`](../schemas/cad/novolis.cad.atlas.schema.json) | Drawing-set companion: isolated sheet subjects, crops, bands, PNG and SVG pairs. Does not generate geometry. See [cad-atlas.md](./cad-atlas.md). |
+| `novolis.cameras` | `<model-name>.cameras.json` | [`novolis.cameras.schema.json`](../schemas/cad/novolis.cameras.schema.json) | Named still cameras for render tasks. Pose, FOV, aspect, clip, and up. Not CAD geometry, layers, blueprints, or drawings. A render loads the scene once and writes one still per camera. |
 
 The Calypso examples are schema fixtures only. Books owns vessel design. Completed plans describe historical implementations.
 
