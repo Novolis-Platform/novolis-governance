@@ -29,6 +29,11 @@ Examples: [`schemas/cad/examples/`](../schemas/cad/examples/) (`hull.*`, `calyps
 - Stable UUID entity / layer / shape / mesh ids
 - Open `properties` bags for round-trip / app data
 - Optional first-class `selections`: named working sets of entity ids. Readers also accept `properties.selections`.
+- Optional document `environment`: `sunDirection` (toward the sun, Y-up), `sunIrradiance`, `skyColor`, and `skyStrength`. Raylib and Cycles both read this block. Omitted documents use default daylight.
+
+### Lighting
+
+A fixture entity owns the lens solid, material or `properties.emission` so the surface looks lit, and `intensity` in watts so the room is lit. `lightType` defaults to `area`. If a surface has emission and no intensity, renderers derive watts from emission and emitting area. If both exist, intensity is the authored power and emission is the look. Camera `fillWatts` stays readable on sibling cameras files and is ignored at render. No lamps means interiors stay dark except emissive spill; exteriors use sun and sky.
 
 **Do not** store `CompiledScene`, BVH, or GPU buffers in these files.
 

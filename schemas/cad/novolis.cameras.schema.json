@@ -60,7 +60,10 @@
         },
         "near": { "type": "number", "exclusiveMinimum": 0 },
         "far": { "type": "number", "exclusiveMinimum": 0 },
-        "fillWatts": { "type": "number" },
+        "fillWatts": {
+          "type": "number",
+          "description": "Legacy camera-eye fill in watts. Readers keep the field; Raylib and Cycles ignore it."
+        },
         "group": {
           "type": "string",
           "description": "Optional job tag used to select a subset of cameras."

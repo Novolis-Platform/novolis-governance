@@ -100,6 +100,11 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "description": "Density in kg/m³ for mass, weight, and buoyancy"
+        },
+        "emission": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Surface emission strength. Combined with fixture intensity when the same lens lights the room."
         }
       }
     },

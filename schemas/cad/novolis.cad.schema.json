@@ -44,6 +44,7 @@
       "items": { "$ref": "#/$defs/entity" }
     },
     "camera": { "$ref": "#/$defs/camera" },
+    "environment": { "$ref": "#/$defs/environment" },
     "states": { "$ref": "#/$defs/documentStates" },
     "selections": {
       "type": "object",
@@ -183,6 +184,35 @@
         "target": { "$ref": "#/$defs/vec3" }
       }
     },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "In-world sun and sky. Raylib and Cycles both read this block. Omitted documents use default daylight.",
+      "properties": {
+        "sunDirection": {
+          "$ref": "#/$defs/vec3",
+          "description": "Direction from the scene toward the sun, Y-up."
+        },
+        "sunIrradiance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Sun irradiance in the same watt scale as fixture intensity."
+        },
+        "skyColor": { "$ref": "#/$defs/rgb" },
+        "skyStrength": { "type": "number", "minimum": 0 }
+      }
+    },
+    "faceLook": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "sample": { "$ref": "#/$defs/vec3" },
+        "normal": { "$ref": "#/$defs/vec3" },
+        "coating": { "type": "string" },
+        "decals": { "type": "array", "items": { "type": "object" } }
+      }
+    },
     "entityBase": {
       "type": "object",
       "required": ["id", "kind"],
@@ -215,6 +245,23 @@
         "material": {
           "type": "string",
           "description": "Local override; wins over shape extensions.material when set. Named densities (steel, aluminum, oak, …) resolve in CadMaterials. Override with properties.density in kg/m³."
+        },
+        "coating": {
+          "type": "string",
+          "description": "Whole-part coating. Face coatings override this on named faces."
+        },
+        "faces": {
+          "type": "array",
+          "description": "Per-face paint and layered decals. Stock stays in material.",
+          "items": { "$ref": "#/$defs/faceLook" }
+        },
+        "intensity": {
+          "type": "number",
+          "description": "Fixture power in watts. Intensity solids light the scene in Raylib and Cycles."
+        },
+        "lightType": {
+          "type": "string",
+          "description": "Lamp kind. Area panels are the default fixture."
         },
         "color": {
           "$ref": "#/$defs/rgb",
