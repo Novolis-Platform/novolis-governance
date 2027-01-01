@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://novolis.dev/schemas/3d/novolis.stage.schema.json",
   "title": "novolis.stage",
-  "description": "4D Studio stage document. File extension: .stagejson. The stage expresses the rendered scene: linked CAD models, stage cameras, stage lights, environment, animation, and the shot list.",
+  "description": "4D Studio stage document. File extension: .stage.json. The stage expresses the rendered scene: linked CAD models, stage cameras, stage lights, environment, animation, and the shot list.",
   "type": "object",
   "additionalProperties": true,
   "required": ["format", "schemaVersion", "name", "unitScaleMeters", "nodes"],

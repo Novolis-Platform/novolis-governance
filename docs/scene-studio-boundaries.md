@@ -8,14 +8,14 @@ Product contract for CAD Studio, Asset Studio, 4D Studio, and Ship. Model geomet
 | --- | --- | --- | --- |
 | CAD Studio | Sketch, features, assemblies, isolate, drawings, cadspec, Draft 3D mesh preview | `.cadjson` | Shader graphs, look assignment, mesh DCC, stage animation, vessel lock |
 | Asset Studio | Material and coating recipes, layers, exposed parameters, look preview | `.novmaterial.json` | Stages, CAD features, cameras, animation, asset assemblies |
-| 4D Studio | Express a scene via a stage: linked models, stage cameras, stage lights, environment, look instances, animation, shot list, render | `.stagejson` | B-rep history, mesh modelling, shader compilation, ship lock |
+| 4D Studio | Express a scene via a stage: linked models, stage cameras, stage lights, environment, look instances, animation, shot list, render | `.stage.json` | B-rep history, mesh modelling, shader compilation, ship lock |
 | Ship | Vessel arrangement and lock | `.shipjson` | Generic CAD or DCC as the source of truth |
 
 Ship stays on `.shipjson`. CAD Studio may still open Ship as an explicit projection. This contract does not split Ship Designer into its own app.
 
 ## Combination
 
-The stage is the combination document. 4D Studio authors `.stagejson` and combines:
+The stage is the combination document. 4D Studio authors `.stage.json` and combines:
 
 - Linked `.cadjson` models tessellated through `Novolis.Cad.SceneBridge`
 - Stage cameras (CAD cameras stay in the `.cadjson`)
@@ -43,7 +43,7 @@ CAD Studio shows the assigned stock or coating name as read-only text. 4D Studio
 
 | Handoff | From | To | Rule |
 | --- | --- | --- | --- |
-| Link model | `.cadjson` | `.stagejson` | SceneBridge stays one-way. The stage stores source path, content stamp, entity ids, placement, and instance state. CAD cameras are not imported. |
+| Link model | `.cadjson` | `.stage.json` | SceneBridge stays one-way. The stage stores source path, content stamp, entity ids, placement, and instance state. CAD cameras are not imported. |
 | Refresh models | CAD Studio save | 4D Studio | Retessellate linked models. Keep stage placement, looks, lights, cameras, and animation. |
 | Model state | Stage animation | Linked model | Hatch open, slide, travel, and lamp intensity are instance overrides. The `.cadjson` stays the authored model. |
 | Assign look | Asset Studio recipe | Stage mesh | Store recipe id plus instance overrides. Resolve at preview and render. |
