@@ -25,6 +25,7 @@ The stage is the combination document. 4D Studio authors `.stage.json` and combi
 - Animation: placement, paths, light intensity, and model state such as hatch open
 - Scene program: camera cuts, multicam layouts, and cameras that keep moving on a path rail
 - Path follow plus an optional bank rail, so a ship or camera can take jaunty angles
+- Stage particle emitters for engine burn and glow, parented to a model so they follow the shot
 
 The scene is the rendered still or video. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. A rail camera keeps its follow motion for the full stage duration while the cut looks elsewhere, including when the program starts and ends on that rail.
 
