@@ -25,9 +25,9 @@ The stage is the combination document. 4D Studio authors `.stage.json` and combi
 - Animation: placement, paths, light intensity, and model state such as hatch open
 - Scene program: camera cuts, multicam layouts, and cameras that keep moving on a path rail
 
-The scene is the rendered still or video. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. A rail camera keeps its follow motion while the cut looks elsewhere.
+The scene is the rendered still or video. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. A rail camera keeps its follow motion for the full stage duration while the cut looks elsewhere, including when the program starts and ends on that rail.
 
-A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one placed object. Sub-parts stay selectable and read-only. Hatch and lamp values are scene states on that instance, and the timeline can change them. Refresh models retessellates and keeps placement, looks, lights, animation, and instance state.
+A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one placed object. Sub-parts stay selectable and read-only. Hatch and lamp values are scene states on that instance, and the timeline can change them. The timeline shows camera cuts as colored Time Segments with cut lines, plus keyed tracks. Refresh models retessellates and keeps placement, looks, lights, animation, and instance state.
 
 CAD Studio keeps Plan, Draft 3D, and Simulation for the open model. Draft 3D and CAD stills are the mesh preview: they shade a simple mesh from the stock albedo already stored on each part. Shell plates, the inner mould, and visual finish stay in the tree and draw when isolated. Hull-hidden, isolate, and slice views stay on that same mesh preview. Decals, hull artwork, PBR, dressing, staging, and shot rendering belong in 4D Studio.
 
