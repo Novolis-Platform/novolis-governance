@@ -17,7 +17,7 @@ Ship stays on `.shipjson`. CAD Studio may still open Ship as an explicit project
 
 The stage is the combination document. 4D Studio authors `.stage.json` and combines:
 
-- Linked `.cadjson` models tessellated through `Novolis.Cad.SceneBridge`
+- Linked `.cadjson` models tessellated through `Novolis.Cad.SceneBridge`, each keeping its own node identities on the stage
 - Stage cameras (CAD cameras stay in the `.cadjson`)
 - Stage lights, sun, ambient, and skybox
 - Model fixture lamps that belong to the linked CAD
