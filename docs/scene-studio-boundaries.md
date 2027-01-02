@@ -25,9 +25,10 @@ The stage is the combination document. 4D Studio authors `.stage.json` and combi
 - Animation: placement, paths, light intensity, and model state such as hatch open
 - Scene program: camera cuts, multicam layouts, and cameras that keep moving on a path rail
 - Path follow plus an optional bank rail, so a ship or camera can take jaunty angles
-- Stage particle emitters for engine burn and glow, parented to a model so they follow the shot
+- Camera look-at of a moving model, so a rail camera can keep the ship in frame
+- Stage particle emitters for engine burn and glow, parented to a model so they follow the shot. Attach engine burns uses nozzle exits, then aft RCS pods on craft that have no main engine.
 
-The scene is the rendered still or video. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. A rail camera keeps its follow motion for the full stage duration while the cut looks elsewhere, including when the program starts and ends on that rail.
+The scene is the rendered still or video. Publication export draws every linked CAD model in stage world space, so a ship, a station, and a worker bee can share one 4K frame. Stage cameras store a vertical field of view; publication export converts that to the horizontal field used by the CAD renderer. One video render can jump from camera to camera, stack two or three cameras vertically, and switch to a 2×2 layout at four cameras. Multicam tiles keep the 16:9 camera frame and letterbox into the slot. A rail camera keeps its follow motion for the full stage duration while the cut looks elsewhere, including when the program starts and ends on that rail.
 
 A new stage starts with a preview camera and empty Models, Cameras, Lights, and Paths lists. Link model adds a CAD document as one placed object. Sub-parts stay selectable and read-only. Hatch and lamp values are scene states on that instance, and the timeline can change them. The timeline shows camera cuts as colored Time Segments with cut lines, plus keyed tracks. Refresh models retessellates and keeps placement, looks, lights, animation, and instance state.
 
